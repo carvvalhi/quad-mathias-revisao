@@ -1,7 +1,7 @@
 {
-  "name": "Casa Calma Pro · App Completo + Clara IA",
+  "name": "Casa Calma · App + Clara IA",
   "short_name": "Casa Calma IA",
-  "description": "Aplicativo Completo Casa Calma (275 protocolos e cartas + Modo Mãos Livres Pro + Assistente Clara IA + Ferramentas de Calor, Aromas e Respiração).",
+  "description": "Aplicativo Casa Calma com 275 rituais, Clara IA e Modo Mãos Livres.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#F6F1E7",

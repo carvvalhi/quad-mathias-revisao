@@ -3,41 +3,38 @@
 <head>
 <meta name="robots" content="noindex, nofollow"/>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Super Pack: 175 Protocolos & Rituais Avançados de Spa em Casa · Casa Calma</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Super Pack: 175 Rituais & Protocolos de Spa em Casa · Casa Calma</title>
 <style>
   :root {
-    --bg: #F5EFE6;
+    --bg: #F6F1E7;
     --surface: #FFFDF9;
-    --forest: #1D463B;
-    --sage: #6E8B74;
-    --terracotta: #C87D55;
-    --ink: #2E2621;
+    --forest: #16382E;
+    --sage: #5E7D6A;
+    --gold: #C89B58;
+    --terracotta: #C27147;
+    --ink: #251E19;
     --muted: #66594F;
-    --wa-bg: #E7FFDB;
     --wa-green: #00A884;
     --cta: #1B8755;
     --cta-hover: #146C43;
-    --border: rgba(46,38,33,0.12);
+    --border: rgba(37,30,25,0.11);
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     line-height: 1.5;
-  }
-  .preview-ribbon {
-    background: #2E2621; color: #F5EFE6; text-align: center;
-    font-size: 11.5px; padding: 7px 12px; letter-spacing: .03em;
+    -webkit-font-smoothing: antialiased;
   }
   .top-alert {
-    background: #1D463B; color: #F5EFE6; text-align: center;
-    padding: 12px 16px; font-size: 13.5px; font-weight: 600;
+    background: #16382E; color: #F7F2E9; text-align: center;
+    padding: 13px 16px; font-size: 13.5px; font-weight: 600;
   }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 44px; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 46px; }
   .step-pill {
     display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .09em;
-    color: #B85530; background: rgba(200,125,85,0.14); padding: 6px 12px; border-radius: 999px;
+    color: #A5552E; background: rgba(194,113,71,0.14); padding: 6px 12px; border-radius: 999px;
     margin-bottom: 10px;
   }
   h1 {
@@ -47,14 +44,14 @@
   }
   .sub { font-size: 15.5px; color: var(--muted); margin: 0 0 20px; }
 
-  /* Player Estilo Áudio de WhatsApp (R-FUN-05) */
+  /* Player Estilo Áudio de WhatsApp */
   .wa-card {
     background: #EFEAE2;
-    background-image: radial-gradient(rgba(29,70,59,0.05) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(22,56,46,0.05) 1px, transparent 1px);
     background-size: 18px 18px;
-    border: 1px solid rgba(46,38,33,0.14);
+    border: 1px solid rgba(37,30,25,0.14);
     border-radius: 22px; padding: 16px; margin-bottom: 22px;
-    box-shadow: 0 14px 32px rgba(29,70,59,0.10);
+    box-shadow: 0 14px 32px rgba(22,56,46,0.10);
   }
   .wa-header {
     display: flex; align-items: center; justify-content: space-between;
@@ -82,7 +79,7 @@
     box-shadow: 0 4px 12px rgba(0,168,132,0.32);
   }
   .wa-mid { flex: 1; min-width: 0; }
-  .wa-name { font-size: 13px; font-weight: 700; color: #1D463B; margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .wa-name { font-size: 13px; font-weight: 700; color: #16382E; margin-bottom: 4px; display: flex; justify-content: space-between; }
   .wa-wave {
     height: 30px; display: flex; align-items: center; gap: 3px; cursor: pointer;
     user-select: none; margin-bottom: 4px;
@@ -101,40 +98,47 @@
   }
   .wa-tip { text-align: center; font-size: 12.5px; color: #4A554E; margin: 10px 0 0; font-weight: 600; }
 
-  /* Offer Box */
+  /* Offer Box com Mockup 3D em Destaque */
   .offer-card {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 24px; padding: 22px 20px; box-shadow: 0 12px 30px rgba(29,70,59,0.08);
+    border-radius: 24px; padding: 24px 20px; box-shadow: 0 14px 34px rgba(22,56,46,0.09);
   }
   .product-preview {
     display: flex; flex-direction: column; align-items: center; text-align: center;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
-  .product-preview img {
-    width: 100%; max-width: 320px; border-radius: 18px;
-    border: 1px solid var(--border); box-shadow: 0 12px 26px rgba(29,70,59,0.12);
-    margin-bottom: 10px;
+  .mockup-stage {
+    width: 100%; max-width: 440px;
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 10px;
+    border: 1px solid rgba(200,155,88,0.28);
+    box-shadow: 0 14px 34px rgba(22,56,46,0.10);
+    margin-bottom: 12px;
+  }
+  .mockup-stage img {
+    width: 100%; height: auto; display: block; border-radius: 14px;
   }
   .cap-tag {
     font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--forest);
-    background: #EFE7DA; padding: 5px 12px; border-radius: 999px;
+    background: #EFE7DA; padding: 6px 14px; border-radius: 999px;
   }
-  .bullets { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 12px; }
+  .bullets { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 13px; }
   .bullets li { display: flex; gap: 10px; align-items: flex-start; }
   .chk {
-    width: 22px; height: 22px; border-radius: 50%; background: #1D463B; color: #F5EFE6;
+    width: 22px; height: 22px; border-radius: 50%; background: #16382E; color: #F7F2E9;
     display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0; margin-top: 2px;
   }
   .bullets strong { display: block; font-size: 14.5px; color: var(--ink); }
   .bullets p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
 
   .price-box {
-    background: #F8F3EB; border: 1px dashed rgba(29,70,59,0.3);
+    background: #F8F3EB; border: 1px dashed rgba(22,56,46,0.3);
     border-radius: 18px; padding: 16px; text-align: center; margin-bottom: 16px;
   }
   .price-from { font-size: 14px; color: var(--muted); text-decoration: line-through; }
-  .price-now { font-family: Georgia, serif; font-size: 40px; font-weight: 700; color: var(--forest); line-height: 1.1; margin: 2px 0; }
-  .price-sub { font-size: 13px; font-weight: 700; color: #B85530; }
+  .price-now { font-family: Georgia, serif; font-size: 42px; font-weight: 700; color: var(--forest); line-height: 1.1; margin: 2px 0; }
+  .price-sub { font-size: 13px; font-weight: 700; color: #A5552E; }
 
   .btn-yes {
     width: 100%; border: none; border-radius: 16px; padding: 18px 16px;
@@ -157,16 +161,16 @@
 </style>
 </head>
 <body>
-<div class="top-alert">✨ Falta só um passo para abrir o seu acesso — ouça esse segundo recado rápido da Clara.</div>
+<div class="top-alert">✨ Falta só um passo para abrir sua área de acesso — ouça esse recado rápido da Clara.</div>
 
 <main class="wrap">
   <div style="text-align:center;">
-    <span class="step-pill">ETAPA 2 DE 3 · EXPANSÃO AVANÇADA CASA CALMA</span>
-    <h1>Super Pack: 175 Protocolos & Rituais Avançados de Spa em Casa</h1>
-    <p class="sub">Mais de 3,5× o volume do Baralho Essencial, divididos em 7 cadernos ilustrados inéditos para transformar o relaxamento em um hábito gostoso toda semana.</p>
+    <span class="step-pill">COLEÇÃO EXPANDIDA CASA CALMA · PASSO 2 DE 3</span>
+    <h1>Super Pack: 175 Rituais & Protocolos de Spa em Casa</h1>
+    <p class="sub">7 cadernos ilustrados inéditos para transformar o relaxamento em um ritual gostoso toda semana — com toalha morna, pontos de alívio, noites de casal de 30 a 45 minutos e muito mais.</p>
   </div>
 
-  <!-- Player estilo WhatsApp (R-FUN-05) -->
+  <!-- Player estilo WhatsApp -->
   <section class="wa-card" aria-label="Áudio de boas-vindas da Clara Mendes">
     <div class="wa-header" style="gap:8px;">
       <span>💬 Áudio de Clara Mendes</span>
@@ -177,7 +181,7 @@
       <div class="wa-mid">
         <div class="wa-name">
           <span>Clara Mendes · Casa Calma</span>
-          <button class="wa-speed" id="waSpeedBtn" type="button">1× </button>
+          <button class="wa-speed" id="waSpeedBtn" type="button">1×</button>
         </div>
         <div class="wa-wave" id="waWave"><span class="wbar" style="height:24%"></span><span class="wbar" style="height:38%"></span><span class="wbar" style="height:54%"></span><span class="wbar" style="height:32%"></span><span class="wbar" style="height:68%"></span><span class="wbar" style="height:85%"></span><span class="wbar" style="height:46%"></span><span class="wbar" style="height:60%"></span><span class="wbar" style="height:92%"></span><span class="wbar" style="height:50%"></span><span class="wbar" style="height:36%"></span><span class="wbar" style="height:74%"></span><span class="wbar" style="height:88%"></span><span class="wbar" style="height:62%"></span><span class="wbar" style="height:40%"></span><span class="wbar" style="height:78%"></span><span class="wbar" style="height:95%"></span><span class="wbar" style="height:55%"></span><span class="wbar" style="height:44%"></span><span class="wbar" style="height:66%"></span><span class="wbar" style="height:82%"></span><span class="wbar" style="height:48%"></span><span class="wbar" style="height:34%"></span><span class="wbar" style="height:70%"></span><span class="wbar" style="height:86%"></span><span class="wbar" style="height:58%"></span><span class="wbar" style="height:42%"></span><span class="wbar" style="height:64%"></span><span class="wbar" style="height:76%"></span><span class="wbar" style="height:38%"></span><span class="wbar" style="height:52%"></span><span class="wbar" style="height:28%"></span></div>
         <div class="wa-meta">
@@ -191,26 +195,28 @@
       </div>
     </div>
     <audio id="waAudio" preload="metadata" src="./audio/u2-super-pack-175-clara-whatsapp.mp3"></audio>
-    <p class="wa-tip">Recado rápido da Clara sobre o que acontece na 3ª semana com o baralho 👇</p>
+    <p class="wa-tip">Recado rápido da Clara sobre como surpreender sempre nas próximas semanas 👇</p>
   </section>
 
-  <!-- Oferta -->
+  <!-- Oferta com Box Mockup 3D -->
   <section class="offer-card">
     <div class="product-preview">
-      <img src="./img/capa-u2.png" alt="Super Pack: 175 Protocolos & Rituais Avançados de Spa em Casa"/>
-      <span class="cap-tag">7 CADERNOS ILUSTRADOS · 44 PÁGINAS · 175 PROTOCOLOS</span>
+      <div class="mockup-stage">
+        <img src="./img/mockup-box-u2-super-pack.webp" alt="Super Pack: 175 Rituais & Protocolos de Spa em Casa"/>
+      </div>
+      <span class="cap-tag">7 CADERNOS ILUSTRADOS · 175 RITUAIS · PRODUTO DIGITAL</span>
     </div>
 
-    <ul class="bullets"><li><span class="chk">✓</span><div><strong>Cadernos 1 e 2 · Calor Seguro & Acupressão (50 protocolos)</strong><p>Rituais com toalha morna (38–43 °C com teste seguro no punho) e pontos suaves de alívio nas mãos, pés e cabeça.</p></div></li><li><span class="chk">✓</span><div><strong>Cadernos 3 e 4 · Rotinas Reais & Noites de Casal (55 protocolos)</strong><p>Sequências sob medida para home office, trabalho em pé, motoristas, pais cansados e noites de spa de 30 a 45 minutos.</p></div></li><li><span class="chk">✓</span><div><strong>Cadernos 5, 6 e 7 · Solo, Aromas & Respirações (70 protocolos)</strong><p>Automassagem da cabeça aos pés, tabela segura de óleos 0%/1%/2% (incluindo casas com pets) e respirações 4-7-8 e 4-4-4-4.</p></div></li><li><span class="chk">✓</span><div><strong>100% Base Técnica Verificada</strong><p>Edição Editorial Botânica pronta para celular e impressão A4, sem repetir nenhum bônus ou Order Bump.</p></div></li></ul>
+    <ul class="bullets"><li><span class="chk">✓</span><div><strong>Cadernos 1 e 2 · Calor Seguro & Pontos de Alívio (50 rituais)</strong><p>Sessões com toalha morna no ponto certo e pontos suaves de acupressão nas mãos, pés e cabeça que funcionam até por cima da roupa.</p></div></li><li><span class="chk">✓</span><div><strong>Cadernos 3 e 4 · Rotinas do Dia a Dia & Noites de Casal (55 rituais)</strong><p>Sequências prontas para quem trabalhou o dia inteiro sentado, em pé ou dirigindo — além de noites completas de spa de 30 a 45 minutos.</p></div></li><li><span class="chk">✓</span><div><strong>Cadernos 5, 6 e 7 · Automassagem, Aromas & Sono (70 rituais)</strong><p>Cuidados para fazer sozinho(a) da cabeça aos pés, tabela segura de óleos (inclusive para casas com pets) e respirações para dormir melhor.</p></div></li><li><span class="chk">✓</span><div><strong>Pronto para Ler no Celular ou Imprimir</strong><p>Edição ilustrada com fotografias de apoio e cuidados claros de segurança em cada página — 100% inédito em relação ao seu baralho.</p></div></li></ul>
 
     <div class="price-box">
       <div class="price-from">Valor normal fora desta página: R$ 97,00</div>
       <div class="price-now">R$ 37,00</div>
-      <div class="price-sub">Pagamento único · Acesso vitalício</div>
+      <div class="price-sub">Pagamento único · Acesso para sempre</div>
     </div>
 
-    <a class="btn-yes" href="#wiapy-one-click-preview" onclick="event.preventDefault();alert('Prévia ativa (previa=True): este botão acionará o Upsell 1-Click na Wiapy após sua aprovação final.');">
-      Sim! Quero o Super Pack com 175 Protocolos por R$ 37,00
+    <a class="btn-yes" href="#adicionar-ao-pedido" onclick="event.preventDefault();alert('Botão de compra em 1 clique pronto para conexão ao checkout oficial.');">
+      Sim! Quero o Super Pack com 175 Rituais por R$ 37,00
     </a>
     <a class="btn-no" href="./upsell-03-app-completo.html">Não, obrigado — prefiro deixar o Super Pack para depois</a>
 

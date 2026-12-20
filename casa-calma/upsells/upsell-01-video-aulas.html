@@ -3,41 +3,38 @@
 <head>
 <meta name="robots" content="noindex, nofollow"/>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Veja cada movimento bem de perto antes da sua primeira noite · Casa Calma</title>
 <style>
   :root {
-    --bg: #F5EFE6;
+    --bg: #F6F1E7;
     --surface: #FFFDF9;
-    --forest: #1D463B;
-    --sage: #6E8B74;
-    --terracotta: #C87D55;
-    --ink: #2E2621;
+    --forest: #16382E;
+    --sage: #5E7D6A;
+    --gold: #C89B58;
+    --terracotta: #C27147;
+    --ink: #251E19;
     --muted: #66594F;
-    --wa-bg: #E7FFDB;
     --wa-green: #00A884;
     --cta: #1B8755;
     --cta-hover: #146C43;
-    --border: rgba(46,38,33,0.12);
+    --border: rgba(37,30,25,0.11);
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     line-height: 1.5;
-  }
-  .preview-ribbon {
-    background: #2E2621; color: #F5EFE6; text-align: center;
-    font-size: 11.5px; padding: 7px 12px; letter-spacing: .03em;
+    -webkit-font-smoothing: antialiased;
   }
   .top-alert {
-    background: #1D463B; color: #F5EFE6; text-align: center;
-    padding: 12px 16px; font-size: 13.5px; font-weight: 600;
+    background: #16382E; color: #F7F2E9; text-align: center;
+    padding: 13px 16px; font-size: 13.5px; font-weight: 600;
   }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 44px; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 46px; }
   .step-pill {
     display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .09em;
-    color: #B85530; background: rgba(200,125,85,0.14); padding: 6px 12px; border-radius: 999px;
+    color: #A5552E; background: rgba(194,113,71,0.14); padding: 6px 12px; border-radius: 999px;
     margin-bottom: 10px;
   }
   h1 {
@@ -47,14 +44,14 @@
   }
   .sub { font-size: 15.5px; color: var(--muted); margin: 0 0 20px; }
 
-  /* Player Estilo Áudio de WhatsApp (R-FUN-05) */
+  /* Player Estilo Áudio de WhatsApp */
   .wa-card {
     background: #EFEAE2;
-    background-image: radial-gradient(rgba(29,70,59,0.05) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(22,56,46,0.05) 1px, transparent 1px);
     background-size: 18px 18px;
-    border: 1px solid rgba(46,38,33,0.14);
+    border: 1px solid rgba(37,30,25,0.14);
     border-radius: 22px; padding: 16px; margin-bottom: 22px;
-    box-shadow: 0 14px 32px rgba(29,70,59,0.10);
+    box-shadow: 0 14px 32px rgba(22,56,46,0.10);
   }
   .wa-header {
     display: flex; align-items: center; justify-content: space-between;
@@ -82,7 +79,7 @@
     box-shadow: 0 4px 12px rgba(0,168,132,0.32);
   }
   .wa-mid { flex: 1; min-width: 0; }
-  .wa-name { font-size: 13px; font-weight: 700; color: #1D463B; margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .wa-name { font-size: 13px; font-weight: 700; color: #16382E; margin-bottom: 4px; display: flex; justify-content: space-between; }
   .wa-wave {
     height: 30px; display: flex; align-items: center; gap: 3px; cursor: pointer;
     user-select: none; margin-bottom: 4px;
@@ -101,40 +98,47 @@
   }
   .wa-tip { text-align: center; font-size: 12.5px; color: #4A554E; margin: 10px 0 0; font-weight: 600; }
 
-  /* Offer Box */
+  /* Offer Box com Mockup 3D em Destaque */
   .offer-card {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 24px; padding: 22px 20px; box-shadow: 0 12px 30px rgba(29,70,59,0.08);
+    border-radius: 24px; padding: 24px 20px; box-shadow: 0 14px 34px rgba(22,56,46,0.09);
   }
   .product-preview {
     display: flex; flex-direction: column; align-items: center; text-align: center;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
-  .product-preview img {
-    width: 100%; max-width: 320px; border-radius: 18px;
-    border: 1px solid var(--border); box-shadow: 0 12px 26px rgba(29,70,59,0.12);
-    margin-bottom: 10px;
+  .mockup-stage {
+    width: 100%; max-width: 440px;
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 10px;
+    border: 1px solid rgba(200,155,88,0.28);
+    box-shadow: 0 14px 34px rgba(22,56,46,0.10);
+    margin-bottom: 12px;
+  }
+  .mockup-stage img {
+    width: 100%; height: auto; display: block; border-radius: 14px;
   }
   .cap-tag {
     font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--forest);
-    background: #EFE7DA; padding: 5px 12px; border-radius: 999px;
+    background: #EFE7DA; padding: 6px 14px; border-radius: 999px;
   }
-  .bullets { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 12px; }
+  .bullets { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 13px; }
   .bullets li { display: flex; gap: 10px; align-items: flex-start; }
   .chk {
-    width: 22px; height: 22px; border-radius: 50%; background: #1D463B; color: #F5EFE6;
+    width: 22px; height: 22px; border-radius: 50%; background: #16382E; color: #F7F2E9;
     display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0; margin-top: 2px;
   }
   .bullets strong { display: block; font-size: 14.5px; color: var(--ink); }
   .bullets p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
 
   .price-box {
-    background: #F8F3EB; border: 1px dashed rgba(29,70,59,0.3);
+    background: #F8F3EB; border: 1px dashed rgba(22,56,46,0.3);
     border-radius: 18px; padding: 16px; text-align: center; margin-bottom: 16px;
   }
   .price-from { font-size: 14px; color: var(--muted); text-decoration: line-through; }
-  .price-now { font-family: Georgia, serif; font-size: 40px; font-weight: 700; color: var(--forest); line-height: 1.1; margin: 2px 0; }
-  .price-sub { font-size: 13px; font-weight: 700; color: #B85530; }
+  .price-now { font-family: Georgia, serif; font-size: 42px; font-weight: 700; color: var(--forest); line-height: 1.1; margin: 2px 0; }
+  .price-sub { font-size: 13px; font-weight: 700; color: #A5552E; }
 
   .btn-yes {
     width: 100%; border: none; border-radius: 16px; padding: 18px 16px;
@@ -157,16 +161,16 @@
 </style>
 </head>
 <body>
-<div class="top-alert">🎉 Seu Baralho do Toque foi confirmado! Não feche esta página ainda — a Clara deixou um áudio rápido para você.</div>
+<div class="top-alert">🎉 Seu Baralho do Toque foi confirmado! Antes de fechar esta tela, ouça o recado rápido que a Clara deixou para você.</div>
 
 <main class="wrap">
   <div style="text-align:center;">
-    <span class="step-pill">ETAPA 1 DE 3 · CONDIÇÃO ESPECIAL DE BOAS-VINDAS</span>
+    <span class="step-pill">CONDIÇÃO ESPECIAL DE BOAS-VINDAS · PASSO 1 DE 3</span>
     <h1>Veja cada movimento bem de perto antes da sua primeira noite</h1>
-    <p class="sub">50 Vídeo Aulas Práticas curtinhas, focadas 100% nas mãos e no ritmo do toque (sem rosto e sem enrolação), organizadas em 7 módulos na mesma ordem do seu baralho.</p>
+    <p class="sub">50 Vídeo Aulas Práticas curtinhas, filmadas bem de perto nas mãos para você acompanhar a velocidade, a pressão e o ritmo exato — organizadas em 7 módulos na mesma ordem do seu baralho.</p>
   </div>
 
-  <!-- Player estilo WhatsApp (R-FUN-05) -->
+  <!-- Player estilo WhatsApp -->
   <section class="wa-card" aria-label="Áudio de boas-vindas da Clara Mendes">
     <div class="wa-header" style="gap:8px;">
       <span>💬 Áudio de Clara Mendes</span>
@@ -177,7 +181,7 @@
       <div class="wa-mid">
         <div class="wa-name">
           <span>Clara Mendes · Casa Calma</span>
-          <button class="wa-speed" id="waSpeedBtn" type="button">1× </button>
+          <button class="wa-speed" id="waSpeedBtn" type="button">1×</button>
         </div>
         <div class="wa-wave" id="waWave"><span class="wbar" style="height:24%"></span><span class="wbar" style="height:38%"></span><span class="wbar" style="height:54%"></span><span class="wbar" style="height:32%"></span><span class="wbar" style="height:68%"></span><span class="wbar" style="height:85%"></span><span class="wbar" style="height:46%"></span><span class="wbar" style="height:60%"></span><span class="wbar" style="height:92%"></span><span class="wbar" style="height:50%"></span><span class="wbar" style="height:36%"></span><span class="wbar" style="height:74%"></span><span class="wbar" style="height:88%"></span><span class="wbar" style="height:62%"></span><span class="wbar" style="height:40%"></span><span class="wbar" style="height:78%"></span><span class="wbar" style="height:95%"></span><span class="wbar" style="height:55%"></span><span class="wbar" style="height:44%"></span><span class="wbar" style="height:66%"></span><span class="wbar" style="height:82%"></span><span class="wbar" style="height:48%"></span><span class="wbar" style="height:34%"></span><span class="wbar" style="height:70%"></span><span class="wbar" style="height:86%"></span><span class="wbar" style="height:58%"></span><span class="wbar" style="height:42%"></span><span class="wbar" style="height:64%"></span><span class="wbar" style="height:76%"></span><span class="wbar" style="height:38%"></span><span class="wbar" style="height:52%"></span><span class="wbar" style="height:28%"></span></div>
         <div class="wa-meta">
@@ -194,22 +198,24 @@
     <p class="wa-tip">Ouça esse recadinho de 2 minutos que a Clara gravou para você antes de abrir o baralho 👇</p>
   </section>
 
-  <!-- Oferta -->
+  <!-- Oferta com Box Mockup 3D -->
   <section class="offer-card">
     <div class="product-preview">
-      <img src="./img/capa-u1-thumb.png" alt="Veja cada movimento bem de perto antes da sua primeira noite"/>
-      <span class="cap-tag">50 VÍDEO AULAS PRÁTICAS · 7 MÓDULOS</span>
+      <div class="mockup-stage">
+        <img src="./img/mockup-box-u1-video-aulas.webp" alt="Veja cada movimento bem de perto antes da sua primeira noite"/>
+      </div>
+      <span class="cap-tag">50 VÍDEO AULAS PRÁTICAS · 7 MÓDULOS · ACESSO VITALÍCIO</span>
     </div>
 
-    <ul class="bullets"><li><span class="chk">✓</span><div><strong>7 Módulos Protocolados</strong><p>Fundamentos & Preparo, Pescoço & Ombros, Costas & Lombar, Braços & Mãos, Pernas & Pés, Cabeça & Orelhas e Rituais Completos de Spa.</p></div></li><li><span class="chk">✓</span><div><strong>Foco Total nas Mãos (Sem Rosto)</strong><p>Vídeos curtos para apoiar o celular na cama, dar o play e acompanhar a velocidade e a pressão exata em tempo real.</p></div></li><li><span class="chk">✓</span><div><strong>Zero Medo de Errar na Primeira Noite</strong><p>Saiba exatamente como deslizar sem cansar os polegares e como fazer a transição suave entre cada movimento.</p></div></li><li><span class="chk">✓</span><div><strong>Acesso Imediato na Sua Área de Membros</strong><p>Botão “Vídeo Aulas” destravado no mesmo acesso, junto com o seu Baralho do Toque.</p></div></li></ul>
+    <ul class="bullets"><li><span class="chk">✓</span><div><strong>7 Módulos na Ordem do Seu Baralho</strong><p>Preparo & Ritmo, Pescoço & Ombros, Costas & Lombar, Braços & Mãos, Pernas & Pés, Cabeça & Rosto e Rituais Completos de Spa em Casa.</p></div></li><li><span class="chk">✓</span><div><strong>Demonstração Bem de Perto nas Mãos</strong><p>Vídeos curtos e diretos para você apoiar o celular na cama, dar o play e repetir o ritmo exato em tempo real.</p></div></li><li><span class="chk">✓</span><div><strong>Zero Medo de Errar na Primeira Noite</strong><p>Veja na prática como deslizar sem cansar os polegares e como passar de um movimento ao outro de forma fluida.</p></div></li><li><span class="chk">✓</span><div><strong>Liberado na Hora na Sua Área Casa Calma</strong><p>O botão de Vídeo Aulas abre imediatamente no mesmo acesso do seu Baralho do Toque.</p></div></li></ul>
 
     <div class="price-box">
       <div class="price-from">Valor normal fora desta página: R$ 67,00</div>
       <div class="price-now">R$ 27,00</div>
-      <div class="price-sub">Pagamento único · Acesso vitalício</div>
+      <div class="price-sub">Pagamento único · Acesso para sempre</div>
     </div>
 
-    <a class="btn-yes" href="#wiapy-one-click-preview" onclick="event.preventDefault();alert('Prévia ativa (previa=True): este botão acionará o Upsell 1-Click na Wiapy após sua aprovação final.');">
+    <a class="btn-yes" href="#adicionar-ao-pedido" onclick="event.preventDefault();alert('Botão de compra em 1 clique pronto para conexão ao checkout oficial.');">
       Sim! Quero adicionar as 50 Vídeo Aulas por R$ 27,00
     </a>
     <a class="btn-no" href="./upsell-02-super-pack.html">Não, obrigado — prefiro seguir apenas com as cartas por enquanto</a>
