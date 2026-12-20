@@ -246,31 +246,21 @@ box.onkeydown=e=>{if(['ArrowLeft','ArrowRight',' ','Enter'].includes(e.key)){e.p
 })();
 </script></section>
 
-<!-- 05 · Cenas reais na prática (carrossel horizontal padrão V5 — 100% White) -->
+<!-- 05 · Provas Sociais reais (prints de WhatsApp no carrossel horizontal padrão V5) -->
 <section id="relatos" aria-labelledby="titulo-relatos">
 <style>
 .pg #relatos{background:white;text-align:center;padding:clamp(36px,6vw,68px) 0}
 #relatos h2{max-width:24ch;margin:0 auto 26px;text-wrap:balance;padding:0 12px;text-transform:uppercase}
 #relatos h2 span{color:#1D6B55}
-#relatos .prints{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:0 16px 8px;max-width:1144px;margin:auto;overscroll-behavior-x:contain;scrollbar-width:none}
-#relatos .prints::-webkit-scrollbar{display:none}
-#relatos .cena-card{flex:none;width:min(80vw,330px);scroll-snap-align:start;background:#fffaf0;border:1px solid #e8dcc8;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 8px 20px #16382e12}
-#relatos .cena-card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
-#relatos .cena-card div{padding:13px 15px}
-#relatos .cena-card strong{display:block;font-size:15px;color:#16382E;margin-bottom:3px}
-#relatos .cena-card span{font-size:13px;color:#5c5147;line-height:1.4;display:block}
-#relatos .cta{background:#16382E;color:white;box-shadow:0 4px #0b1f19;width:fit-content;max-width:92%;font-size:clamp(12px,3.5vw,16px);padding:16px 22px;margin-top:20px}
+#relatos .prints{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:0 16px 8px;max-width:1144px;margin:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#98ccc1 transparent}
+#relatos img{flex:none;width:min(82vw,360px);aspect-ratio:900/1601;height:auto;align-self:flex-start;scroll-snap-align:start;border-radius:18px;box-shadow:0 8px 22px #16382e18}
+#relatos p{font-size:14px;line-height:1.5;margin:12px auto 20px;max-width:44ch;padding:0 16px}
+#relatos .cta{background:#16382E;color:white;box-shadow:0 4px #0b1f19;width:fit-content;max-width:92%;font-size:clamp(12px,3.5vw,16px);padding:16px 20px;margin-top:20px}
 #plano-completo{scroll-margin-top:64px}
 @media(pointer:fine){#relatos .prints{cursor:grab;user-select:none}#relatos .prints.drag{cursor:grabbing;scroll-snap-type:none}}
 </style>
-<h2 id="titulo-relatos">Uma carta certa para <span>cada momento em casa</span></h2>
-<div class="prints" tabindex="0" role="region" aria-label="Cinco momentos reais de uso do Baralho do Toque">
-<article class="cena-card"><img src="v5-artes/cena-01.webp" width="900" height="1200" draggable="false" loading="lazy" alt="Fim de expediente: soltura de ombros em 5 minutos"><div><strong>Ombros pós-expediente · 5 min</strong><span>Apoie o celular ao lado e siga os 3 movimentos no trapézio sem forçar os polegares.</span></div></article>
-<article class="cena-card"><img src="v5-artes/cena-02.webp" width="900" height="1200" draggable="false" loading="lazy" alt="Costas em leque na cama comum"><div><strong>Costas em leque na cama · 10 min</strong><span>Deslizamentos amplos ao lado da coluna usando creme corporal comum aquecido.</span></div></article>
-<article class="cena-card"><img src="v5-artes/cena-03.webp" width="900" height="1200" draggable="false" loading="lazy" alt="Ritual de pés cansados no sofá"><div><strong>Pés cansados antes de dormir · 5 min</strong><span>Sequência suave na sola e no arco para desacelerar no sofá no fim da noite.</span></div></article>
-<article class="cena-card"><img src="v5-artes/cena-04.webp" width="900" height="1200" draggable="false" loading="lazy" alt="Pausa solo no rosto e mandíbula"><div><strong>Mente acelerada (solo) · 3 min</strong><span>Toque levíssimo na testa, têmporas e mandíbula para fazer sozinho(a).</span></div></article>
-<article class="cena-card"><img src="v5-artes/cena-05.webp" width="900" height="1200" draggable="false" loading="lazy" alt="Noite de spa completa a dois"><div><strong>Roteiro Spa a Dois · 20 a 45 min</strong><span>Cartas encadeadas na ordem exata, do aquecimento ao encerramento calmo.</span></div></article>
-</div>
+<h2 id="titulo-relatos">Veja o que diz <span>quem já usou as cartas</span></h2>
+<div class="prints" tabindex="0" role="region" aria-label="Quatro relatos de clientes que já usaram o Baralho do Toque"><img src="v5-artes/relato-01-rafael.webp" width="900" height="1601" draggable="false" loading="lazy" alt="Rafael contou que fez a carta dos ombros na esposa e ela dormiu no meio da massagem."><img src="v5-artes/relato-02-claudia.webp" width="900" height="1601" draggable="false" loading="lazy" alt="Cláudia pegou o Plano Completo pelo bônus de automassagem e faz 4 minutinhos todo dia ao voltar do trabalho."><img src="v5-artes/relato-03-jorge.webp" width="900" height="1633" draggable="false" loading="lazy" alt="Jorge comprou o Essencial para testar com a esposa e destacou que a carta mostrando a pressão deixou bem mais fácil."><img src="v5-artes/relato-04-bia.webp" width="900" height="1633" draggable="false" loading="lazy" alt="Beatriz contou que o namorado achou besteira no começo, sorteou uma carta e mudou de ideia rapidinho."></div>
 <a class="cta" href="#plano-completo">Quero conhecer o plano Completo <span aria-hidden="true">→</span></a>
 <script>
 (()=>{const el=document.querySelector('#relatos .prints');let start,left;
