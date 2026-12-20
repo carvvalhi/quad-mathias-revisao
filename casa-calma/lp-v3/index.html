@@ -1,164 +1,457 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>Baralho do Toque · Spa em Casa · Casa Calma</title>
-<meta name="description" content="Massagem guiada em cartas ilustradas para fazer em casa, na cama ou no sofá, sem travar e sem cansar os polegares.">
-<meta name="robots" content="noindex,nofollow"><link rel="preload" href="montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="artes/vitrine-abertura.webp" as="image">
-<link rel="stylesheet" href="estilo.css">
-<link rel="stylesheet" href="versoes.css">
+<meta content="100 cartas ilustradas passo a passo de massagem relaxante em casa + Mini-App Sessão Mãos Livres. Compare os planos." name="description"/>
+<meta content="noindex, nofollow" name="robots"/>
+<link as="font" crossorigin="" href="montserrat.woff2" rel="preload" type="font/woff2"/>
+<link as="image" href="v5-artes/topo-casa-calma.webp" rel="preload"/>
+<link href="estilo.css" rel="stylesheet"/>
+<link href="versoes.css" rel="stylesheet"/>
+<style>
+.pg #carousel{height:calc(var(--foto)*1.25)}
+.pg #carousel .card,.pg #carousel .card .frame{aspect-ratio:4/5}
+.pg #carousel .card img,.pg .testi-row .tcard .zoom img,.pg .bonus-card img,.pg .kit img:only-child{width:100%;aspect-ratio:1;height:auto;padding:0;transform:none;margin-inline:auto;border-radius:14px}
+.pg .kit{max-width:340px;margin:auto}
+.pg .fonte{display:block;width:min(100%,360px);margin:24px auto}
+.pg .objetivo .zoom{width:100%}
+</style>
+<style>
+@media (prefers-reduced-motion:no-preference){
+.pg a.cta{position:relative;overflow:hidden}
+.pg a.cta::after{content:"";display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,#ffffff38 47%,#ffffff80 50%,#ffffff38 53%,transparent 62%);animation:brilhoV5 4s ease-in-out infinite}
+@keyframes brilhoV5{0%{transform:translateX(-100%)}34%,100%{transform:translateX(100%)}}
+}
+</style>
 </head>
 <body class="v3">
-<div class="pg" style="--brown:#1D463B;--brown-bar:#14332A;--orange:#C87D55;--cta2:#E8B85A;--cta-text:#1D463B">
-<header class="topbar"><a href="#oferta">Planos a partir de R$ 12,90 · Acesso imediato</a></header>
+<div class="pg" style="--brown:#16382E;--brown-bar:#0F2720;--orange:#C27147;--cta2:#E5B975;--cta-text:#fff">
+<header class="topbar"><a href="#oferta">Planos a partir de R$ 12,90</a></header>
 <main>
+
 <!-- 01 · Dor, mecanismo, vitrine e primeiro atalho para a compra -->
 <section class="hero"><div class="wrap">
-<h1><span class="o">Baralho do Toque · Spa em Casa</span>Quer fazer uma boa massagem, mas trava sem saber por onde começar?</h1>
-<p class="sub">Escolha a região e abra uma carta. Ela guia cada movimento, a pressão e como poupar as mãos.</p>
-<div class="banner"><img src="artes/vitrine-abertura.webp" width="1254" height="1254" fetchpriority="high" alt="Baralho do Toque · Spa em Casa em PDF no celular e cartas ilustradas de massagem guiada"></div>
+<h1><span class="o">Baralho do Toque · Casa Calma</span>Quer fazer uma boa massagem, mas trava sem saber por onde começar?</h1>
+<p class="sub">Escolha a região tensa e abra uma carta. Ela mostra como apoiar as palmas, a ordem certa e a pressão ideal.</p>
+<div class="banner"><img width="1254" height="1254" alt="Baralho do Toque em PDF no celular e no tablet, com exemplos impressos" fetchpriority="high" src="v5-artes/topo-casa-calma.webp"/></div>
 <ul class="hero-checks">
-<li class="rv"><span aria-hidden="true" class="check">✓</span><span>Massagem guiada passo a passo</span></li><li class="rv"><span aria-hidden="true" class="check">✓</span><span>Na cama ou no sofá, sem maca</span></li><li class="rv"><span aria-hidden="true" class="check">✓</span><span>Sem aula longa e sem cansar os polegares</span></li></ul>
+<li class="rv"><span aria-hidden="true" class="check">✓</span><span>Passo a passo para cama ou sofá usando creme comum</span></li>
+<li class="rv"><span aria-hidden="true" class="check">✓</span><span>50 cartas no Essencial ou 100 cartas no Completo</span></li>
+<li class="rv"><span aria-hidden="true" class="check">✓</span><span>Mini-App “Sessão Mãos Livres” no plano Completo</span></li>
+</ul>
 <a class="cta square" href="#oferta">Ver planos a partir de R$ 12,90</a>
-<p class="foot">Pagamento único · Material 100% digital (e-mail e WhatsApp)</p>
+<p class="foot">Pagamento único · Material digital, sem envio físico</p>
 </div></section>
-<!-- 02 · Fotos de uso verticais, com a amostra real ao ampliar -->
-<section class="benefits" id="beneficios"><div class="wrap">
-<h2 class="rv">Veja como a massagem guiada funciona</h2><div class="bar rv"></div>
-<div class="carousel" id="carousel" data-captions='["01 \u00b7 Ombros Tensos \u00b7 Deslize para fora em press\u00e3o 2/5", "06 \u00b7 Palma Inteira \u00b7 Deslize sem for\u00e7ar os polegares", "100 \u00b7 Spa em Casa \u00b7 Roteiro guiado de 45 min \u00b7 S\u00f3 no Completo", "05 \u00b7 P\u00e9s Cansados \u00b7 Do tornozelo \u00e0 sola em 3 passos"]'>
-<button type="button" class="card" data-slide="0" data-texto="Carta 01 · Ombros Tensos (casal · cama ou sofá · 5 min · pressão 2/5). 1. Apoie as mãos nos ombros e deslize para fora aquecendo (120 s). 2. Polegares na base do pescoço em círculos suaves (60 s). 3. Amasse o trapézio alternando as mãos em ritmo calmo (120 s). Evite a garganta e a coluna. Pare se houver desconforto." aria-label="Ver 01 · Ombros Tensos · Deslize para fora em pressão 2/5">
-<span class="frame" data-selo="Nos dois planos"><img src="artes/carta-ombros.webp" width="1086" height="1448" loading="lazy" data-real="artes/carta-ombros.webp" alt="01 · Ombros Tensos · Deslize para fora em pressão 2/5"></span>
-</button><button type="button" class="card" data-slide="1" data-texto="Carta 06 · Palma Inteira (casal · cama ou sofá · 3 min · pressão 1/5 superficial). 1. Apoie o antebraço da pessoa numa almofada (30 s). 2. Deslize com a palma e deixe o polegar solto (90 s). 3. Se o punho dobrar, aproxime o assento (60 s). Não force as juntas. Pare se houver desconforto." aria-label="Ver 06 · Palma Inteira · Deslize sem forçar os polegares">
-<span class="frame" data-selo="Nos dois planos"><img src="artes/carta-palma.webp" width="1086" height="1448" loading="lazy" data-real="artes/carta-palma.webp" alt="06 · Palma Inteira · Deslize sem forçar os polegares"></span>
-</button><button type="button" class="card" data-slide="2" data-texto="Carta 100 · Spa em Casa (casal · cama · 45 min · pressão 2/5 leve · Exclusivo do Completo). Sequência encadeada pronta: Ombros (52 → 65), Braços (64 → 63), Mãos (62 → 61), Costas (66 → 23), Lombar e pernas (68 → 69), Pernas (25 → 26) e Pés (27 → 71 → 70). No Completo, acompanhe também no Mini-App Sessão Mãos Livres." aria-label="Ver 100 · Spa em Casa · Roteiro guiado de 45 min · Só no Completo">
-<span class="frame" data-selo="Exclusivo do Completo"><img src="artes/carta-roteiro-spa.webp" width="1086" height="1448" loading="lazy" data-real="artes/carta-roteiro-spa.webp" alt="100 · Spa em Casa · Roteiro guiado de 45 min · Só no Completo"></span>
-</button><button type="button" class="card" data-slide="3" data-texto="Carta 05 · Pés Cansados (casal · cama ou sofá · 5 min · pressão 2/5). 1. Envolva o pé entre as mãos e deslize do tornozelo aos dedos (60 s). 2. Apoie o calcanhar e alongue suavemente a ponta dos dedos (180 s). 3. Finalize com círculos lentos na sola e deixe descansar (60 s). Não force os dedos. Seque os pés antes de levantar." aria-label="Ver 05 · Pés Cansados · Do tornozelo à sola em 3 passos">
-<span class="frame" data-selo="Nos dois planos"><img src="artes/carta-pes.webp" width="1086" height="1448" loading="lazy" data-real="artes/carta-pes.webp" alt="05 · Pés Cansados · Do tornozelo à sola em 3 passos"></span>
-</button><button type="button" id="car-prev" class="arrow prev" aria-label="Carta anterior">‹</button>
-<button type="button" id="car-next" class="arrow next" aria-label="Próxima carta">›</button>
-</div>
-<p class="caption rv" id="car-caption"></p>
-<div class="dots"><button type="button" data-dot="0" aria-label="01 · Ombros Tensos · Deslize para fora em pressão 2/5"></button><button type="button" data-dot="1" aria-label="06 · Palma Inteira · Deslize sem forçar os polegares"></button><button type="button" data-dot="2" aria-label="100 · Spa em Casa · Roteiro guiado de 45 min · Só no Completo"></button><button type="button" data-dot="3" aria-label="05 · Pés Cansados · Do tornozelo à sola em 3 passos"></button></div>
-</div>
-<dialog aria-label="Amostra ampliada" class="lightbox" id="lightbox">
-<button id="lightbox-close" type="button">Fechar ×</button><img alt="" id="lightbox-img"><p id="leitura"></p>
-</dialog></section>
-<!-- 03 · Inventário curto -->
-<section id="objetivos"><div class="narrow count">
-<p class="num rv"><b>5 momentos</b><br>de massagem guiada em casa</p><p class="rv">Por onde você quer começar hoje?</p></div>
 
-<div class="objetivos">
-<div class="objetivo" >
-<button type="button" class="zoom" aria-label="Ampliar Ombros e pescoço · Soltar a tensão sem apertar errado"><img src="artes/carta-ombros.webp" alt="Ombros e pescoço · Soltar a tensão sem apertar errado" width="1086" height="1448" loading="lazy" decoding="async"></button>
-<p><b>Ombros e pescoço</b>Soltar a tensão sem apertar errado</p>
-</div><div class="objetivo" >
-<button type="button" class="zoom" aria-label="Ampliar Costas · Deslizar ao lado da coluna sem tocar nos ossos"><img src="artes/carta-costas.webp" alt="Costas · Deslizar ao lado da coluna sem tocar nos ossos" width="1086" height="1448" loading="lazy" decoding="async"></button>
-<p><b>Costas</b>Deslizar ao lado da coluna sem tocar nos ossos</p>
-</div><div class="objetivo" >
-<button type="button" class="zoom" aria-label="Ampliar Pés cansados · Seguir a ordem certa sem improvisar"><img src="artes/carta-pes.webp" alt="Pés cansados · Seguir a ordem certa sem improvisar" width="1086" height="1448" loading="lazy" decoding="async"></button>
-<p><b>Pés cansados</b>Seguir a ordem certa sem improvisar</p>
-</div><div class="objetivo" >
-<button type="button" class="zoom" aria-label="Ampliar Antes de dormir · Toques faciais lentos de 3 min"><img src="artes/carta-rosto.webp" alt="Antes de dormir · Toques faciais lentos de 3 min" width="1086" height="1448" loading="lazy" decoding="async"></button>
-<p><b>Antes de dormir</b>Toques faciais lentos de 3 min</p>
-</div><div class="objetivo" >
-<button type="button" class="zoom" aria-label="Ampliar Autocuidado solo · Aliviar mãos e ombros sozinho(a)"><img src="artes/carta-pausa-solo.webp" alt="Autocuidado solo · Aliviar mãos e ombros sozinho(a)" width="1086" height="1448" loading="lazy" decoding="async"></button>
-<p><b>Autocuidado solo</b>Aliviar mãos e ombros sozinho(a)</p>
-</div></div>
-<p class="center"><a class="cta " href="#oferta">Comparar os planos</a></p></section>
-<!-- 04 · Antes, depois e modo de uso -->
-<section id="preparo" style="padding-top:1rem"><div class="wrap">
-<h2 class="rv">Como fica a massagem na prática?</h2><div class="bar rv"></div>
-<div class="dupla"><button type="button" class="zoom" aria-label="Ampliar 08 · Creme na medida · Prepare o ambiente (2 min)"><img src="artes/carta-creme.webp" alt="08 · Creme na medida · Prepare o ambiente (2 min)" width="1086" height="1448" loading="lazy" decoding="async"></button><button type="button" class="zoom" aria-label="Ampliar 01 · Ombros tensos · Soltura do trapézio (5 min)"><img src="artes/carta-ombros.webp" alt="01 · Ombros tensos · Soltura do trapézio (5 min)" width="1086" height="1448" loading="lazy" decoding="async"></button></div><div class="rotina"><p><b>Antes</b>Você improvisa, fica na dúvida se começa pelas costas ou pelos pés e para em 2 minutos com os polegares doendo.</p><p><b>Com a massagem guiada</b>Você abre uma carta e segue 3 movimentos ilustrados na ordem certa, sem vídeo longo e sem travar.</p></div></div><div class="trio">
-<article class="rv"><div class="icon i1">1</div><h3>Prepare em 2 minutos</h3><p>Abra a carta 08 (Creme na medida): aqueça creme corporal comum entre as palmas e combine um sinal de pausa.</p></article><article class="rv"><div class="icon i2">2</div><h3>Siga os 3 gestos da carta</h3><p>Na carta 01 (Ombros tensos), apoie as mãos nos ombros, deslize para fora e alterne em pressão 2/5.</p></article><article class="rv"><div class="icon i3">3</div><h3>Poupe as mãos no ritmo</h3><p>Alterne com a palma inteira (carta 06) quando cansar — ou use o Mini-App Mãos Livres no Completo.</p></article></div><p class="center"><a class="cta orange" href="#oferta">Ver os dois planos</a></p></section>
-<!-- 05 · Identificação -->
-<section class="ideal" style="padding-top:1rem"><div class="wrap"><h2 class="rv">Isso acontece quando você tenta fazer massagem?</h2>
-<ul class="ideal-checklist">
-<li class="rv"><span aria-hidden="true" class="check">✓</span><span>Você trava na hora sem saber se começa pelas costas, pelos ombros ou pelos pés?</span></li><li class="rv"><span aria-hidden="true" class="check">✓</span><span>Começa querendo agradar, mas para em 2 minutos porque os polegares já estão doendo?</span></li><li class="rv"><span aria-hidden="true" class="check">✓</span><span>Cansa de vídeo de 1 hora ou de dar zoom no celular com a mão cheia de creme?</span></li></ul></div></section>
-<!-- 06 · Situações de uso, sem simular depoimentos -->
-<section id="situacoes" class="testi" style="padding-top:1rem"><h2 class="rv">Uma carta para cada momento</h2>
-<div class="testi-row rv" id="testi-row">
-<figure class="tcard"><button type="button" class="zoom" aria-label="Ampliar 02 · Costas Rígidas · Mãos abertas ao lado da coluna (nunca sobre os ossos), deslizando até a lombar em leque."><img src="artes/carta-costas.webp" alt="02 · Costas Rígidas · Mãos abertas ao lado da coluna (nunca sobre os ossos), deslizando até a lombar em leque." width="1086" height="1448" loading="lazy" decoding="async"></button><blockquote>Mãos abertas ao lado da coluna (nunca sobre os ossos), deslizando até a lombar em leque.</blockquote>
-<figcaption><span class="tname">Na cama, sem maca</span><span class="trole">02 · Costas Rígidas</span></figcaption></figure><figure class="tcard"><button type="button" class="zoom" aria-label="Ampliar 95 · No Sofá a Dois (Completo) · Roteiro guiado de 20 minutos encadeando ombros, braços e mãos sem travar no meio."><img src="artes/carta-sofa-dois.webp" alt="95 · No Sofá a Dois (Completo) · Roteiro guiado de 20 minutos encadeando ombros, braços e mãos sem travar no meio." width="1086" height="1448" loading="lazy" decoding="async"></button><blockquote>Roteiro guiado de 20 minutos encadeando ombros, braços e mãos sem travar no meio.</blockquote>
-<figcaption><span class="tname">No sofá a dois</span><span class="trole">95 · No Sofá a Dois (Completo)</span></figcaption></figure><figure class="tcard"><button type="button" class="zoom" aria-label="Ampliar 33 · Pausa no Teclado · Apoie o antebraço na mesa, deslize do dorso da mão até os dedos e solte a tensão em 3 min."><img src="artes/carta-pausa-solo.webp" alt="33 · Pausa no Teclado · Apoie o antebraço na mesa, deslize do dorso da mão até os dedos e solte a tensão em 3 min." width="1086" height="1448" loading="lazy" decoding="async"></button><blockquote>Apoie o antebraço na mesa, deslize do dorso da mão até os dedos e solte a tensão em 3 min.</blockquote>
-<figcaption><span class="tname">Autocuidado no trabalho</span><span class="trole">33 · Pausa no Teclado</span></figcaption></figure><figure class="tcard"><button type="button" class="zoom" aria-label="Ampliar 04 · Mente Acelerada · Envolva o queixo, deslize suave até a testa e finalize com círculos lentos nas têmporas."><img src="artes/carta-rosto.webp" alt="04 · Mente Acelerada · Envolva o queixo, deslize suave até a testa e finalize com círculos lentos nas têmporas." width="1086" height="1448" loading="lazy" decoding="async"></button><blockquote>Envolva o queixo, deslize suave até a testa e finalize com círculos lentos nas têmporas.</blockquote>
-<figcaption><span class="tname">Antes de dormir</span><span class="trole">04 · Mente Acelerada</span></figcaption></figure></div><p class="hint rv">Deslize para ver os exemplos e toque na carta para ampliar.</p><p class="center"><a class="cta " href="#oferta">Escolher meu plano</a></p></section><!-- 07 · Materiais incluídos -->
-<section class="bonus"><div class="wrap center"><span class="badge rv">Exclusivos do Plano Completo</span><h2 class="rv" style="margin-top:1.2rem">Guia de uso e 3 bônus inclusos</h2><p class="intro">Os dois planos trazem o Guia de Uso por Código (creme comum, postura das mãos, pressão 1 a 5 e zonas seguras). O Completo soma 3 bônus:</p></div>
-<div class="bonus-grid"><article class="bonus-card c1 rv"><span class="tag">Bônus 1 · No Completo</span><button type="button" class="amostra" data-guia="artes/bonus-automassagem.webp" data-texto="Amostra do Bônus 1 · Pausa solo de ombro ao colo (5 min · pressão 2/5): Sente com apoio. Leve a mão direita ao ombro esquerdo, deslize devagar pelo lado de fora do braço até o meio, solte a mão no colo e troque. Evite a garganta e a coluna. Conteúdo educativo de relaxamento."><img src="artes/bonus-automassagem.webp" alt="12 Automassagens Pescoço &amp; Ombros" width="1254" height="1254" loading="lazy" decoding="async">Ler amostra</button><h3>12 Automassagens Pescoço &amp; Ombros</h3><p>Sequências solo de 3 a 5 minutos para aliviar o fim do dia sozinho(a).</p></article>
-<article class="bonus-card c2 rv"><span class="tag">Bônus 2 · No Completo</span><button type="button" class="amostra" data-guia="artes/bonus-casal-15min.webp" data-texto="Amostra do Bônus 2 · Sequência na cama (15 min · casal · pressão 2/5): Acomode um travesseiro baixo sob o peito ou tornozelos e combine um sinal de pausa. Siga 01 Ombros Tensos (5 min) → 02 Costas Rígidas (5 min) → 05 Pés Cansados (5 min). Nunca pressione ossos nem coluna."><img src="artes/bonus-casal-15min.webp" alt="Protocolo Casal 15 min Sem Maca" width="1254" height="1254" loading="lazy" decoding="async">Ler amostra</button><h3>Protocolo Casal 15 min Sem Maca</h3><p>Roteiro guiado na cama ou no sofá usando travesseiros comuns.</p></article>
-<article class="bonus-card c3 rv"><span class="tag">Bônus 3 · No Completo</span><button type="button" class="amostra" data-guia="artes/bonus-oleos-creme.webp" data-texto="Amostra do Bônus 3 · Preparo rápido (2 min): Escolha um creme corporal já conhecido ou óleo vegetal suave. Aqueça uma pequena porção entre as palmas — sem fogo nem micro-ondas. Teste no próprio antebraço e retire o excesso para não escorregar. Evite olhos e pele irritada."><img src="artes/bonus-oleos-creme.webp" alt="Guia de Óleos &amp; Creme Morno" width="1254" height="1254" loading="lazy" decoding="async">Ler amostra</button><h3>Guia de Óleos &amp; Creme Morno</h3><p>Qual creme corporal usar e como aquecer entre as palmas sem complicação.</p></article>
-</div><p class="center"><a class="cta " href="#oferta">Ver planos</a></p></section><!-- 08 · Oferta e checkout, antes da lista detalhada -->
-<section class="pricing" id="oferta" style="padding-top:1rem"><div class="wrap">
-<h2 class="rv">Qual plano combina com você?</h2>
-<p class="intro">O Essencial traz 50 cartas, versão A4 e o Guia de Uso. O Completo dobra para 100 cartas e soma 16 roteiros guiados, Mini-App Mãos Livres e 3 bônus.</p>
-<div class="planos">
-<article class="plan"><div class="kit">
-<img src="artes/capa-essencial.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><img src="artes/carta-ombros.webp" alt="" width="1086" height="1448" loading="lazy" decoding="async"><img src="artes/carta-palma.webp" alt="" width="1086" height="1448" loading="lazy" decoding="async"></div><h3>Baralho Essencial</h3>
-<strong>R$ 12,90</strong><small>Pagamento único</small>
-<ul><li>50 cartas ilustradas (PDF no celular)</li><li>Versão A4 pronta para imprimir</li><li>Guia de Uso (postura, pressão 1 a 5 e zonas seguras)</li><li>Acesso digital por e-mail e WhatsApp</li></ul>
-<a class="cta" data-checkout="E01" data-valor="12,90" href="#simulacao">Quero o Essencial por R$ 12,90 <span aria-hidden="true">→</span></a>
+<!-- 02 · Benefícios práticos + vitrine do Mini-App + marquee contínuo de 10 cartas reais -->
+<section id="beneficios" aria-label="Como conduzir a sessão">
+<div class="sol"><div><h2>Conduza a sessão<br><em>sem travar no&nbsp;meio</em></h2>
+<ul>
+<li>Escolha uma carta pela <b>região que pede alívio.</b></li>
+<li>Veja <b>como usar palmas e antebraço</b> sem cansar os polegares.</li>
+<li>Siga a <b>ordem certa dos movimentos</b> usando creme corporal comum.</li>
+<li><b>Ajuste a pressão (1 a 3/5)</b> conforme o conforto de quem recebe.</li>
+</ul></div>
+<button type="button" class="zoom aparelho"><img width="1000" height="1000" src="v5-artes/uso-miniapp.png" alt="Mini-App Sessão Mãos Livres no tablet e celular com cartas reais do Baralho do Toque"></button></div>
+<p class="resumo">Use as cartas na tela do celular ou impressas em A4.<br><strong>No&nbsp;plano&nbsp;Completo,</strong> filtre por região e tempo e deixe o Mini-App guiar sem encostar no telefone com a mão de creme.</p>
+<div class="visor"><div class="rolo"><div class="lote"><button type="button" class="amostra-mini" aria-label="Destacar Ombros Tensos · Soltura do Trapézio"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-01.png" alt="Ombros Tensos · Soltura do Trapézio"></button><button type="button" class="amostra-mini" aria-label="Destacar Costas Rígidas · Deslizamento em Leque"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-02.png" alt="Costas Rígidas · Deslizamento em Leque"></button><button type="button" class="amostra-mini" aria-label="Destacar Peso na Lombar · Calor e Amassamento"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-03.png" alt="Peso na Lombar · Calor e Amassamento"></button><button type="button" class="amostra-mini" aria-label="Destacar Mente Acelerada · Relaxamento Facial"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-04.png" alt="Mente Acelerada · Relaxamento Facial"></button><button type="button" class="amostra-mini" aria-label="Destacar Pés Cansados · Ritual dos Pés"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-05.png" alt="Pés Cansados · Ritual dos Pés"></button><button type="button" class="amostra-mini" aria-label="Destacar Nuca Travada · Alívio Cervical"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-06.png" alt="Nuca Travada · Alívio Cervical"></button><button type="button" class="amostra-mini" aria-label="Destacar Escápulas Soltas · Base da Palma"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-07.png" alt="Escápulas Soltas · Base da Palma"></button><button type="button" class="amostra-mini" aria-label="Destacar Mãos Cansadas · Pausa Pós-Teclado"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-08.png" alt="Mãos Cansadas · Pausa Pós-Teclado"></button><button type="button" class="amostra-mini" aria-label="Destacar Pernas Pesadas · Deslizamento Ascendente"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-09.png" alt="Pernas Pesadas · Deslizamento Ascendente"></button><button type="button" class="amostra-mini" aria-label="Destacar Roteiro Casal 15 min · Noite Calma"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-10.png" alt="Roteiro Casal 15 min · Noite Calma"></button></div></div></div>
+<style>
+.pg #beneficios{background:linear-gradient(#fffaf0 0%,#fffdf8 65%,#eaf4ef);color:#16382E;padding:clamp(48px,7vw,84px) 0 36px;overflow:hidden}
+.sol{width:min(100% - 44px,530px);margin:auto;display:grid;align-items:center;gap:30px}
+.pg .sol h2{font-size:clamp(1.2rem,6.1vw,2.25rem);line-height:1.15;color:#16382E;margin:0;text-align:center}
+.sol em{font-style:normal;color:#1D6B55}
+.pg .sol ul{display:grid;gap:18px;list-style:none;margin:32px auto 0;padding:0;max-width:27rem}
+.pg .sol li{font-size:clamp(1rem,1.45vw,1.125rem);line-height:1.52;font-weight:500;position:relative;padding-left:32px;text-wrap:pretty}
+.pg .sol b{font-weight:800}
+.sol li:before{content:"✓";position:absolute;left:0;top:2px;background:#E5B975;color:#16382E;border-radius:50%;font-weight:900;width:21px;height:21px;display:grid;place-content:center;font-size:14px}
+.pg .sol .aparelho{width:min(84%,340px);margin:auto;filter:drop-shadow(0 12px 14px #16382e1c)}
+.pg #beneficios .resumo{width:min(100% - 44px,660px);margin:28px auto 36px;text-align:center;font-size:clamp(1rem,1.45vw,1.125rem);line-height:1.55;text-wrap:balance}
+.resumo strong{color:#1B634E;font-weight:800}
+@media(min-width:840px){.sol{width:min(90%,1050px);grid-template-columns:1.1fr 1fr;gap:5%}.pg .sol h2{text-align:left;font-size:clamp(1.6rem,3vw,2.375rem)}.pg .sol ul{margin-left:0}.pg .sol .aparelho{width:100%;max-width:435px}.pg #beneficios .resumo{margin:42px auto}}
+.visor{overflow:hidden;padding:28px 0 26px}
+.rolo,.lote{display:flex;width:max-content}
+.rolo{animation:passar 54s linear infinite}
+.lote{gap:14px;padding-right:14px}
+.pg .amostra-mini{position:relative;width:clamp(150px,18vw,210px);padding:0;border:none;background:none;cursor:default;touch-action:pan-y pinch-zoom}
+.pg .amostra-mini img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 3px 9px #16382e24;transition:transform .22s,box-shadow .22s}
+@keyframes passar{to{transform:translateX(-50%)}}
+.rolo:has(.destaque,.amostra-mini:focus-visible){animation-play-state:paused}
+.pg .amostra-mini:is(.destaque,:focus-visible){z-index:1}
+.pg .amostra-mini:is(.destaque,:focus-visible) img{transform:scale(1.11);box-shadow:0 9px 18px #16382e40}
+@media(prefers-reduced-motion:reduce){.visor{overflow-x:auto}.rolo{animation:none}.lote[aria-hidden]{display:none}.pg .amostra-mini{touch-action:auto}.pg .amostra-mini img{transition:none}}
+</style>
+<script>
+(()=>{
+const track=document.querySelector('#beneficios .rolo'),copy=track.firstElementChild.cloneNode(true);
+copy.setAttribute('aria-hidden','true');copy.querySelectorAll('button').forEach(b=>b.tabIndex=-1);track.append(copy);
+const clear=()=>track.querySelectorAll('.destaque').forEach(c=>c.classList.remove('destaque'));
+track.querySelectorAll('.amostra-mini').forEach(c=>{
+ c.onpointerenter=e=>{if(e.pointerType==='mouse'){clear();c.classList.add('destaque')}};
+ c.onpointerleave=e=>{if(e.pointerType==='mouse')clear()};
+ c.onclick=e=>{if(e.pointerType==='mouse')return;const was=c.classList.contains('destaque');clear();if(!was)c.classList.add('destaque')};
+ c.onblur=()=>c.classList.remove('destaque')
+});
+document.addEventListener('pointerdown',e=>{if(!track.contains(e.target))clear()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')clear()});
+document.addEventListener('DOMContentLoaded',()=>document.querySelector('#lightbox-close').onclick=()=>document.querySelector('#lightbox').close())
+})()
+</script>
+<dialog aria-label="Amostra ampliada" class="lightbox" id="lightbox">
+<button id="lightbox-close" type="button">Fechar ×</button><img alt="" id="lightbox-img"/><p id="leitura"></p>
+</dialog></section>
+
+<!-- 03 · Comparação Antes vs Depois com slider interativo -->
+<section id="comparacao" aria-labelledby="dor3">
+<style>
+.pg #comparacao{background:#133128;color:#fff9eb;padding:44px 0 48px}
+#comparacao .miolo3{width:min(100% - 36px,520px);margin:auto;display:grid;gap:24px}
+.pg #dor3{font-size:clamp(1.32rem,6.1vw,2.35rem);line-height:1.16;color:#fff9eb;margin:0;text-wrap:balance}
+#dor3 span{display:block;color:#E8BE78}
+.cena3{position:relative;isolation:isolate;overflow:hidden;border-radius:19px;aspect-ratio:1;--pos:65%;background:#0d231c}
+.cena3 img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;pointer-events:none}
+.cena3 .antes3{clip-path:inset(0 clamp(24px,calc(100% - var(--pos)),calc(100% - 24px)) 0 0);filter:saturate(.65) brightness(.86)}
+.cena3 i{position:absolute;left:clamp(24px,var(--pos),calc(100% - 24px));top:0;height:100%;width:2px;transform:translateX(-50%);background:white;box-shadow:0 0 6px #0006}
+.cena3 i:after{content:'‹  ›';display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#E8BE78;color:#133128;position:absolute;top:54%;left:50%;transform:translate(-50%,-50%);font:700 27px/1 Arial;white-space:pre;box-shadow:0 3px 10px #0004}
+.cena3 input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cena3:focus-within{outline:3px solid #E8BE78;outline-offset:4px}
+.tabs3{display:flex;margin:16px auto 0;border:1px solid #a4c4b875;border-radius:28px;padding:4px}
+.pg .tabs3 button{flex:1;font:700 clamp(13px,3.6vw,16px) Montserrat,sans-serif;border:0;background:none;color:#fff9eb;min-height:43px;border-radius:24px;cursor:pointer}
+.pg .tabs3 button[aria-pressed=true]{background:#E8BE78;color:#133128}
+.texto3{display:grid}
+.pg .texto3 ul{grid-area:1/1;list-style:none;margin:0;padding:0;line-height:1.48;font-size:clamp(16px,1.5vw,18px)}
+.texto3 ul[aria-hidden=true]{visibility:hidden}
+.texto3 li{padding:16px 0 16px 34px;position:relative}
+.texto3 li+li{border-top:1px solid #ffffff30}
+.texto3 li:before{position:absolute;left:0;top:18px;content:'?';border:1.5px solid #E8BE78;color:#E8BE78;width:21px;height:21px;border-radius:50%;text-align:center;font-weight:800;font-size:14px}
+.texto3 ul+ul li:before{content:'✓';background:#E8BE78;color:#133128}
+.texto3 b{color:#F1D096}
+@media(min-width:900px){.pg #comparacao{padding:70px 0}#comparacao .miolo3{width:min(90%,1060px);grid-template-columns:46% 1fr;gap:22px 6%;align-items:center}.demo3{grid-area:1/1/3/2}.pg #dor3{text-align:left;align-self:end;font-size:clamp(28px,3vw,38px)}.corpo3{align-self:start}}
+.pg .colecao3{display:block;width:100%;max-width:520px;margin:18px auto 0;border-radius:16px}
+@media(min-width:900px){.pg .colecao3{max-width:395px}.demo3{align-self:center}}
+</style>
+<div class="miolo3"><h2 id="dor3">Você quer aliviar a tensão em casa. <span>Mas improvisa por 2 minutos e trava.</span></h2>
+<div class="demo3"><div class="cena3">
+<img loading="lazy" width="1000" height="667" src="v5-artes/depois-alivio.jpg" alt="Com o Baralho do Toque, mãos abertas deslizam no ritmo certo em luz acolhedora.">
+<img loading="lazy" width="1080" height="1080" class="antes3" src="v5-artes/antes-tensao.webp" alt="Sem roteiro, a tentativa de massagem cansa os polegares e para na metade.">
+<i aria-hidden="true"></i><input type="range" min="0" max="100" value="35" aria-label="Comparar massagem sem e com o Baralho do Toque" aria-valuetext="Sem o Baralho" style="direction:rtl">
+</div><div class="tabs3"><button type="button" aria-pressed="true">Sem o Baralho</button><button type="button" aria-pressed="false">Com o Baralho</button></div></div>
+<div class="corpo3"><div class="texto3">
+<ul aria-hidden="false">
+<li>Você aperta no improviso e <b>para em 2 minutos</b> sem saber o próximo passo.</li>
+<li>Fica na dúvida se <b>começa pelas costas ou pelos pés</b> e qual força usar.</li>
+<li>Seus <b>polegares doem rápido</b> e você desiste antes da metade.</li>
+</ul>
+<ul aria-hidden="true">
+<li>No Completo, você tem <b>100 cartas ilustradas e 16 roteiros prontos</b> (15, 20 e 45 min).</li>
+<li>O <b>Mini-App Mãos Livres</b> avança o cronômetro sozinho com sino suave e tela acesa.</li>
+<li>Postura guiada com <b>palmas abertas e creme comum</b>, sem precisar de maca.</li>
+</ul>
+</div><img width="1050" height="700" class="colecao3" loading="lazy" src="v5-artes/colecao-completa.png" alt="Plano Completo com Baralho do Toque, 3 bônus e Mini-App no celular"></div></div>
+<script>
+(()=>{const root=document.querySelector('#comparacao'),slider=root.querySelector('input'),tabs=root.querySelectorAll('button'),lists=root.querySelectorAll('ul');
+function render(){const after=Number(slider.value)>=50;slider.parentElement.style.setProperty('--pos',(100-slider.value)+'%');slider.setAttribute('aria-valuetext',tabs[+after].textContent);tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===+after));lists[i].setAttribute('aria-hidden',String(i!==+after))})}
+slider.oninput=render;tabs.forEach((b,i)=>b.onclick=()=>{slider.value=i?96:4;render()});render()})();
+</script></section>
+
+<!-- 04 · Leque 3D das 5 cartas reais + Bloco Mini-App e Guia -->
+<section id="vitrine4" aria-labelledby="titulo4">
+<style>
+.pg #vitrine4{padding:48px 0 0;background:linear-gradient(#fffaf0,#fff 58%);color:#16382E;overflow:hidden}
+.pg #titulo4{font-size:clamp(21px,6vw,38px);line-height:1.14;max-width:740px;margin:0 auto 28px;padding:0 16px}
+#titulo4 span{color:#1D6B55}
+.palco4{position:relative;margin:auto;width:min(100%,580px);--w:min(82vw,390px);height:calc(var(--w)*1.48);touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+.palco4:active{cursor:grabbing}
+.pg .palco4 img{position:absolute;top:0;left:50%;width:var(--w);height:100%;object-fit:cover;border-radius:4.5%;box-shadow:0 12px 24px #16382e2b;will-change:transform,opacity;pointer-events:none}
+.pg #vitrine4 .detalhes4{margin:30px auto 0;text-align:center;max-width:510px;padding:0 20px}
+.pg #vitrine4 h3{font:900 clamp(24px,6.3vw,36px)/1.15 Montserrat,sans-serif;letter-spacing:-.035em;color:#16382E;margin:0}
+#vitrine4 h3 b{color:#B85530;font-weight:900}
+.pg #vitrine4 p{font-size:16px;line-height:1.5;margin:16px auto;text-wrap:pretty}
+.pg #vitrine4 ul{text-align:left;padding:0;list-style:none;margin:24px 0 0}
+.pg #vitrine4 li{padding:15px 0 15px 34px;position:relative;line-height:1.48;font-size:16px}
+#vitrine4 li+li{border-top:1px solid #d5e6df}
+#vitrine4 li:before{position:absolute;left:0;top:15px;content:'✓';background:#dff2e9;color:#165b44;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:900}
+@media(min-width:960px){.grade4{display:grid;grid-template-columns:1.12fr 1fr;gap:4%;align-items:center;width:min(94%,1120px);margin:auto}.pg #vitrine4 .detalhes4{text-align:left;margin:0 auto}.pg #titulo4{margin-bottom:48px}.pg #vitrine4{padding:68px 0 0}.palco4{--w:min(35vw,395px)}}
+@media(prefers-reduced-motion:reduce){.pg .palco4 img{transition:none}}
+</style>
+<h2 id="titulo4">Veja os benefícios e um pouco do que <span>você vai receber</span></h2>
+<div class="grade4"><div class="palco4" tabindex="0" aria-description="Toque para pausar ou retomar. Deslize para trocar de carta." role="region" aria-label="Amostras reais das cinco regiões" aria-roledescription="carrossel">
+<img loading="lazy" width="420" height="630" alt="Carta #01 · Ombros Tensos" src="v5-artes/mini-01.png" draggable="false">
+<img loading="lazy" width="420" height="630" alt="Carta #02 · Costas Rígidas" src="v5-artes/mini-02.png" draggable="false">
+<img loading="lazy" width="420" height="630" alt="Carta #03 · Peso na Lombar" src="v5-artes/mini-03.png" draggable="false">
+<img loading="lazy" width="420" height="630" alt="Carta #04 · Mente Acelerada" src="v5-artes/mini-04.png" draggable="false">
+<img loading="lazy" width="420" height="630" alt="Carta #05 · Pés Cansados" src="v5-artes/mini-05.png" draggable="false">
+</div>
+<div class="detalhes4"><h3><b>100</b> cartas + <b>3</b> bônus<br>no plano Completo</h3>
+<p><strong>Como fazer uma massagem gostosa sem nunca ter feito curso?</strong> Abra a Carta #01 (Ombros Tensos): ela mostra o aquecimento, a direção das mãos e o tempo de cada movimento.</p>
+<ul>
+<li><b>Cubra todas as regiões</b> com cartas de ombros, costas, lombar, pés, rosto, cabeça e automassagem solo.</li>
+<li><b>Poupe seus polegares</b> com orientações claras de postura, peso do corpo e zonas seguras para pular.</li>
+<li><b>Use no celular ou no papel</b> (PDF Mobile + A4 imprimível) ou ative o Mini-App Mãos Livres no Completo.</li>
+</ul>
+<p>O <strong>Essencial</strong> inclui <strong>50 cartas</strong> + Guia de Uso por Código.</p></div></div>
+
+<aside class="extra4" aria-label="Mini-App e Guia de Uso">
+<style>
+.pg .extra4{display:flex;justify-content:center;align-items:center;gap:3%;position:relative;isolation:isolate;padding:24px 12px 30px;background:linear-gradient(transparent 68%,#fff8ec 68%);margin-top:10px}
+.extra4 .ap4{width:min(49vw,265px);position:relative;aspect-ratio:1.03}
+.ap4 img{position:absolute;display:block;background:#141817;box-shadow:0 0 0 1px #8e918d,0 9px 14px -4px #06292655;border:1px solid #333}
+.ap4 img:first-child{width:71%;padding:3%;border-radius:7%;left:4%;top:0;transform:rotate(-6deg)}
+.ap4 img:nth-child(2){width:35%;padding:1.5%;border-radius:16% / 8%;right:4%;bottom:0;transform:rotate(5deg)}
+.pg .extra4 .copy4{color:#16382E;text-align:left;padding-bottom:6px;align-self:flex-start;margin-top:min(7vw,40px);margin-left:1%}
+.pg .extra4 strong{display:block;font-size:clamp(16px,4.65vw,33px);font-weight:900;letter-spacing:-.045em;line-height:1.2;white-space:nowrap}
+.extra4 strong b{color:#B85530}
+.pg .ap4 .fonte{position:absolute;width:39%;margin:0;bottom:-4%;right:-15%;filter:drop-shadow(0 6px 4px #08293040);transform:rotate(3deg)}
+.pg .ap4 .fonte img{position:static;width:100%;background:none;border:0;box-shadow:none;transform:none;padding:0;border-radius:6px}
+</style>
+<div class="ap4">
+<img width="560" height="738" loading="lazy" src="v5-artes/tablet-miniapp.png" alt="Mini-App Sessão Mãos Livres no tablet">
+<img width="390" height="844" loading="lazy" src="v5-artes/celular-miniapp.png" alt="Cronômetro Mãos Livres no modo quarto escuro">
+<button type="button" class="zoom fonte" aria-label="Abrir amostra do Guia de Uso por Código"><img width="340" height="510" alt="Amostra real do Guia de Uso por Código" loading="lazy" src="v5-artes/guia-uso.png"></button>
+</div>
+<div class="copy4"><strong><b>+</b> Mini-App<br>e Guia de Uso!</strong></div></aside>
+<script>
+(()=>{const box=document.querySelector('.palco4'),cards=[...box.querySelectorAll('img')];let n=0,start=null,last=0,frame,visible=false,paused=false,origin,step;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const topCard=cards[0].cloneNode();topCard.setAttribute('aria-hidden','true');topCard.style.zIndex='10';box.append(topCard);
+function draw(){
+ n=(n%5+5)%5;
+ const index=Math.floor(n),t=n-index;
+ const q=Math.max(0,Math.min(1,(t-.41)/.18)),blend=q*q*(3-2*q);
+ cards.forEach((im,j)=>{
+ const x=(j-n+7.5)%5-2.5,k=Math.abs(x);
+ const offset=21*x+10*Math.tanh(2*x);
+ const scale=1-.085*Math.min(k,2);
+ im.style.transform='translate3d('+(offset-50)+'%,0,0) scale('+scale+')';
+ im.style.opacity=Math.max(0,Math.min(1,(2.5-k)*3,1.12-.2*k));
+ im.style.zIndex=String(6-Math.round(k*2));
+ im.setAttribute('aria-hidden',String(Math.round(n)%5!==j))
+ });
+ const front=cards[index];
+ if(topCard.src!==front.src)topCard.src=front.src;
+ topCard.style.transform=front.style.transform;
+ topCard.style.opacity=1-blend;
+ if(t>.41&&t<.99)cards[(index+1)%5].style.zIndex='9';
+}
+function tick(t){if(last)n+=Math.min(65,t-last)/4800;last=t;draw();frame=requestAnimationFrame(tick)}
+function schedule(){cancelAnimationFrame(frame);last=0;if(visible&&!document.hidden&&!paused&&!reduced.matches&&start===null)frame=requestAnimationFrame(tick)}
+draw();new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()}).observe(box);
+document.addEventListener('visibilitychange',schedule);reduced.addEventListener('change',schedule);
+box.onpointerdown=e=>{if(!e.isPrimary)return;start=e.clientX;origin=n;step=cards[0].offsetWidth*.38;box.setPointerCapture(e.pointerId);schedule()};
+box.onpointermove=e=>{if(start!==null&&e.isPrimary){n=origin+(start-e.clientX)/step;draw()}};
+box.onpointercancel=()=>{start=null;schedule()};
+box.onpointerup=e=>{if(start===null||!e.isPrimary)return;let delta=start-e.clientX;if(Math.abs(delta)<8)paused=!paused;else n=origin+delta/step;if(reduced.matches)n=Math.round(n);draw();start=null;schedule()};
+box.onkeydown=e=>{if(['ArrowLeft','ArrowRight',' ','Enter'].includes(e.key)){e.preventDefault();if(e.key.startsWith('Arrow'))n=Math.round(n)+(e.key==='ArrowLeft'?-1:1);else paused=!paused;draw();schedule()}}
+})();
+</script></section>
+
+<!-- 05 · Cenas reais na prática (carrossel horizontal padrão V5 — 100% White) -->
+<section id="relatos" aria-labelledby="titulo-relatos">
+<style>
+.pg #relatos{background:white;text-align:center;padding:clamp(36px,6vw,68px) 0}
+#relatos h2{max-width:24ch;margin:0 auto 26px;text-wrap:balance;padding:0 12px;text-transform:uppercase}
+#relatos h2 span{color:#1D6B55}
+#relatos .prints{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:0 16px 8px;max-width:1144px;margin:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+#relatos .prints::-webkit-scrollbar{display:none}
+#relatos .cena-card{flex:none;width:min(80vw,330px);scroll-snap-align:start;background:#fffaf0;border:1px solid #e8dcc8;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 8px 20px #16382e12}
+#relatos .cena-card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+#relatos .cena-card div{padding:13px 15px}
+#relatos .cena-card strong{display:block;font-size:15px;color:#16382E;margin-bottom:3px}
+#relatos .cena-card span{font-size:13px;color:#5c5147;line-height:1.4;display:block}
+#relatos .cta{background:#16382E;color:white;box-shadow:0 4px #0b1f19;width:fit-content;max-width:92%;font-size:clamp(12px,3.5vw,16px);padding:16px 22px;margin-top:20px}
+#plano-completo{scroll-margin-top:64px}
+@media(pointer:fine){#relatos .prints{cursor:grab;user-select:none}#relatos .prints.drag{cursor:grabbing;scroll-snap-type:none}}
+</style>
+<h2 id="titulo-relatos">Uma carta certa para <span>cada momento em casa</span></h2>
+<div class="prints" tabindex="0" role="region" aria-label="Cinco momentos reais de uso do Baralho do Toque">
+<article class="cena-card"><img src="v5-artes/cena-01.webp" width="900" height="1200" draggable="false" loading="lazy" alt="Fim de expediente: soltura de ombros em 5 minutos"><div><strong>Ombros pós-expediente · 5 min</strong><span>Apoie o celular ao lado e siga os 3 movimentos no trapézio sem forçar os polegares.</span></div></article>
+<article class="cena-card"><img src="v5-artes/cena-02.webp" width="900" height="1200" draggable="false" loading="lazy" alt="Costas em leque na cama comum"><div><strong>Costas em leque na cama · 10 min</strong><span>Deslizamentos amplos ao lado da coluna usando creme corporal comum aquecido.</span></div></article>
+<article class="cena-card"><img src="v5-artes/cena-03.webp" width="900" height="1200" draggable="false" loading="lazy" alt="Ritual de pés cansados no sofá"><div><strong>Pés cansados antes de dormir · 5 min</strong><span>Sequência suave na sola e no arco para desacelerar no sofá no fim da noite.</span></div></article>
+<article class="cena-card"><img src="v5-artes/cena-04.webp" width="900" height="1200" draggable="false" loading="lazy" alt="Pausa solo no rosto e mandíbula"><div><strong>Mente acelerada (solo) · 3 min</strong><span>Toque levíssimo na testa, têmporas e mandíbula para fazer sozinho(a).</span></div></article>
+<article class="cena-card"><img src="v5-artes/cena-05.webp" width="900" height="1200" draggable="false" loading="lazy" alt="Noite de spa completa a dois"><div><strong>Roteiro Spa a Dois · 20 a 45 min</strong><span>Cartas encadeadas na ordem exata, do aquecimento ao encerramento calmo.</span></div></article>
+</div>
+<a class="cta" href="#plano-completo">Quero conhecer o plano Completo <span aria-hidden="true">→</span></a>
+<script>
+(()=>{const el=document.querySelector('#relatos .prints');let start,left;
+el.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.button!==0)return;start=e.clientX;left=el.scrollLeft;el.setPointerCapture(e.pointerId);el.classList.add('drag')};
+el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId)&&el.classList.contains('drag'))el.scrollLeft=left+start-e.clientX};
+el.onlostpointercapture=()=>el.classList.remove('drag');
+let timer,hover=false,held=false,visible=false;
+function schedule(){
+ clearTimeout(timer);
+ if(!visible||held||hover||document.hidden||el.matches(':focus-visible')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ timer=setTimeout(()=>{
+ const end=el.scrollWidth-el.clientWidth;
+ el.scrollTo({left:el.scrollLeft>=end-2?0:el.scrollLeft+el.children[1].offsetLeft-el.children[0].offsetLeft,behavior:'smooth'});
+ schedule()
+ },10000)
+}
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(el);
+el.addEventListener('pointerenter',e=>{hover=e.pointerType==='mouse';schedule()});
+el.addEventListener('pointerleave',()=>{hover=false;schedule()});
+el.addEventListener('pointerdown',()=>{held=true;schedule()});
+for(const event of ['pointerup','pointercancel'])window.addEventListener(event,()=>{if(held){held=false;schedule()}});
+for(const event of ['scroll','focus','blur'])el.addEventListener(event,schedule);
+document.addEventListener('visibilitychange',schedule)})();
+</script></section>
+
+<!-- 06 · Bônus Exclusivos do Plano Completo -->
+<section id="extras" aria-labelledby="extras-title">
+<style>
+.pg #extras{text-align:center;padding:44px 16px 54px;background:#fffbf4}
+#extras h2{margin:14px auto 38px;text-transform:uppercase;max-width:22ch;text-wrap:balance}
+#extras h2 span{color:#1D6B55}
+#extras .kits{display:grid;gap:34px 22px;max-width:452px;margin:auto}
+#extras article{position:relative;background:white;border:1px solid #e8d7bd;border-radius:20px;padding:26px 9px 18px;box-shadow:0 8px 22px #4332140b}
+#extras article:nth-child(2){background:linear-gradient(215deg,#ffe8c8,white 45%)}
+#extras article:nth-child(3){background:linear-gradient(215deg,#d6f0e5,white 45%)}
+#extras b{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);display:flex;gap:6px;align-items:center;background:#fff8ee;border:1px solid #eacba1;border-radius:30px;box-shadow:0 3px #ecdabe;padding:6px 16px;font-size:13px;font-weight:850;text-transform:uppercase;color:#16382E}
+#extras img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 22%;border-radius:13px}
+#extras h3{font-size:clamp(16px,4vw,19px);margin:14px 4px 6px;line-height:1.22;color:#16382E}
+#extras p{margin:0 8px;font-size:14px;line-height:1.45;text-wrap:balance;color:#4f453c}
+@media(min-width:780px){#extras .kits{grid-template-columns:repeat(3,1fr);max-width:1020px}}
+</style>
+<span class="badge">Inclusos no Plano Completo</span>
+<h2 id="extras-title">Você também recebe <span>3 bônus exclusivos</span></h2>
+<div class="kits">
+<article><b><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B85530" stroke-width="2" aria-hidden="true"><path d="M2 8h20v4H2zM4 12v9h16v-9M12 21V8C0 8 6-4 12 8c6-12 12 0 0 0"/></svg>Bônus 1</b><img alt="12 Automassagens Pescoço e Ombros" decoding="async" height="1080" loading="lazy" src="v5-artes/bonus-01.webp" width="1080"/><h3>12 Automassagens Pescoço &amp; Ombros</h3><p>Sequências solo de 3 a 5 minutos para soltar a tensão do dia sem depender de ninguém.</p></article>
+<article><b><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B85530" stroke-width="2" aria-hidden="true"><path d="M2 8h20v4H2zM4 12v9h16v-9M12 21V8C0 8 6-4 12 8c6-12 12 0 0 0"/></svg>Bônus 2</b><img alt="Protocolo Casal 15 min Sem Maca" decoding="async" height="1080" loading="lazy" src="v5-artes/bonus-02.webp" width="1080"/><h3>Protocolo Casal 15 min Sem Maca</h3><p>Roteiro guiado para fazer na cama ou no sofá usando apenas travesseiros comuns.</p></article>
+<article><b><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B85530" stroke-width="2" aria-hidden="true"><path d="M2 8h20v4H2zM4 12v9h16v-9M12 21V8C0 8 6-4 12 8c6-12 12 0 0 0"/></svg>Bônus 3</b><img alt="Guia de Óleos e Creme Morno" decoding="async" height="1080" loading="lazy" src="v5-artes/bonus-03.webp" width="1080"/><h3>Guia de Óleos &amp; Creme Morno</h3><p>Como escolher e aquecer creme corporal ou óleo comum de casa para deslizar suave.</p></article>
+</div></section>
+
+<!-- 07 · Oferta e Planos (Completo PRIMEIRO, Essencial SEGUNDO — idêntico à V5) -->
+<section id="oferta" aria-label="Planos do Baralho do Toque">
+<style>
+.pg #oferta{background:white;padding:54px 14px 32px;color:#16382E}
+#oferta .opcoes5{display:grid;gap:48px 26px;max-width:460px;margin:auto}
+#oferta article{position:relative;display:flex;flex-direction:column;text-align:left;border:1px solid #e9d2ad;background:linear-gradient(#fff8ed,#fffefa 45%,#fff6e6);border-radius:17px;padding:32px clamp(14px,4vw,24px) 20px;box-shadow:0 10px 26px #183d3012}
+#oferta article+article{background:#f5faf7;border-color:#c9dfd5}
+#oferta h3{position:absolute;left:50%;top:0;transform:translate(-50%,-36%);background:#16382E;color:white;text-transform:uppercase;white-space:nowrap;font-size:12px;letter-spacing:.04em;padding:12px 19px;border-radius:10px;margin:0}
+#oferta h3:before,#oferta h4:before{content:"★";color:#d98b24;margin-right:8px}
+#oferta h3:before{color:#ffd166}
+#oferta .marca5{text-align:center;font-size:clamp(23px,6.8vw,32px);letter-spacing:-.045em;line-height:1.2;font-weight:900}
+#oferta .marca5 span{color:#1D6B55}
+#oferta p{text-align:center;font-size:14px;line-height:1.45;margin:7px auto}
+#oferta img{width:76%;max-width:270px;aspect-ratio:1;object-fit:contain;border-radius:14px;margin:6px auto 14px}
+#oferta h4{font-size:16px;margin:0 0 7px;font-weight:800}
+#oferta ul{list-style:none;padding:0;margin:0 0 12px;font-size:14px;line-height:1.45}
+#oferta li{display:flex;gap:10px;padding:3px 0}
+#oferta li:before{content:"✓";color:#157b4b;font-weight:800}
+#oferta .gifts5{margin-top:auto;border-block:1px solid #e5d5bd;padding:12px 0 6px}
+#oferta .gifts5 b{display:block;color:#a84919;font-size:15px;margin-bottom:5px}
+#oferta .gifts5 div{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650;padding:9px 0}
+#oferta .gifts5 div+div{border-top:1px solid #e8ded1}
+#oferta .valor5{font-size:56px;font-weight:900;line-height:1;letter-spacing:-.055em;text-align:center;color:#147b41;margin-bottom:16px}
+#oferta .valor5 small{font-size:22px;letter-spacing:0}
+#oferta .cta{width:100%;border-radius:10px;background:linear-gradient(110deg,#208a46,#126936);box-shadow:0 5px #0a522c;color:white;text-transform:uppercase;font-size:15px;padding:18px 8px}
+#oferta .rodape5{margin:22px auto 0;max-width:540px;text-align:center;font-size:13px}
+#oferta .rodape5 p{font-size:12px}
+@media(min-width:800px){#oferta .opcoes5{max-width:940px;grid-template-columns:1fr 1fr}}
+</style>
+<div class="opcoes5">
+<article id="plano-completo"><h3>Plano Completo</h3><div class="marca5">Baralho <span>do Toque</span></div>
+<p>100 cartas + Mini-App Mãos Livres + 3 bônus</p>
+<img width="1080" height="1080" alt="Baralho do Toque Plano Completo com 100 cartas e Mini-App" loading="lazy" src="v5-artes/plano-completo.webp"/>
+<h4>Seu material para as sessões</h4>
+<ul>
+<li>100 cartas ilustradas (PDF Mobile + A4 imprimível)</li>
+<li>16 roteiros encadeados prontos (15, 20 e 45 min)</li>
+<li>Guia de Uso por Código completo (pressão 1 a 5 e zonas seguras)</li>
+<li>Mini-App “Sessão Mãos Livres” (sem tocar no celular com creme)</li>
+</ul>
+<div class="gifts5"><b>3 bônus exclusivos inclusos</b>
+<div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B85530" stroke-width="2" aria-hidden="true"><path d="M2 8h20v4H2zM4 12v9h16v-9M12 21V8C0 8 6-4 12 8c6-12 12 0 0 0"/></svg>12 Automassagens Pescoço &amp; Ombros</div>
+<div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B85530" stroke-width="2" aria-hidden="true"><path d="M2 8h20v4H2zM4 12v9h16v-9M12 21V8C0 8 6-4 12 8c6-12 12 0 0 0"/></svg>Protocolo Casal 15 min Sem Maca</div>
+<div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B85530" stroke-width="2" aria-hidden="true"><path d="M2 8h20v4H2zM4 12v9h16v-9M12 21V8C0 8 6-4 12 8c6-12 12 0 0 0"/></svg>Guia de Óleos &amp; Creme Morno</div>
+</div>
+<p>Pagamento único de</p><div class="valor5"><small>R$</small> 27,00</div>
+<a class="cta" data-checkout="F02" data-valor="27,00" data-px-value="27.00" href="#plano-completo" onclick="event.preventDefault();document.getElementById('escolha').textContent='Plano Completo · R$ 27,00';document.getElementById('simulacao').showModal()">Comprar agora <span aria-hidden="true">→</span></a>
 </article>
-<article class="plan"><div class="kit">
-<img src="artes/bonus-casal-15min.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><img src="artes/carta-roteiro-spa.webp" alt="" width="1086" height="1448" loading="lazy" decoding="async"><img src="artes/carta-sofa-dois.webp" alt="" width="1086" height="1448" loading="lazy" decoding="async"><img src="artes/carta-ombros.webp" alt="" width="1086" height="1448" loading="lazy" decoding="async"></div><h3>Baralho Completo + Mini-App</h3>
-<strong>R$ 27,00</strong><small>Pagamento único</small>
-<ul><li>100 cartas ilustradas (50 do Essencial + 50 novas)</li><li>16 Roteiros Guiados prontos (15, 20 e 45 min)</li><li>Mini-App Sessão Mãos Livres (sem zoom com mão oleosa)</li><li>Versão A4 completa + Guia de Uso completo</li><li>3 bônus inclusos (Automassagens, Casal 15 min e Óleos)</li></ul>
-<a class="cta" data-checkout="C02" data-valor="27,00" href="#simulacao">Quero o Completo + Mini-App <span aria-hidden="true">→</span></a>
+
+<article id="plano-basico"><h3>Plano Essencial</h3><div class="marca5">Baralho <span>do Toque</span></div>
+<p>50 cartas para celular e impressão A4</p>
+<img width="1080" height="1080" alt="Baralho do Toque Essencial · 50 cartas digitais" loading="lazy" src="v5-artes/plano-essencial.webp"/>
+<h4>Seu material para as sessões</h4>
+<ul>
+<li>50 cartas ilustradas (PDF Mobile 1 carta/tela)</li>
+<li>Versão imprimível A4 (300 ppi com marcas de corte)</li>
+<li>Guia de Uso por Código (preparo, postura e pressão)</li>
+<li>Acesso imediato via e-mail e WhatsApp</li>
+</ul>
+<p style="margin-top:auto">Pagamento único de</p><div class="valor5"><small>R$</small> 12,90</div>
+<a class="cta" data-checkout="F01" data-valor="12,90" data-px-value="12.90" href="#plano-basico" onclick="event.preventDefault();document.getElementById('escolha').textContent='Plano Essencial · R$ 12,90';document.getElementById('simulacao').showModal()">Comprar agora <span aria-hidden="true">→</span></a>
 </article>
 </div>
-<details><summary>Adicionais opcionais pagos à parte (4 Order Bumps)</summary>
-<p>Manual Anti-Polegares Cansados &amp; Postura das Mãos · R$ 9,90</p><p>Ritual de Pés Cansados &amp; Pré-Sono (10 min) · R$ 9,90</p><p>Cartões &#34;Vale Massagem&#34; (Quebra-Gelo de Casal) · R$ 9,90</p><p>Kit Clima de Spa (Playlists + Checklist de Ambiente) · R$ 9,90</p><p class="obs-nota">Adicionais opcionais oferecidos separadamente no checkout, sem obrigação de compra.</p></details></div></section>
-<!-- 09 · Entrega -->
+<div class="rodape5"><p>Entrega 100% digital. Impressão opcional. Caixas e aparelhos ilustrativos.</p>
+<details><summary>Adicionais opcionais pagos à parte</summary>
+<p>Manual Anti-Polegares Cansados · R$ 9,90</p>
+<p>Ritual de Pés Cansados &amp; Pré-Sono · R$ 9,90</p>
+<p>Cartões “Vale Massagem” (Casal) · R$ 9,90</p>
+<p>Kit Clima de Spa (Playlists + Checklist) · R$ 9,90</p>
+<p>50 Vídeo Aulas Práticas Sem Rosto · R$ 27,00</p>
+<p>Super Pack 175 Protocolos &amp; Rituais · R$ 37,00</p>
+<p>Aplicativo Completo + Clara IA · R$ 57,00</p>
+</details></div></section>
+
+<!-- 08 · Garantia com selo SVG dourado -->
+<section id="garantia7">
+<style>
+.pg #garantia7{background:radial-gradient(ellipse at top,#1c5343,#102d24 72%);color:#fffaf0;text-align:center;padding:36px 20px 42px}
+#garantia7 svg{display:block;width:clamp(124px,31vw,154px);margin:0 auto 22px;filter:drop-shadow(0 6px 6px #00251e66)}
+#garantia7 h2{color:inherit;max-width:22ch;text-wrap:balance;line-height:1.1;text-transform:uppercase;margin:0 auto 16px;font-size:clamp(22px,5.6vw,34px)}
+#garantia7 h2 span{color:#ffd15b}
+#garantia7 p{color:inherit;max-width:48ch;text-wrap:balance;font-size:clamp(15px,3.7vw,17px);line-height:1.55;margin:0 auto}
+</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true">
+<defs><linearGradient id="ouro7" x2="0.3" y2="1"><stop stop-color="#ffb12d"/><stop offset=".32" stop-color="#fff3a2"/><stop offset=".58" stop-color="#ffce51"/><stop offset="1" stop-color="#df800a"/></linearGradient>
+<path id="arco7" d="M34 100a66 66 0 0 1 132 0"/><path id="base7" d="M23 100a77 77 0 0 0 154 0"/></defs>
+<polygon points="100.00,2.00 109.12,7.45 119.12,3.88 127.00,11.00 137.50,9.46 143.84,17.98 154.45,18.52 159.00,28.11 169.30,30.70 171.89,41.00 181.48,45.55 182.02,56.16 190.54,62.50 189.00,73.00 196.12,80.88 192.55,90.88 198.00,100.00 192.55,109.12 196.12,119.12 189.00,127.00 190.54,137.50 182.02,143.84 181.48,154.45 171.89,159.00 169.30,169.30 159.00,171.89 154.45,181.48 143.84,182.02 137.50,190.54 127.00,189.00 119.12,196.12 109.12,192.55 100.00,198.00 90.88,192.55 80.88,196.12 73.00,189.00 62.50,190.54 56.16,182.02 45.55,181.48 41.00,171.89 30.70,169.30 28.11,159.00 18.52,154.45 17.98,143.84 9.46,137.50 11.00,127.00 3.88,119.12 7.45,109.12 2.00,100.00 7.45,90.88 3.88,80.88 11.00,73.00 9.46,62.50 17.98,56.16 18.52,45.55 28.11,41.00 30.70,30.70 41.00,28.11 45.55,18.52 56.16,17.98 62.50,9.46 73.00,11.00 80.88,3.88 90.88,7.45" fill="url(#ouro7)" stroke="#ffce56" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="100" cy="100" r="84" fill="#0d2920" stroke="#fff2ab" stroke-width="2"/>
+<circle cx="100" cy="100" r="59" fill="#164638" stroke="#ffda73" stroke-width="2"/>
+<g text-anchor="middle" fill="#ffe399" font-family="Arial,sans-serif" font-weight="900">
+<text font-size="15" letter-spacing="2"><textPath href="#arco7" startOffset="50%">GARANTIA</textPath></text>
+<text font-size="15" letter-spacing="2"><textPath href="#base7" startOffset="50%">GARANTIA</textPath></text>
+<text x="100" y="69" font-size="17">★ ★ ★</text><text x="100" y="151" font-size="17">★ ★ ★</text>
+<path d="M2 75H198V128H2Z" fill="url(#ouro7)" stroke="#e99a13" stroke-width="2"/>
+<text x="100" y="117" fill="#0d2920" font-size="44" stroke="#0d2920" stroke-width="1.6">7 DIAS</text></g></svg>
+<h2><span>7 dias</span> para testar com calma</h2>
+<p>Experimente as cartas na sua casa. Se não fizer sentido para a sua rotina, basta pedir o reembolso integral pelo suporte em até 7 dias após a compra.</p></section>
+
+<!-- 09 · Entrega em 3 passos + FAQ 6 dúvidas -->
 <section style="padding-top:1rem"><h2 class="rv">Como recebo o material?</h2><div class="steps">
-<article class="rv"><span class="n">01</span><h3>Pagamento único</h3><p>Escolha um plano e pague por Pix ou cartão, sem mensalidade.</p></article><article class="rv"><span class="n">02</span><h3>Acesso digital imediato</h3><p>Após a aprovação, o link da área de membros chega por e-mail e WhatsApp.</p></article><article class="rv"><span class="n">03</span><h3>No celular, no papel ou no Mini-App</h3><p>Consulte o PDF no celular ou imprima em A4. No Completo, use também o Mini-App Mãos Livres.</p></article></div></section>
-<!-- 10 · Garantia -->
-<section class="guarantee"><h2 class="rv">7 dias de garantia</h2><p class="rv">Se o material não servir para a sua rotina, peça o reembolso integral em até 7 dias após o pagamento pelo suporte indicado na confirmação.</p></section><!-- 11 · Objeções e última chamada -->
+<article class="rv"><span class="n">01</span><h3>Pagamento único</h3><p>Escolha um plano e pague por Pix ou cartão, sem mensalidade.</p></article>
+<article class="rv"><span class="n">02</span><h3>Acesso digital</h3><p>Logo após a aprovação, o link da área de acesso chega por e-mail e WhatsApp.</p></article>
+<article class="rv"><span class="n">03</span><h3>No celular ou no papel</h3><p>Consulte no celular, imprima em A4 ou abra o Mini-App Mãos Livres no Completo.</p></article>
+</div></section>
+
 <section class="faq"><div class="wrap"><h2 class="rv">Ficou com alguma dúvida?</h2><div class="bar rv"></div></div>
 <div class="faq-list">
-<div class="faq-item rv">
-<button aria-expanded="false" type="button"><span class="n">01</span><span style="flex:1">Nunca fiz massagem e sempre travo no meio. Funciona para iniciantes?</span><span class="pm" aria-hidden="true">+</span></button>
-<div class="answer" hidden>Sim. Cada carta mostra 3 gestos ilustrados na ordem certa, com tempo e pressão de 1 a 5, para seguir sem improvisar.</div></div><div class="faq-item rv">
-<button aria-expanded="false" type="button"><span class="n">02</span><span style="flex:1">Qual plano devo escolher?</span><span class="pm" aria-hidden="true">+</span></button>
-<div class="answer" hidden>O Essencial (R$ 12,90) traz 50 cartas, A4 imprimível e Guia de Uso. O Completo (R$ 27,00) inclui tudo isso mais 50 cartas extras, 16 roteiros guiados, Mini-App Mãos Livres e os 3 bônus.</div></div><div class="faq-item rv">
-<button aria-expanded="false" type="button"><span class="n">03</span><span style="flex:1">Vou receber cartas físicas pelos Correios?</span><span class="pm" aria-hidden="true">+</span></button>
-<div class="answer" hidden>Não. O material é 100% digital para ler no celular ou imprimir em folhas A4. Não há envio físico.</div></div><div class="faq-item rv">
-<button aria-expanded="false" type="button"><span class="n">04</span><span style="flex:1">Preciso de maca ou óleo caro? Posso usar creme corporal comum?</span><span class="pm" aria-hidden="true">+</span></button>
-<div class="answer" hidden>Não precisa de maca nem de produto caro. Você faz na cama ou no sofá usando travesseiros comuns e o creme corporal que já tem em casa.</div></div><div class="faq-item rv">
-<button aria-expanded="false" type="button"><span class="n">05</span><span style="flex:1">Como o Mini-App ajuda se minha mão estiver com creme?</span><span class="pm" aria-hidden="true">+</span></button>
-<div class="answer" hidden>No plano Completo, você escolhe a região e o tempo antes de começar e acompanha a sequência limpa na tela, sem precisar dar zoom com a mão oleosa.</div></div><div class="faq-item rv">
-<button aria-expanded="false" type="button"><span class="n">06</span><span style="flex:1">Meus polegares doem rápido. O baralho resolve isso?</span><span class="pm" aria-hidden="true">+</span></button>
-<div class="answer" hidden>Ele traz cartas focadas em poupar as mãos, usando palma inteira, apoio de almofadas e pressão leve de 1 a 5. Conteúdo educativo de relaxamento; não substitui atendimento médico ou fisioterapia.</div></div></div><p class="center"><a class="cta square" href="#oferta">Voltar aos dois planos</a></p></section>
+<div class="faq-item rv"><button aria-expanded="false" type="button"><span class="n">01</span><span style="flex:1">Qual plano devo escolher?</span><span aria-hidden="true" class="pm">+</span></button>
+<div class="answer" hidden="">Se quiser começar com 50 cartas e o Guia de Uso, escolha o Essencial (R$ 12,90). Se quiser as 100 cartas, os 16 roteiros prontos, o Mini-App Mãos Livres e os 3 bônus, escolha o Completo (R$ 27,00) — ele já inclui tudo do Essencial.</div></div>
+<div class="faq-item rv"><button aria-expanded="false" type="button"><span class="n">02</span><span style="flex:1">Preciso imprimir as cartas?</span><span aria-hidden="true" class="pm">+</span></button>
+<div class="answer" hidden="">Não. Você recebe o PDF Mobile (1 carta por tela) para usar direto no celular e também o PDF A4 caso queira imprimir. Não há envio físico pelos Correios.</div></div>
+<div class="faq-item rv"><button aria-expanded="false" type="button"><span class="n">03</span><span style="flex:1">Preciso comprar óleo caro ou ter maca?</span><span aria-hidden="true" class="pm">+</span></button>
+<div class="answer" hidden="">Não. Todas as cartas foram pensadas para fazer na cama ou no sofá usando creme corporal comum ou óleo vegetal que você já tem em casa.</div></div>
+<div class="faq-item rv"><button aria-expanded="false" type="button"><span class="n">04</span><span style="flex:1">Como funciona o Mini-App “Sessão Mãos Livres”?</span><span aria-hidden="true" class="pm">+</span></button>
+<div class="answer" hidden="">Ele vem no Plano Completo: você escolhe região e tempo, apoia o celular ao lado e o cronômetro avança cada movimento sozinho com aviso sonoro suave e tela acesa, sem precisar tocar na tela com a mão de creme.</div></div>
+<div class="faq-item rv"><button aria-expanded="false" type="button"><span class="n">05</span><span style="flex:1">Serve para quem nunca fez massagem?</span><span aria-hidden="true" class="pm">+</span></button>
+<div class="answer" hidden="">Sim. Cada carta mostra o passo a passo, a pressão de 1 a 3/5, como apoiar as palmas para não cansar os polegares e onde nunca pressionar.</div></div>
+<div class="faq-item rv"><button aria-expanded="false" type="button"><span class="n">06</span><span style="flex:1">Substitui fisioterapia ou atendimento médico?</span><span aria-hidden="true" class="pm">+</span></button>
+<div class="answer" hidden="">Não. O Baralho do Toque é um guia educativo de relaxamento, conforto e bem-estar cotidiano em casa. Diante de lesões, febre, trombose ou dor clínica, procure sempre um profissional de saúde.</div></div>
+</div><p class="center"><a class="cta square" href="#oferta">Voltar aos dois planos</a></p></section>
+
+<dialog class="retorno" id="simulacao"><h2>Checkout em preparação</h2><p><strong id="escolha"></strong><br>Links de pagamento Wiapy serão conectados após aprovação final da página.</p><form method="dialog"><button type="submit">Voltar à página</button></form></dialog>
 </main>
-<footer class="pg-footer"><p>Baralho do Toque · Spa em Casa · Casa Calma · por Clara Mendes</p>
-<p class="aviso-edu">Conteúdo educativo de relaxamento e bem-estar cotidiano em casa. Não substitui orientação médica ou atendimento profissional de saúde.</p>
+<footer class="pg-footer"><p>Baralho do Toque · Casa Calma</p>
 <p>Casa Calma · por Clara Mendes · Acesso digital imediato</p></footer>
-<dialog class="retorno" id="simulacao"><h2>Simulação de compra</h2><p><strong id="escolha"></strong><br>Prévia local sem cobrança.</p><form method="dialog"><button type="submit">Voltar à página</button></form></dialog>
 </div>
 <script src="interacoes.js"></script>
 <script>
-document.querySelectorAll('[data-checkout]').forEach(btn=>btn.onclick=e=>{
- e.preventDefault();
- document.getElementById('escolha').textContent=btn.closest('article').querySelector('h3').textContent+' · '+btn.dataset.checkout+' · R$ '+btn.dataset.valor;
- document.getElementById('simulacao').showModal();
-});
-document.querySelectorAll('[data-guia]').forEach(btn=>btn.onclick=()=>{
- const img=document.getElementById('lightbox-img');
- document.getElementById('leitura').textContent=btn.dataset.texto;
- img.src=btn.dataset.guia;
- img.alt=btn.querySelector('img').alt;
- document.getElementById('lightbox').showModal();
-});
-</script>
-<script>
-const opcoes=[...document.querySelectorAll('.escolhas button')];
-opcoes.forEach((btn,i)=>btn.onclick=()=>{
- opcoes.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
- document.querySelectorAll('.objetivo').forEach((o,j)=>o.hidden=i!==j);
-});
 document.querySelectorAll('.zoom').forEach(b=>b.onclick=()=>{
  const im=b.querySelector('img'),big=document.querySelector('#lightbox-img');
- big.src=im.src;big.alt=im.alt;
+ big.src=im.dataset.original||im.src;big.alt=im.alt;
  document.querySelector('#leitura').textContent=im.alt;
  document.querySelector('#lightbox').showModal();
 });
-</script></body></html>
+</script>
+</body></html>
