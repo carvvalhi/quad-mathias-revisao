@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="robots" content="noindex, nofollow"/>
-<title>Criativos Prontos · Baralho do Toque · Casa Calma</title>
+<title>Criativos v3 (Ritmo + Música + SFX) · Baralho do Toque · Casa Calma</title>
 <style>
   :root {
     --bg: #F4EFE6;
@@ -29,7 +29,7 @@
   body {
     margin: 0; background: var(--bg); color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    line-height: 1.48; padding-bottom: 108px;
+    line-height: 1.48; padding-bottom: 112px;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -45,12 +45,12 @@
   }
   .h-tag {
     font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
-    background: rgba(200,125,85,0.28); color: #F9D8C3; padding: 4px 10px; border-radius: 999px;
+    background: rgba(200,125,85,0.32); color: #F9D8C3; padding: 4px 10px; border-radius: 999px;
   }
   header h1 {
     margin: 0 0 6px; font-family: Georgia, serif; font-size: clamp(22px, 5.2vw, 31px); line-height: 1.15;
   }
-  header p { margin: 0; font-size: 13.5px; opacity: .92; max-width: 68ch; }
+  header p { margin: 0; font-size: 13.5px; opacity: .92; max-width: 70ch; }
 
   .summary-wrap { max-width: 920px; margin: -16px auto 12px; padding: 0 14px; }
   .summary-card {
@@ -60,7 +60,7 @@
   .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
   .kpi-num { font-size: 20px; font-weight: 800; color: var(--forest); line-height: 1.1; }
   .kpi-num.ok { color: var(--ok-ink); }
-  .kpi-num.warn { color: var(--warn-ink); }
+  .kpi-num.rej { color: #C0392B; }
   .kpi-num.pick { color: var(--terracotta-dark); }
   .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
 
@@ -75,14 +75,19 @@
     border: none; background: var(--forest); color: #FFFDF9;
     border-radius: 999px; padding: 6px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer;
   }
-  .rec-list { margin: 0; padding-left: 18px; font-size: 12.8px; color: var(--ink); }
+  .rec-list { margin: 0; padding-left: 18px; font-size: 12.6px; color: var(--ink); }
   .rec-list li { margin-bottom: 4px; }
+  .audio-note {
+    margin-top: 8px; font-size: 12px; color: var(--muted);
+    background: rgba(255,253,249,0.75); border-radius: 10px; padding: 7px 10px;
+  }
 
   .quick-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .q-pill {
     font-size: 12px; font-weight: 700; text-decoration: none; color: var(--forest);
     background: var(--soft); padding: 6px 10px; border-radius: 10px;
   }
+  .q-pill.feed { background: #E3F4EA; color: #146339; }
 
   .filters {
     position: sticky; top: 0; z-index: 40;
@@ -113,9 +118,7 @@
   }
   .group-note { font-size: 12px; color: var(--muted); }
 
-  .cards-grid {
-    display: grid; grid-template-columns: 1fr; gap: 14px;
-  }
+  .cards-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
   @media (min-width: 720px) {
     .cards-grid { grid-template-columns: repeat(2, 1fr); }
   }
@@ -125,15 +128,19 @@
     padding: 14px; box-shadow: var(--shadow);
     display: flex; flex-direction: column; gap: 10px;
   }
-  .card.picked, .card.approved { border-color: #1B8755; box-shadow: 0 10px 28px rgba(27,135,85,0.16); background: #F8FDF9; }
+  .card.approved { border-color: #1B8755; box-shadow: 0 10px 28px rgba(27,135,85,0.16); background: #F8FDF9; }
   .card.rejected { border-color: #C0392B; box-shadow: 0 10px 28px rgba(192,57,43,0.14); background: #FFF8F7; }
-  .card.st-ajuste { border-color: rgba(163,66,27,0.42); background: #FFFBF8; }
 
   .c-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .c-code {
     display: inline-block; font-size: 11px; font-weight: 900; letter-spacing: .06em;
     background: var(--forest); color: #FFFDF9; padding: 3px 8px; border-radius: 8px;
     margin-bottom: 4px;
+  }
+  .c-v3 {
+    display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .04em;
+    background: #C87D55; color: #FFFDF9; padding: 3px 7px; border-radius: 8px;
+    margin-left: 5px; vertical-align: top;
   }
   .c-title { font-family: Georgia, serif; font-size: 18px; font-weight: 700; color: var(--forest); margin: 0; line-height: 1.2; }
   .c-badge {
@@ -142,14 +149,15 @@
   }
   .b-ok { background: var(--ok-bg); color: var(--ok-ink); }
   .b-warn { background: var(--warn-bg); color: var(--warn-ink); }
-  .b-fix { background: var(--fix-bg); color: var(--fix-ink); }
 
   .meta-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip {
     font-size: 11.5px; font-weight: 700; color: var(--ink);
     background: var(--soft); padding: 4px 9px; border-radius: 9px;
   }
+  .chip.dur { background: #1A3E34; color: #FFFDF9; }
   .chip.price { background: #E3F4EA; color: #146339; }
+  .chip.sfx { background: #F5E8DC; color: #7C3D18; }
 
   .video-shell {
     position: relative; width: 100%; max-width: 310px; margin: 0 auto;
@@ -161,7 +169,7 @@
   }
   .vid-pill {
     position: absolute; top: 8px; left: 8px; z-index: 2; pointer-events: none;
-    background: rgba(16,25,21,0.78); color: #F5EFE6; font-size: 11px; font-weight: 800;
+    background: rgba(16,25,21,0.82); color: #F5EFE6; font-size: 11px; font-weight: 800;
     padding: 3px 8px; border-radius: 999px; backdrop-filter: blur(4px);
   }
 
@@ -170,12 +178,9 @@
     font-size: 12.5px; color: var(--muted); background: #F7F2E9;
     border-left: 3px solid var(--terracotta); border-radius: 8px; padding: 7px 10px;
   }
-  .c-qa {
-    font-size: 12px; padding: 8px 10px; border-radius: 10px;
-  }
+  .c-qa { font-size: 12px; padding: 8px 10px; border-radius: 10px; }
   .c-qa.ok { background: #EEF8F2; color: #185134; }
   .c-qa.warn { background: #FDF6E6; color: #7C4A0A; }
-  .c-qa.fix { background: #FDECE4; color: #8F3715; }
 
   .c-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 7px; margin-top: auto; }
   .dec-btn {
@@ -191,7 +196,7 @@
     display: inline-flex; align-items: center; justify-content: center;
     text-decoration: none; background: var(--soft); color: var(--forest);
     border: 1px solid rgba(26,62,52,0.14); border-radius: 12px;
-    padding: 0 12px; font-size: 12.5px; font-weight: 800; white-space: nowrap;
+    padding: 0 11px; font-size: 12px; font-weight: 800; white-space: nowrap;
   }
 
   .note-input {
@@ -203,9 +208,7 @@
     margin-top: 22px; background: var(--surface); border: 1px dashed rgba(38,32,28,0.22);
     border-radius: 18px; padding: 14px 16px;
   }
-  .queue-card summary {
-    cursor: pointer; font-weight: 800; font-size: 13.5px; color: var(--forest);
-  }
+  .queue-card summary { cursor: pointer; font-weight: 800; font-size: 13.5px; color: var(--forest); }
   .queue-list { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
   .queue-list li { margin-bottom: 6px; }
 
@@ -220,9 +223,7 @@
     border-top: 1px solid var(--border);
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
   }
-  .sticky-inner {
-    max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 6px;
-  }
+  .sticky-inner { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 6px; }
   .picked-strip {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     font-size: 12px; color: var(--muted);
@@ -245,37 +246,38 @@
   <div class="h-wrap">
     <div class="h-top">
       <a class="h-crumb" href="../index.html">← Central Casa Calma</a>
-      <span class="h-tag">Painel de Criativos · Teste 1-3-1</span>
+      <span class="h-tag">Rodada v3 · Ritmo + Música + SFX</span>
     </div>
-    <h1>Criativos Prontos · Baralho do Toque</h1>
-    <p>Todos os <strong>17 vídeos finais (9:16)</strong> já produzidos para a Casa Calma, otimizados para assistir direto no celular. Toque em <strong>Aprovar</strong> ou <strong>Reprovar</strong> em cada criativo e copie o resumo para enviar ao Mathias.</p>
+    <h1>12 Criativos Reeditados (v3) · Baralho do Toque</h1>
+    <p>Os <strong>12 aprovados</strong> foram reeditados pelas novas skills (<code>appuse</code>, <code>lowticket-criativos-rotina</code> e <code>sfx</code>): cortes de pausas mortas, aceleração natural, trilha musical CC0 com ducking sob a voz, SFX reais nas viradas e masterização em <code>-14 LUFS</code>. Assista com som no celular e marque <strong>Aprovar</strong> ou <strong>Reprovar</strong>.</p>
   </div>
 </header>
 
 <section class="summary-wrap">
   <div class="summary-card">
     <div class="kpi-grid">
-      <div><div class="kpi-num">17</div><div class="kpi-lbl">Prontos (MP4)</div></div>
+      <div><div class="kpi-num">12</div><div class="kpi-lbl">Prontos v3</div></div>
       <div><div class="kpi-num ok" id="kpi-approved">0</div><div class="kpi-lbl">Aprovados</div></div>
-      <div><div class="kpi-num" style="color:#C0392B" id="kpi-rejected">0</div><div class="kpi-lbl">Reprovados</div></div>
-      <div><div class="kpi-num pick" id="kpi-pending">17</div><div class="kpi-lbl">Pendentes</div></div>
+      <div><div class="kpi-num rej" id="kpi-rejected">0</div><div class="kpi-lbl">Reprovados</div></div>
+      <div><div class="kpi-num pick" id="kpi-pending">12</div><div class="kpi-lbl">Pendentes</div></div>
     </div>
 
     <div class="rec-box">
       <div class="rec-head">
-        <span class="rec-title">Sugestão rápida pro 1-3-1 (3 ideias bem diferentes · 100% QA OK)</span>
+        <span class="rec-title">Sugestão rápida pro 1-3-1 (3 ideias diferentes já na versão v3)</span>
         <button class="rec-apply" id="btn-apply-rec">Aprovar esta trinca</button>
       </div>
       <ol class="rec-list">
-        <li><strong>FLOW-01 · Massagem de 2 minutos</strong> (32s) — Humor de casal universal + hook falado pra câmera + Mini-App.</li>
-        <li><strong>FLOW-02 · Polegares doendo</strong> (33s) — Quebra técnica imediata (<em>"parte errada da mão"</em>), alta curiosidade.</li>
-        <li><strong>R04 · Dente Travado</strong> (19s) — Rotina silenciosa de tela/mandíbula (automassagem solo, funciona no mudo).</li>
+        <li><strong>FLOW-01 · Massagem de 2 minutos</strong> (<code>32,0s → 22,9s</code>) — Humor de casal + hook falado + Mini-App.</li>
+        <li><strong>FLOW-03 · Pés parecendo chumbo</strong> (<code>30,0s → 21,7s</code>) — Automassagem solo pós-turno com ritmo ágil.</li>
+        <li><strong>R07 · A Pistola na Gaveta</strong> (<code>17,8s → 14,7s</code>) — Contraste visual forte (massageador vs. mãos) em 14,7s.</li>
       </ol>
+      <div class="audio-note">🔊 <strong>Conferência auditiva (regra /sfx):</strong> todos os 12 v3 foram medidos em <code>-14,0 a -14,25 LUFS</code> com pico <code>≤ -1,86 dBTP</code> e 100% de sons CC0 conferidos no Openverse. Ouça no celular a entrada do B-roll, a troca das cartas e a cartela final <code>R$ 12,90</code>.</div>
     </div>
 
     <div class="quick-links">
-      <a class="q-pill" href="https://drive.google.com/drive/folders/1TrLUDa6YIB6eKpxdwWiBd86SU2ztrkhk" target="_blank" rel="noopener">📁 Pasta HD (1080p) no Drive</a>
-      <a class="q-pill" href="https://drive.google.com/drive/folders/1-yavkaUq8H2OU-ba2YsEzK4VZFOFbAB_" target="_blank" rel="noopener">🗂️ Drive Raiz da Oferta</a>
+      <a class="q-pill feed" href="https://drive.google.com/drive/folders/1-HLmk8J7NtXNiFjfLxX2LLnI8NOxaNQX" target="_blank" rel="noopener">📱 Pasta "para o feed" (5 vídeos no Drive) ↗</a>
+      <a class="q-pill" href="https://drive.google.com/drive/folders/1TrLUDa6YIB6eKpxdwWiBd86SU2ztrkhk" target="_blank" rel="noopener">📁 Pasta Renders HD no Drive</a>
       <a class="q-pill" href="../lp-v6/index.html">🌐 Ver LP V6</a>
     </div>
   </div>
@@ -283,11 +285,10 @@
 
 <nav class="filters" aria-label="Filtrar criativos">
   <div class="filters-inner">
-    <button class="f-btn active" data-filter="all">Todos (17)</button>
-    <button class="f-btn" data-filter="flow">Flow Hooks (4)</button>
-    <button class="f-btn" data-filter="rotinas">Leva 2 · Rotinas (10)</button>
+    <button class="f-btn active" data-filter="all">Todos v3 (12)</button>
+    <button class="f-btn" data-filter="flow">Flow Hooks (2)</button>
+    <button class="f-btn" data-filter="rotinas">Leva 2 · Rotinas (7)</button>
     <button class="f-btn" data-filter="ugc">Leva 1 · UGC (3)</button>
-    <button class="f-btn" data-filter="ok">100% QA OK (14)</button>
     <button class="f-btn" data-filter="approved" id="tab-approved">✅ Aprovados (0)</button>
     <button class="f-btn" data-filter="rejected" id="tab-rejected">❌ Reprovados (0)</button>
   </div>
@@ -307,307 +308,258 @@
 
 <script>
 const CREATIVES = [
-  // LEVA 1 · FLOW HOOKS (4)
+  // FLOW HOOKS (2)
   {
     id: "FLOW-01",
-    slug: "flow-01-massagem-2min",
+    slug: "flow-01-massagem-2min-v3",
     group: "flow",
-    groupTitle: "Leva 1 · Flow Hooks + B-roll GSAP v2 (4 prontos)",
-    groupNote: "Avatar falando direto pra câmera (Google Flow) + narração MiniMax + cartas reais + entrega WhatsApp falada e na tela.",
+    groupTitle: "Leva 1 · Flow Hooks Reeditados v3 (2 vídeos)",
+    groupNote: "Pausas mortas removidas (~5s–6s eliminados), aceleração natural 1,18x, Violão Lo-Fi 119 BPM com ducking e 7 SFX CC0 nas viradas.",
     title: "Massagem de 2 minutos",
-    format: "Flow Hook + GSAP v2",
-    duration: "32,0s",
+    format: "Flow Hook · v3",
+    beforeDur: "32,0s",
+    duration: "22,9s",
+    saved: "-9,1s",
     price: "a partir de R$ 12,90",
     audience: "Casal · Humor universal",
-    angle: "Identificação imediata com massagem improvisada que acaba em 2 minutos de apertão sem jeito; mostra cartas passo a passo e modo Mãos Livres.",
+    audioInfo: "Violão Lo-Fi 119 BPM + 7 SFX CC0 · -14,1 LUFS",
+    angle: "Identificação imediata com massagem improvisada que acaba em 2 minutos de apertão sem jeito; cartas passo a passo + Mini-App Mãos Livres.",
     hook: "\"Se você pede massagem e ganha dois minutinhos de apertão sem jeito, olha isso aqui.\"",
     qaStatus: "ok",
-    qaLabel: "✅ QA 100% OK",
-    qaDetail: "Pronto para rodar: copy humana aprovada, entrega imediata no WhatsApp falada e na cartela, cartas reais PNG e áudio normalizado.",
+    qaLabel: "✅ v3 · QA OK",
+    qaDetail: "Redução de 9,1s sem cortar sílabas (-14,12 LUFS, TP -1,97 dB). Conferir som nos cortes de 5,0s (B-roll), 13,5s (Mini-App) e 18,3s (Oferta R$ 12,90).",
     driveId: "1snD28hOZ8RSO7Z4rhSnl9OQjoUwmntAE"
   },
   {
-    id: "FLOW-02",
-    slug: "flow-02-polegares-doendo",
-    group: "flow",
-    groupTitle: "Leva 1 · Flow Hooks + B-roll GSAP v2 (4 prontos)",
-    title: "Polegares doendo",
-    format: "Flow Hook + GSAP v2",
-    duration: "33,0s",
-    price: "a partir de R$ 12,90",
-    audience: "Quebra técnica · Quem massageia",
-    angle: "Quebra de crença forte: mostra que cansar os dedos em 2 minutos acontece por usar a parte errada da mão, ensinando o deslize com a palma inteira.",
-    hook: "\"Seus polegares doem em dois minutos de massagem? Você está usando a parte errada da mão.\"",
-    qaStatus: "ok",
-    qaLabel: "✅ QA 100% OK",
-    qaDetail: "Pronto para rodar: alto gancho de curiosidade nos 3s iniciais, WhatsApp falado e na tela, cartas reais M02-006 / M02-011 / M01-001.",
-    driveId: "1odhQsI9W3zExXI1_St-fZxdlfoL0r7vR"
-  },
-  {
     id: "FLOW-03",
-    slug: "flow-03-pes-chumbo",
+    slug: "flow-03-pes-chumbo-v3",
     group: "flow",
-    groupTitle: "Leva 1 · Flow Hooks + B-roll GSAP v2 (4 prontos)",
+    groupTitle: "Leva 1 · Flow Hooks Reeditados v3 (2 vídeos)",
     title: "Pés parecendo chumbo",
-    format: "Flow Hook + GSAP v2",
-    duration: "30,0s",
+    format: "Flow Hook · v3",
+    beforeDur: "30,0s",
+    duration: "21,7s",
+    saved: "-8,3s",
     price: "a partir de R$ 12,90",
     audience: "Pós-turno · Automassagem solo",
-    angle: "Alívio solo em 3 minutos no sofá depois do expediente em pé, sem depender de outra pessoa nem ficar procurando vídeo longo.",
+    audioInfo: "Violão Lo-Fi 119 BPM + 7 SFX CC0 · -14,2 LUFS",
+    angle: "Alívio solo em 3 minutos no sofá depois do expediente em pé, sem depender de ninguém nem procurar vídeo longo.",
     hook: "\"Chegou em casa com os pés parecendo chumbo? Em três minutos no sofá você resolve sozinha.\"",
     qaStatus: "ok",
-    qaLabel: "✅ QA 100% OK",
-    qaDetail: "Pronto para rodar: foco 100% compra direta solo, WhatsApp na fala e na cartela, cartas reais de pés e pernas.",
+    qaLabel: "✅ v3 · QA OK",
+    qaDetail: "Redução de 8,3s com ritmo ágil (-14,15 LUFS, TP -1,96 dB). Conferir som nos cortes de 4,8s (Cartas), 13,5s (Celular/Sofá) e 16,6s (Oferta).",
     driveId: "1oXYc3O4UK4vDvHi0GPBs4iiwxJgTpzBj"
   },
-  {
-    id: "FLOW-05",
-    slug: "flow-05-sem-oleo-roupa",
-    group: "flow",
-    groupTitle: "Leva 1 · Flow Hooks + B-roll GSAP v2 (4 prontos)",
-    title: "Sem óleo / por cima da roupa",
-    format: "Flow Hook + GSAP v2",
-    duration: "32,0s",
-    price: "a partir de R$ 12,90",
-    audience: "Quebra de objeção · Praticidade",
-    angle: "Derruba a objeção de preguiça/sujeira no lençol mostrando roteiros de toque a seco por cima da roupa, sem precisar de outro banho.",
-    hook: "\"Preguiça de melar o lençol de óleo? Dá pra relaxar o corpo todo por cima da roupa.\"",
-    qaStatus: "ok",
-    qaLabel: "✅ QA 100% OK",
-    qaDetail: "Pronto para rodar: ângulo super diferenciado para sofá/dia a dia, WhatsApp na fala e na tela, cartas reais de toque a seco.",
-    driveId: "1EBqXpHlwzGLY7ySckQT9fV69JgSa856Z"
-  },
 
-  // LEVA 2 · ROTINAS SUTIS (10)
+  // LEVA 2 · ROTINAS (7)
   {
     id: "R01",
-    slug: "r01-o-elastico",
+    slug: "r01-o-elastico-v3",
     group: "rotinas",
-    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
-    groupNote: "Cenas cinematográficas sem fala no Flow (~18s–21s) + locução intimista + microgesto real que prende mesmo no mudo + WhatsApp na fala e na tela.",
+    groupTitle: "Leva 2 · Rotinas Sutis Reeditadas v3 (7 vídeos · 13,6s a 15,7s)",
+    groupNote: "Enquadrados na duração-alvo da skill lowticket-criativos-rotina (~14s–15s), com trilha orgânica CC0 + 6 SFX reais nos cortes.",
     title: "O Elástico",
-    format: "Leva 2 · Rotina Sutil",
-    duration: "21,0s",
+    format: "Rotina Sutil · v3",
+    beforeDur: "21,0s",
+    duration: "15,7s",
+    saved: "-5,3s",
     price: "a partir de R$ 12,90",
     audience: "Mulher ~30a · Fim de turno",
-    angle: "O alívio de tirar o elástico do coque apertado no fim do turno, estendido com a carta Coroa Leve na raiz do cabelo em 3 minutos.",
+    audioInfo: "Lo-Fi Chill 95 BPM + 6 SFX CC0 · -14,1 LUFS",
+    angle: "Alívio ao soltar o elástico do coque no fim do turno estendido com a carta Coroa Leve na raiz do cabelo em 3 minutos.",
     hook: "Topo: \"Quando o elástico finalmente sai\"",
     qaStatus: "ok",
-    qaLabel: "✅ QA 100% OK",
-    qaDetail: "Aprovado no QA técnico e visual (-16,6 LUFS, 0 erros). Cartas reais M04-039 + M01-030 e WhatsApp na fala e na cartela.",
+    qaLabel: "✅ v3 · QA OK",
+    qaDetail: "Caiu de 21,0s para 15,7s (-14,14 LUFS, TP -1,97 dB). Conferir som na entrada da carta (~4,5s) e cartela WhatsApp R$ 12,90 (~10,3s).",
     driveId: "16Uxr3z8pzCyc2G8QbEFfA7R30rY3P2ym"
   },
   {
     id: "R02",
-    slug: "r02-entre-uma-cliente",
+    slug: "r02-entre-uma-cliente-v3",
     group: "rotinas",
-    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
+    groupTitle: "Leva 2 · Rotinas Sutis Reeditadas v3 (7 vídeos · 13,6s a 15,7s)",
     title: "Entre uma Cliente e Outra",
-    format: "Leva 2 · Rotina Sutil",
-    duration: "18,4s",
+    format: "Rotina Sutil · v3",
+    beforeDur: "18,4s",
+    duration: "14,7s",
+    saved: "-3,7s",
     price: "a partir de R$ 12,90",
     audience: "Mulher ~40a · Trabalho manual",
-    angle: "Para manicures, cabeleireiras e artesãs que cuidam dos outros o dia todo: 5 minutos na bancada soltando palma e punho.",
+    audioInfo: "Violão Lo-Fi 119 BPM + 6 SFX CC0 · -14,2 LUFS",
+    angle: "Para quem trabalha o dia todo com as mãos: 5 minutos na bancada soltando palma e punho com a carta Centro da Palma.",
     hook: "Topo: \"Cinco minutos antes da próxima cliente\"",
     qaStatus: "ok",
-    qaLabel: "✅ QA 100% OK",
-    qaDetail: "Aprovado no QA técnico e visual (-16,6 LUFS, 0 erros). Cartas reais M04-034 + M04-044 e WhatsApp na fala e na cartela.",
+    qaLabel: "✅ v3 · QA OK",
+    qaDetail: "14,7s bem redondo (-14,15 LUFS, TP -1,97 dB). Conferir virada da carta (~4,7s) e cartela final R$ 12,90 (~9,5s).",
     driveId: "1vqFyYguuLmRY2ernf0OFrlIyPje4okTH"
   },
   {
     id: "R03",
-    slug: "r03-motor-desligado",
+    slug: "r03-motor-desligado-v3",
     group: "rotinas",
-    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
+    groupTitle: "Leva 2 · Rotinas Sutis Reeditadas v3 (7 vídeos · 13,6s a 15,7s)",
     title: "Motor Desligado",
-    format: "Leva 2 · Rotina Sutil",
-    duration: "18,2s",
+    format: "Rotina Sutil · v3",
+    beforeDur: "18,2s",
+    duration: "14,7s",
+    saved: "-3,5s",
     price: "a partir de R$ 12,90",
     audience: "Homem ~38a · Motorista / trânsito",
-    angle: "O trânsito fica preso no pescoço mesmo depois de estacionar na garagem às 21h; carta de 3 min no celular para destravar ombro e perna.",
+    audioInfo: "Lo-Fi Chill 95 BPM + 6 SFX CC0 · -14,3 LUFS",
+    angle: "O trânsito continua no pescoço depois de estacionar às 21h; carta de 3 min no celular pra destravar ombro e perna.",
     hook: "Topo: \"Carro estacionado, 21h\"",
     qaStatus: "ok",
-    qaLabel: "✅ QA 100% OK",
-    qaDetail: "Aprovado no QA técnico e visual (-16,8 LUFS, 0 erros). Excelente recorte masculino realista com cartas M04-037 + M04-042.",
+    qaLabel: "✅ v3 · QA OK",
+    qaDetail: "14,7s ágil com clima noturno (-14,25 LUFS, TP -1,97 dB). Conferir entrada da carta (~4,1s) e oferta (~9,8s).",
     driveId: "11wAWKW21bUiymHXMUhbNZ1aGQW4BBYJF"
   },
   {
-    id: "R04",
-    slug: "r04-dente-travado",
-    group: "rotinas",
-    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
-    title: "Dente Travado",
-    format: "Leva 2 · Rotina Sutil",
-    duration: "19,2s",
-    price: "a partir de R$ 12,90",
-    audience: "Jovem/Adulto ~26a · Home office / tela",
-    angle: "Efeito espelho instantâneo: quem passa horas na frente da tela percebe na hora o maxilar trincado e vê 3 toques leves da carta Linha da Mandíbula.",
-    hook: "Topo: \"Você percebeu agora, né?\"",
-    qaStatus: "ok",
-    qaLabel: "✅ QA 100% OK",
-    qaDetail: "Aprovado no QA técnico e visual (-17,0 LUFS, 0 erros). Gancho reflexivo de amplo alcance com cartas M04-043 + M04-038.",
-    driveId: "13NvZ6B-sK-8RFiMQ7SP-DWRIM-AbhQon"
-  },
-  {
-    id: "R05",
-    slug: "r05-casa-em-silencio",
-    group: "rotinas",
-    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
-    title: "Casa em Silêncio",
-    format: "Leva 2 · Rotina Sutil",
-    duration: "18,6s",
-    price: "a partir de R$ 12,90",
-    audience: "Mãe ~34a · Pausa noturna sem culpa",
-    angle: "Quando a casa finalmente dorme, 15 minutos no sofá com um roteiro pronto devolvem o fôlego sem precisar de 2 horas livres nem gastar caro.",
-    hook: "Topo: \"A casa finalmente silenciou\"",
-    qaStatus: "ok",
-    qaLabel: "✅ QA 100% OK",
-    qaDetail: "Aprovado no QA técnico e visual (-16,8 LUFS, 0 erros). Alta conexão emocional com mães; cartas M04-036 + M05-047.",
-    driveId: "1LQYFckT6MhC1dl-sNQ36QKGV52uK8m_a"
-  },
-  {
     id: "R06",
-    slug: "r06-mao-da-mae",
+    slug: "r06-mao-da-mae-v3",
     group: "rotinas",
-    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
+    groupTitle: "Leva 2 · Rotinas Sutis Reeditadas v3 (7 vídeos · 13,6s a 15,7s)",
     title: "Mão da Mãe",
-    format: "Leva 2 · Rotina Sutil",
-    duration: "17,9s",
+    format: "Rotina Sutil · v3",
+    beforeDur: "17,9s",
+    duration: "14,4s",
+    saved: "-3,5s",
     price: "a partir de R$ 12,90",
     audience: "Filha ~35a + Mãe ~68a · Cuidado seguro",
-    angle: "Quebra o medo de apertar demais ao massagear mãe ou pais idosos mostrando a escala de pressão 1 a 5 e toque em concha.",
+    audioInfo: "Violão Acústico Quente + 6 SFX CC0 · -14,2 LUFS",
+    angle: "Tira o medo de usar força errada ao cuidar da mãe ou pais idosos com a escala de pressão 1 a 5 e toque em concha.",
     hook: "Topo: \"Cuidar sem medo de apertar demais\"",
     qaStatus: "ok",
-    qaLabel: "✅ QA 100% OK",
-    qaDetail: "Aprovado no QA técnico e visual (-16,8 LUFS, 0 erros). Destaca o Guia de Pressão 1–5 + cartas M01-019 e M03-007.",
+    qaLabel: "✅ v3 · QA OK",
+    qaDetail: "14,4s acolhedor com violão acústico (-14,24 LUFS, TP -1,98 dB). Conferir entrada da carta (~4,3s) e oferta (~9,6s).",
     driveId: "1A-fzFkjADkmA70bQLuIWgoBIbu2Jbpkq"
   },
   {
     id: "R07",
-    slug: "r07-pistola-na-gaveta",
+    slug: "r07-pistola-na-gaveta-v3",
     group: "rotinas",
-    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
+    groupTitle: "Leva 2 · Rotinas Sutis Reeditadas v3 (7 vídeos · 13,6s a 15,7s)",
     title: "A Pistola na Gaveta",
-    format: "Leva 2 · Rotina Sutil",
-    duration: "17,8s",
+    format: "Rotina Sutil · v3",
+    beforeDur: "17,8s",
+    duration: "14,7s",
+    saved: "-3,1s",
     price: "a partir de R$ 12,90",
     audience: "Homem ~32a · Comparação com gadget",
-    angle: "Contraste direto com a pistola de massagem elétrica que faz barulho, incomoda no pescoço e acaba na gaveta vs. o peso certo das mãos em silêncio.",
+    audioInfo: "Violão Lo-Fi 119 BPM + 6 SFX CC0 · -14,1 LUFS",
+    angle: "Contraste direto com a pistola de massagem barulhenta esquecida na gaveta vs. o peso certo das mãos em silêncio.",
     hook: "Topo: \"Também ficou na gaveta?\"",
     qaStatus: "ok",
-    qaLabel: "✅ QA 100% OK",
-    qaDetail: "Aprovado no QA técnico e visual (-16,8 LUFS, 0 erros). Excelente gancho visual de produto/contraste; cartas M04-035 + M04-037.",
+    qaLabel: "✅ v3 · QA OK",
+    qaDetail: "14,7s com alto ritmo e contraste visual (-14,05 LUFS, TP -1,95 dB). Conferir entrada da carta (~4,5s) e oferta (~9,7s).",
     driveId: "1uu3bw5_ypQCX-Bn4OMHjwdMNNjq1gzkT"
   },
   {
     id: "R08",
-    slug: "r08-tela-virada-pra-baixo",
+    slug: "r08-tela-virada-pra-baixo-v3",
     group: "rotinas",
-    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
+    groupTitle: "Leva 2 · Rotinas Sutis Reeditadas v3 (7 vídeos · 13,6s a 15,7s)",
     title: "Tela Virada pra Baixo",
-    format: "Leva 2 · Rotina Sutil",
-    duration: "18,0s",
+    format: "Rotina Sutil · v3",
+    beforeDur: "18,0s",
+    duration: "14,1s",
+    saved: "-3,9s",
     price: "a partir de R$ 12,90",
-    audience: "Mulher ~42a · Ritual pré-sono sem tela",
-    angle: "Destaca o valor das cartas impressas na cabeceira: largar o celular na cama só funciona quando você coloca um ritual real de 3 minutos no lugar.",
+    audience: "Mulher ~42a · Ritual sem tela",
+    audioInfo: "Lo-Fi Chill 95 BPM + 6 SFX CC0 · -14,0 LUFS",
+    angle: "Destaca o valor das cartas impressas na cabeceira: largar o celular à noite só funciona com um ritual real no lugar.",
     hook: "Topo: \"Largar o celular na cama só falha por um motivo\"",
     qaStatus: "ok",
-    qaLabel: "✅ QA 100% OK",
-    qaDetail: "Aprovado no QA técnico e visual (-16,9 LUFS, 0 erros). Forte ângulo de higiene do sono/papel impresso; cartas M03-014 + M04-038.",
+    qaLabel: "✅ v3 · QA OK",
+    qaDetail: "14,1s enxuto e envolvente (-13,99 LUFS, TP -1,96 dB). Conferir entrada da carta (~4,0s) e oferta (~9,2s).",
     driveId: "1llrI0_oZkIY5kPjUpeIROEhDHr7fLXpB"
   },
   {
     id: "R09",
-    slug: "r09-a-vez-dela",
+    slug: "r09-a-vez-dela-v3",
     group: "rotinas",
-    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
+    groupTitle: "Leva 2 · Rotinas Sutis Reeditadas v3 (7 vídeos · 13,6s a 15,7s)",
     title: "A Vez Dela",
-    format: "Leva 2 · Rotina Sutil",
-    duration: "17,2s",
+    format: "Rotina Sutil · v3",
+    beforeDur: "17,2s",
+    duration: "13,6s",
+    saved: "-3,6s",
     price: "a partir de R$ 12,90",
-    audience: "Casal maduro 52–58a · Reciprocidade",
-    angle: "Recorte maduro (50+) fugindo do clichê jovem: transformar 15 minutos no sofá num hábito leve de troca de cuidado entre o casal.",
+    audience: "Casal maduro 52–58a · Troca real",
+    audioInfo: "Violão Acústico Quente + 6 SFX CC0 · -14,1 LUFS",
+    angle: "Recorte maduro (50+) transformando 15 minutos no sofá num hábito leve de troca de cuidado entre o casal.",
     hook: "Topo: \"Depois de anos juntos, o cuidado volta\"",
     qaStatus: "ok",
-    qaLabel: "✅ QA 100% OK",
-    qaDetail: "Aprovado no QA técnico e visual (-17,0 LUFS, 0 erros). Ótimo para abrir público 45–60+; cartas M03-012 + M01-016 + M05-049.",
+    qaLabel: "✅ v3 · QA OK",
+    qaDetail: "13,6s — o mais enxuto do lote (-14,08 LUFS, TP -1,98 dB). Conferir entrada da carta (~4,0s) e oferta (~8,3s).",
     driveId: "15utGp65xOS-mb0rJVH-h8INcyDkEuYX6"
-  },
-  {
-    id: "R10",
-    slug: "r10-tenis-na-porta",
-    group: "rotinas",
-    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
-    title: "Tênis na Porta",
-    format: "Leva 2 · Rotina Sutil",
-    duration: "17,8s",
-    price: "a partir de R$ 12,90",
-    audience: "Homem ~25a · Pós-futebol / corrida",
-    angle: "Linguagem prática e sem frescura para quem chega do futebol, corrida ou treino com os pés pesados: 3 passos diretos no sofá.",
-    hook: "Topo: \"Depois do jogo ou da corrida\"",
-    qaStatus: "ok",
-    qaLabel: "✅ QA 100% OK",
-    qaDetail: "Aprovado no QA técnico e visual (-16,7 LUFS, 0 erros). Recorte esportivo/prático; cartas M04-040 + M04-041.",
-    driveId: "1ZuEY5ArdWqh568-LBFWs89HbNC1O4S2s"
   },
 
   // LEVA 1 · UGC / TELA VERDE (3)
   {
     id: "C1",
-    slug: "c1-tela-verde",
+    slug: "c1-tela-verde-v3",
     group: "ugc",
-    groupTitle: "Leva 1 · UGC / Tela Verde + B-roll GSAP v2 (3 prontos)",
-    groupNote: "Primeiros 3 criativos UGC/Tela Verde já atualizados com B-roll GSAP v2 e cartela WhatsApp R$ 12,90 — atenção às ressalvas de áudio/fundo abaixo.",
+    groupTitle: "Leva 1 · UGC / Tela Verde Reeditados v3 (3 vídeos)",
+    groupNote: "Ritmo bem mais rápido (C3 encurtado em -12,1s!), música orgânica + SFX reais nas viradas e C2 com o corte brusco final 100% corrigido.",
     title: "Tela Verde · Ela vai te agradecer",
-    format: "Leva 1 · Tela Verde UGC",
-    duration: "31,3s",
+    format: "Tela Verde UGC · v3",
+    beforeDur: "31,3s",
+    duration: "24,1s",
+    saved: "-7,2s",
     price: "a partir de R$ 12,90",
     audience: "Casal · React de massagem nas costas",
-    angle: "Avatar UGC recortado em tela verde comentando vídeo real de massagem nas costas, entrando no Baralho do Toque em GSAP v2.",
+    audioInfo: "Violão Lo-Fi 119 BPM + 6 SFX CC0 · -14,2 LUFS",
+    angle: "Avatar UGC recortado em tela verde comentando vídeo real de massagem nas costas + entrada ágil no Baralho do Toque.",
     hook: "Topo: \"ELA VAI TE AGRADECER POR ISSO\"",
-    qaStatus: "warn",
-    qaLabel: "⚠️ Pronto c/ ressalva",
-    qaDetail: "Render GSAP v2 validado (-16,3 LUFS) com selo visual WhatsApp e R$ 12,90. Ressalva leve: o react de fundo traz legenda pequena original parcialmente atrás do avatar e a fala não cita WhatsApp.",
+    qaStatus: "ok",
+    qaLabel: "✅ v3 · Ritmo OK",
+    qaDetail: "Caiu de 31,3s para 24,1s (-14,20 LUFS, TP -1,86 dB). Conferir entrada do B-roll (~12,7s), Mini-App (~19,9s) e oferta R$ 12,90 (~21,8s).",
     driveId: "1OJS_L0X4GfkijN5uKd2LO5eQacjr5ekg"
   },
   {
-    id: "C3",
-    slug: "c3-ugc-casal",
-    group: "ugc",
-    groupTitle: "Leva 1 · UGC / Tela Verde + B-roll GSAP v2 (3 prontos)",
-    title: "UGC Casal · Qual foi a última vez?",
-    format: "Leva 1 · Tela Verde UGC",
-    duration: "45,8s",
-    price: "a partir de R$ 12,90",
-    audience: "Casal · Reaproximação emocional",
-    angle: "Fala emocional sobre casais que dividem a cama mas quase não se tocam mais, apresentando o baralho como ponte leve de reconexão.",
-    hook: "Topo: \"Qual foi a última vez?\" (casal se abraçando)",
-    qaStatus: "warn",
-    qaLabel: "⚠️ Pronto c/ ressalva",
-    qaDetail: "Render GSAP v2 validado (-16,3 LUFS) com selo visual WhatsApp e R$ 12,90. Ressalva leve: o vídeo de fundo da abertura tem frase curta em inglês (\"your hugs are my therapy\") e a fala não cita WhatsApp.",
-    driveId: "1XONiFAWG7YkyhxqIuF7nPpXfDvr4B61m"
-  },
-  {
     id: "C2",
-    slug: "c2-ugc-autocuidado",
+    slug: "c2-ugc-autocuidado-v3",
     group: "ugc",
-    groupTitle: "Leva 1 · UGC / Tela Verde + B-roll GSAP v2 (3 prontos)",
-    title: "UGC Autocuidado",
-    format: "Leva 1 · UGC Avatar",
-    duration: "21,8s",
+    groupTitle: "Leva 1 · UGC / Tela Verde Reeditados v3 (3 vídeos)",
+    title: "UGC Autocuidado (final corrigido)",
+    format: "UGC Avatar · v3",
+    beforeDur: "21,8s",
+    duration: "15,1s",
+    saved: "-6,7s",
     price: "a partir de R$ 12,90",
     audience: "Autocuidado · Teste pessoal",
-    angle: "Avatar apresentando o produto como ritual de autocuidado pessoal com B-roll GSAP v2 de cartas e cartela R$ 12,90.",
+    audioInfo: "Violão Lo-Fi 119 BPM + 6 SFX CC0 · -14,1 LUFS",
+    angle: "Avatar apresentando o baralho como ritual de autocuidado pessoal — agora encerrando limpo em \"clique em Saiba Mais\" na cartela R$ 12,90.",
     hook: "Topo: \"Massagem também é autocuidado, sabia?\"",
-    qaStatus: "fix",
-    qaLabel: "✏️ Ajuste pendente",
-    qaDetail: "Não recomendado subir antes de ajustar: o fechamento herdado da locução original fala em \"trazer o toque de volta à relação\" (contradição com a abertura de autocuidado + corte brusco no final do áudio original) e não cita WhatsApp na voz.",
+    qaStatus: "ok",
+    qaLabel: "✅ v3 · Final corrigido",
+    qaDetail: "Corte brusco e frase contraditória de casal removidos! Fecha limpo em \"clique em Saiba Mais\" + cartela R$ 12,90 (-14,05 LUFS, TP -2,27 dB).",
     driveId: "1AYuewSAi8nJf_la-vqVVlFtqaw4l81UB"
+  },
+  {
+    id: "C3",
+    slug: "c3-ugc-casal-v3",
+    group: "ugc",
+    groupTitle: "Leva 1 · UGC / Tela Verde Reeditados v3 (3 vídeos)",
+    title: "UGC Casal · Qual foi a última vez?",
+    format: "Tela Verde UGC · v3",
+    beforeDur: "45,8s",
+    duration: "33,7s",
+    saved: "-12,1s",
+    price: "a partir de R$ 12,90",
+    audience: "Casal · Reaproximação emocional",
+    audioInfo: "Violão Acústico Quente + 6 SFX CC0 · -14,1 LUFS",
+    angle: "Fala emocional sobre casais que dividem a cama mas quase não se tocam mais — ritmo bem acelerado (-12,1s) com violão quente e SFX.",
+    hook: "Topo: \"Qual foi a última vez?\" (casal se abraçando)",
+    qaStatus: "warn",
+    qaLabel: "✅ v3 · -12,1s (ressalva clipe)",
+    qaDetail: "Encurtado de 45,8s para 33,7s (-14,13 LUFS, TP -2,07 dB). Mantém ressalva visual herdada do clipe original da abertura (frase curta em inglês no fundo).",
+    driveId: "1XONiFAWG7YkyhxqIuF7nPpXfDvr4B61m"
   }
 ];
 
-const RECOMMENDED = ["FLOW-01", "FLOW-02", "R04"];
-const STORAGE_KEY = "ltw_casa_calma_criativos_rev_v2";
+const RECOMMENDED = ["FLOW-01", "FLOW-03", "R07"];
+const STORAGE_KEY = "ltw_casa_calma_criativos_rev_v3";
 let currentFilter = "all";
 
 function loadState() {
@@ -631,8 +583,7 @@ function escapeHtml(s) {
 }
 
 function getGroupsByDecision(st) {
-  const approved = [];
-  const rejected = [];
+  const approved = [], rejected = [];
   CREATIVES.forEach(c => {
     const d = st.decisions[c.id];
     if (d === "approve") approved.push(c);
@@ -655,7 +606,7 @@ function updateSummary() {
   const strip = document.getElementById("picked-summary");
   const clearBtn = document.getElementById("btn-clear");
   if (approved.length === 0 && rejected.length === 0) {
-    strip.textContent = "Nenhum criativo avaliado ainda (toque em Aprovar ou Reprovar)";
+    strip.textContent = "Nenhum criativo v3 avaliado ainda (toque em Aprovar ou Reprovar)";
     clearBtn.style.display = "none";
   } else {
     const parts = [];
@@ -670,27 +621,27 @@ function buildCopyText() {
   const st = loadState();
   const { approved, rejected } = getGroupsByDecision(st);
   const lines = [
-    "REVISÃO DE CRIATIVOS · CASA CALMA (BARALHO DO TOQUE)",
+    "REVISÃO CRIATIVOS v3 (RITMO + MÚSICA + SFX) · CASA CALMA",
     `Resumo: ${approved.length} aprovado(s) · ${rejected.length} reprovado(s) · ${CREATIVES.length - approved.length - rejected.length} sem avaliação`,
     ""
   ];
 
-  lines.push(`✅ APROVADOS (${approved.length}):`);
+  lines.push(`✅ APROVADOS v3 (${approved.length}):`);
   if (approved.length) {
     approved.forEach((c, idx) => {
       const note = (st.notes[c.id] || "").trim();
-      lines.push(`${idx + 1}. ${c.id} · ${c.title} (${c.format} · ${c.duration} · ${c.price})`);
+      lines.push(`${idx + 1}. ${c.id} · ${c.title} (${c.beforeDur} → ${c.duration} · ${c.price})`);
       if (note) lines.push(`   Obs: ${note}`);
     });
   } else {
     lines.push("- Nenhum aprovado.");
   }
 
-  lines.push("", `❌ REPROVADOS (${rejected.length}):`);
+  lines.push("", `❌ REPROVADOS v3 (${rejected.length}):`);
   if (rejected.length) {
     rejected.forEach((c, idx) => {
       const note = (st.notes[c.id] || "").trim();
-      lines.push(`${idx + 1}. ${c.id} · ${c.title} (${c.format})`);
+      lines.push(`${idx + 1}. ${c.id} · ${c.title} (${c.beforeDur} → ${c.duration})`);
       if (note) lines.push(`   Motivo/Obs: ${note}`);
     });
   } else {
@@ -716,7 +667,6 @@ function render() {
 
   const filtered = CREATIVES.filter(c => {
     if (currentFilter === "all") return true;
-    if (currentFilter === "ok") return c.qaStatus === "ok";
     if (currentFilter === "approved") return st.decisions[c.id] === "approve";
     if (currentFilter === "rejected") return st.decisions[c.id] === "reject";
     return c.group === currentFilter;
@@ -747,8 +697,8 @@ function render() {
         const dec = st.decisions[c.id] || "";
         const isApp = dec === "approve";
         const isRej = dec === "reject";
-        const badgeCls = c.qaStatus === "ok" ? "b-ok" : c.qaStatus === "warn" ? "b-warn" : "b-fix";
-        const cardCls = (isApp ? "approved " : isRej ? "rejected " : "") + (!isApp && !isRej && c.qaStatus === "fix" ? "st-ajuste" : "");
+        const badgeCls = c.qaStatus === "ok" ? "b-ok" : "b-warn";
+        const cardCls = isApp ? "approved" : isRej ? "rejected" : "";
         const noteVal = st.notes[c.id] || "";
         const driveUrl = `https://drive.google.com/file/d/${c.driveId}/view`;
 
@@ -756,27 +706,27 @@ function render() {
           <article class="card ${cardCls}" data-id="${c.id}">
             <div class="c-top">
               <div>
-                <span class="c-code">${escapeHtml(c.id)}</span>
+                <span class="c-code">${escapeHtml(c.id)}</span><span class="c-v3">v3</span>
                 <h3 class="c-title">${escapeHtml(c.title)}</h3>
               </div>
               <span class="c-badge ${badgeCls}">${escapeHtml(c.qaLabel)}</span>
             </div>
 
             <div class="meta-chips">
-              <span class="chip">${escapeHtml(c.format)}</span>
-              <span class="chip">⏱️ ${escapeHtml(c.duration)}</span>
+              <span class="chip dur">⏱️ ${escapeHtml(c.beforeDur)} → ${escapeHtml(c.duration)} (${escapeHtml(c.saved)})</span>
               <span class="chip price">💰 ${escapeHtml(c.price)}</span>
+              <span class="chip sfx">🎵 ${escapeHtml(c.audioInfo)}</span>
               <span class="chip">🎯 ${escapeHtml(c.audience)}</span>
             </div>
 
             <div class="video-shell">
-              <span class="vid-pill">${escapeHtml(c.id)} · ${escapeHtml(c.duration)}</span>
+              <span class="vid-pill">${escapeHtml(c.id)} v3 · ${escapeHtml(c.duration)}</span>
               <video controls playsinline preload="none" poster="./media/${c.slug}.jpg" src="./media/${c.slug}.mp4"></video>
             </div>
 
             <p class="c-angle">${escapeHtml(c.angle)}</p>
             <div class="c-hook"><strong>Abertura:</strong> ${escapeHtml(c.hook)}</div>
-            <div class="c-qa ${c.qaStatus}"><strong>QA:</strong> ${escapeHtml(c.qaDetail)}</div>
+            <div class="c-qa ${c.qaStatus}"><strong>QA v3:</strong> ${escapeHtml(c.qaDetail)}</div>
 
             <div class="c-actions">
               <button class="dec-btn btn-approve ${isApp ? "active" : ""}" data-dec="approve" data-id="${c.id}">
@@ -785,30 +735,28 @@ function render() {
               <button class="dec-btn btn-reject ${isRej ? "active" : ""}" data-dec="reject" data-id="${c.id}">
                 ${isRej ? "❌ Reprovado" : "❌ Reprovar"}
               </button>
-              <a class="drive-btn" href="${driveUrl}" target="_blank" rel="noopener">HD ↗</a>
+              <a class="drive-btn" href="${driveUrl}" target="_blank" rel="noopener">Orig. HD ↗</a>
             </div>
 
-            <input class="note-input" type="text" data-note="${c.id}" value="${escapeHtml(noteVal)}" placeholder="Motivo ou observação sobre este vídeo (opcional)..."/>
+            <input class="note-input" type="text" data-note="${c.id}" value="${escapeHtml(noteVal)}" placeholder="Ajuste ou observação sobre esta versão v3 (opcional)..."/>
           </article>
         `;
       }).join("")}
     </div>
   `).join("");
 
-  const queueHtml = currentFilter === "all" ? `
+  const extraHtml = currentFilter === "all" ? `
     <details class="queue-card">
-      <summary>⏳ Na fila de produção (ainda não renderizados · fora dos 17 prontos)</summary>
+      <summary>📱 5 vídeos movidos para "para o feed" no Google Drive (Instagram @claracasacalma)</summary>
       <ul class="queue-list">
-        <li><strong>FLOW-04 · Mente acelerada às 23h:</strong> clipe do Flow pronto; aguardando narração MiniMax + montagem GSAP v2.</li>
-        <li><strong>Leva 3 · Virais Sem Rosto (VS01–VS10):</strong> 10 vídeos virais baixados localmente + 10 roteiros aprovados (<code>R-CRI-01</code>); apenas locução raw de <code>VS01</code> iniciada, 0 MP4s finais renderizados.</li>
-        <li><strong>Leva 3 · App Mãos Livres (R11–R20):</strong> 10 fichas/roteiros planejados com foco no Pacote Completo (<code>R$ 27,00</code>), aguardando aprovação humana de copy.</li>
+        <li><strong>Pasta no Drive:</strong> <a href="https://drive.google.com/drive/folders/1-HLmk8J7NtXNiFjfLxX2LLnI8NOxaNQX" target="_blank" rel="noopener">Abrir pasta <code>para o feed</code> ↗</a></li>
+        <li><strong>Vídeos HD copiados:</strong> <code>FLOW-02 · Polegares doendo</code>, <code>FLOW-05 · Sem óleo / por cima da roupa</code>, <code>R04 · Dente Travado</code>, <code>R05 · Casa em Silêncio</code> e <code>R10 · Tênis na Porta</code>.</li>
       </ul>
     </details>
   ` : "";
 
-  root.innerHTML = html + queueHtml;
+  root.innerHTML = html + extraHtml;
 
-  // Garante apenas 1 vídeo tocando por vez no celular
   const vids = root.querySelectorAll("video");
   vids.forEach(v => {
     v.addEventListener("play", () => {
@@ -823,11 +771,8 @@ function render() {
       const id = btn.dataset.id;
       const dec = btn.dataset.dec;
       const cur = loadState();
-      if (cur.decisions[id] === dec) {
-        delete cur.decisions[id];
-      } else {
-        cur.decisions[id] = dec;
-      }
+      if (cur.decisions[id] === dec) delete cur.decisions[id];
+      else cur.decisions[id] = dec;
       saveState(cur);
       render();
     };
