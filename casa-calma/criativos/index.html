@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Criativos Prontos · Baralho do Toque · Casa Calma</title>
+<style>
+  :root {
+    --bg: #F4EFE6;
+    --surface: #FFFDF9;
+    --soft: #ECE4D6;
+    --forest: #1A3E34;
+    --forest-2: #245245;
+    --terracotta: #C87D55;
+    --terracotta-dark: #A85932;
+    --ink: #26201C;
+    --muted: #6A5D53;
+    --ok-bg: #E3F4EA;
+    --ok-ink: #146339;
+    --warn-bg: #FEF3DC;
+    --warn-ink: #8A530B;
+    --fix-bg: #FDECE4;
+    --fix-ink: #A3421B;
+    --border: rgba(38,32,28,0.11);
+    --shadow: 0 10px 26px rgba(26,62,52,0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.48; padding-bottom: 108px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header {
+    background: linear-gradient(145deg, #16362D 0%, #235244 100%);
+    color: #F5EFE6; padding: 18px 16px 26px;
+  }
+  .h-wrap { max-width: 920px; margin: 0 auto; }
+  .h-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .h-crumb {
+    color: #E5D4BE; text-decoration: none; font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,0.12); padding: 6px 11px; border-radius: 999px;
+  }
+  .h-tag {
+    font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    background: rgba(200,125,85,0.28); color: #F9D8C3; padding: 4px 10px; border-radius: 999px;
+  }
+  header h1 {
+    margin: 0 0 6px; font-family: Georgia, serif; font-size: clamp(22px, 5.2vw, 31px); line-height: 1.15;
+  }
+  header p { margin: 0; font-size: 13.5px; opacity: .92; max-width: 68ch; }
+
+  .summary-wrap { max-width: 920px; margin: -16px auto 12px; padding: 0 14px; }
+  .summary-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 14px 15px; box-shadow: var(--shadow);
+  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+  .kpi-num { font-size: 20px; font-weight: 800; color: var(--forest); line-height: 1.1; }
+  .kpi-num.ok { color: var(--ok-ink); }
+  .kpi-num.warn { color: var(--warn-ink); }
+  .kpi-num.pick { color: var(--terracotta-dark); }
+  .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+  .rec-box {
+    margin-top: 12px; padding: 12px 13px; border-radius: 14px;
+    background: linear-gradient(135deg, #F8F3E9 0%, #EFE6D7 100%);
+    border: 1px solid rgba(200,125,85,0.28);
+  }
+  .rec-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .rec-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--terracotta-dark); }
+  .rec-apply {
+    border: none; background: var(--forest); color: #FFFDF9;
+    border-radius: 999px; padding: 6px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+  }
+  .rec-list { margin: 0; padding-left: 18px; font-size: 12.8px; color: var(--ink); }
+  .rec-list li { margin-bottom: 4px; }
+
+  .quick-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .q-pill {
+    font-size: 12px; font-weight: 700; text-decoration: none; color: var(--forest);
+    background: var(--soft); padding: 6px 10px; border-radius: 10px;
+  }
+
+  .filters {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(244,239,230,0.96); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border); padding: 9px 14px;
+  }
+  .filters-inner {
+    max-width: 920px; margin: 0 auto;
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filters-inner::-webkit-scrollbar { display: none; }
+  .f-btn {
+    flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    border-radius: 999px; padding: 8px 13px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    white-space: nowrap; transition: background .15s, color .15s, border-color .15s;
+  }
+  .f-btn.active { background: var(--forest); color: #FFFDF9; border-color: var(--forest); }
+
+  main { max-width: 920px; margin: 12px auto 0; padding: 0 14px; }
+  .group-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    margin: 20px 2px 10px; flex-wrap: wrap;
+  }
+  .group-title {
+    font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--terracotta-dark); margin: 0;
+  }
+  .group-note { font-size: 12px; color: var(--muted); }
+
+  .cards-grid {
+    display: grid; grid-template-columns: 1fr; gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .cards-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 20px;
+    padding: 14px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .card.picked { border-color: #1B8755; box-shadow: 0 10px 28px rgba(27,135,85,0.16); background: #FCFDFC; }
+  .card.st-ajuste { border-color: rgba(163,66,27,0.42); background: #FFFBF8; }
+
+  .c-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .c-code {
+    display: inline-block; font-size: 11px; font-weight: 900; letter-spacing: .06em;
+    background: var(--forest); color: #FFFDF9; padding: 3px 8px; border-radius: 8px;
+    margin-bottom: 4px;
+  }
+  .c-title { font-family: Georgia, serif; font-size: 18px; font-weight: 700; color: var(--forest); margin: 0; line-height: 1.2; }
+  .c-badge {
+    font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .b-warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .b-fix { background: var(--fix-bg); color: var(--fix-ink); }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 11.5px; font-weight: 700; color: var(--ink);
+    background: var(--soft); padding: 4px 9px; border-radius: 9px;
+  }
+  .chip.price { background: #E3F4EA; color: #146339; }
+
+  .video-shell {
+    position: relative; width: 100%; max-width: 310px; margin: 0 auto;
+    aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden;
+    background: #101915; border: 1px solid rgba(26,62,52,0.18);
+  }
+  .video-shell video {
+    width: 100%; height: 100%; object-fit: cover; display: block; background: #101915;
+  }
+  .vid-pill {
+    position: absolute; top: 8px; left: 8px; z-index: 2; pointer-events: none;
+    background: rgba(16,25,21,0.78); color: #F5EFE6; font-size: 11px; font-weight: 800;
+    padding: 3px 8px; border-radius: 999px; backdrop-filter: blur(4px);
+  }
+
+  .c-angle { font-size: 13.5px; color: var(--ink); margin: 0; }
+  .c-hook {
+    font-size: 12.5px; color: var(--muted); background: #F7F2E9;
+    border-left: 3px solid var(--terracotta); border-radius: 8px; padding: 7px 10px;
+  }
+  .c-qa {
+    font-size: 12px; padding: 8px 10px; border-radius: 10px;
+  }
+  .c-qa.ok { background: #EEF8F2; color: #185134; }
+  .c-qa.warn { background: #FDF6E6; color: #7C4A0A; }
+  .c-qa.fix { background: #FDECE4; color: #8F3715; }
+
+  .c-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: auto; }
+  .pick-btn {
+    border: 1.5px solid var(--forest); background: var(--forest); color: #FFFDF9;
+    border-radius: 12px; padding: 11px 12px; font-size: 13.5px; font-weight: 800;
+    cursor: pointer; text-align: center;
+  }
+  .pick-btn.active { background: #1B8755; border-color: #1B8755; }
+  .pick-btn.secondary { background: #FFFDF9; color: var(--forest); }
+  .drive-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    text-decoration: none; background: var(--soft); color: var(--forest);
+    border: 1px solid rgba(26,62,52,0.14); border-radius: 12px;
+    padding: 0 12px; font-size: 12.5px; font-weight: 800; white-space: nowrap;
+  }
+
+  .note-input {
+    width: 100%; border-radius: 10px; border: 1px solid var(--border);
+    background: #fff; padding: 8px 10px; font: inherit; font-size: 12.5px; color: var(--ink);
+  }
+
+  .queue-card {
+    margin-top: 22px; background: var(--surface); border: 1px dashed rgba(38,32,28,0.22);
+    border-radius: 18px; padding: 14px 16px;
+  }
+  .queue-card summary {
+    cursor: pointer; font-weight: 800; font-size: 13.5px; color: var(--forest);
+  }
+  .queue-list { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+  .queue-list li { margin-bottom: 6px; }
+
+  .empty-state {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 24px 16px; text-align: center; color: var(--muted); font-size: 14px;
+  }
+
+  .sticky-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: rgba(255,253,249,0.97); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+  .sticky-inner {
+    max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 6px;
+  }
+  .picked-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12px; color: var(--muted);
+  }
+  .picked-tags { font-weight: 800; color: var(--forest); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .clear-btn {
+    border: none; background: transparent; color: var(--terracotta-dark);
+    font-size: 11.5px; font-weight: 800; cursor: pointer; padding: 0; flex-shrink: 0;
+  }
+  .copy-btn {
+    width: 100%; border: none; border-radius: 13px; padding: 13px 16px;
+    background: #1B8755; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .copy-btn.copied { background: #14532D; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-wrap">
+    <div class="h-top">
+      <a class="h-crumb" href="../index.html">← Central Casa Calma</a>
+      <span class="h-tag">Painel de Criativos · Teste 1-3-1</span>
+    </div>
+    <h1>Criativos Prontos · Baralho do Toque</h1>
+    <p>Todos os <strong>17 vídeos finais (9:16)</strong> já produzidos para a Casa Calma, otimizados para assistir direto no celular. Marque as <strong>3 ideias diferentes</strong> que vão entrar no teste <code>1-3-1</code> e copie o resumo pro Mathias.</p>
+  </div>
+</header>
+
+<section class="summary-wrap">
+  <div class="summary-card">
+    <div class="kpi-grid">
+      <div><div class="kpi-num">17</div><div class="kpi-lbl">Prontos (MP4)</div></div>
+      <div><div class="kpi-num ok">14</div><div class="kpi-lbl">QA 100% OK</div></div>
+      <div><div class="kpi-num warn">3</div><div class="kpi-lbl">Ressalva / Ajuste</div></div>
+      <div><div class="kpi-num pick" id="kpi-picked">0/3</div><div class="kpi-lbl">Pro 1-3-1</div></div>
+    </div>
+
+    <div class="rec-box">
+      <div class="rec-head">
+        <span class="rec-title">Sugestão rápida pro 1-3-1 (3 ideias bem diferentes · 100% QA OK)</span>
+        <button class="rec-apply" id="btn-apply-rec">Marcar esta trinca</button>
+      </div>
+      <ol class="rec-list">
+        <li><strong>FLOW-01 · Massagem de 2 minutos</strong> (32s) — Humor de casal universal + hook falado pra câmera + Mini-App.</li>
+        <li><strong>FLOW-02 · Polegares doendo</strong> (33s) — Quebra técnica imediata (<em>"parte errada da mão"</em>), alta curiosidade.</li>
+        <li><strong>R04 · Dente Travado</strong> (19s) — Rotina silenciosa de tela/mandíbula (automassagem solo, funciona no mudo).</li>
+      </ol>
+    </div>
+
+    <div class="quick-links">
+      <a class="q-pill" href="https://drive.google.com/drive/folders/1TrLUDa6YIB6eKpxdwWiBd86SU2ztrkhk" target="_blank" rel="noopener">📁 Pasta HD (1080p) no Drive</a>
+      <a class="q-pill" href="https://drive.google.com/drive/folders/1-yavkaUq8H2OU-ba2YsEzK4VZFOFbAB_" target="_blank" rel="noopener">🗂️ Drive Raiz da Oferta</a>
+      <a class="q-pill" href="../lp-v6/index.html">🌐 Ver LP V6</a>
+    </div>
+  </div>
+</section>
+
+<nav class="filters" aria-label="Filtrar criativos">
+  <div class="filters-inner">
+    <button class="f-btn active" data-filter="all">Todos (17)</button>
+    <button class="f-btn" data-filter="flow">Flow Hooks (4)</button>
+    <button class="f-btn" data-filter="rotinas">Leva 2 · Rotinas (10)</button>
+    <button class="f-btn" data-filter="ugc">Leva 1 · UGC (3)</button>
+    <button class="f-btn" data-filter="ok">100% QA OK (14)</button>
+    <button class="f-btn" data-filter="picked" id="tab-picked">Escolhidos (0)</button>
+  </div>
+</nav>
+
+<main id="content"></main>
+
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <div class="picked-strip">
+      <span class="picked-tags" id="picked-summary">Nenhum criativo marcado ainda (escolha 3 ângulos diferentes)</span>
+      <button class="clear-btn" id="btn-clear" style="display:none;">Limpar</button>
+    </div>
+    <button class="copy-btn" id="btn-copy">📋 Copiar Escolha pro Teste 1-3-1 (enviar ao Mathias)</button>
+  </div>
+</div>
+
+<script>
+const CREATIVES = [
+  // LEVA 1 · FLOW HOOKS (4)
+  {
+    id: "FLOW-01",
+    slug: "flow-01-massagem-2min",
+    group: "flow",
+    groupTitle: "Leva 1 · Flow Hooks + B-roll GSAP v2 (4 prontos)",
+    groupNote: "Avatar falando direto pra câmera (Google Flow) + narração MiniMax + cartas reais + entrega WhatsApp falada e na tela.",
+    title: "Massagem de 2 minutos",
+    format: "Flow Hook + GSAP v2",
+    duration: "32,0s",
+    price: "a partir de R$ 12,90",
+    audience: "Casal · Humor universal",
+    angle: "Identificação imediata com massagem improvisada que acaba em 2 minutos de apertão sem jeito; mostra cartas passo a passo e modo Mãos Livres.",
+    hook: "\"Se você pede massagem e ganha dois minutinhos de apertão sem jeito, olha isso aqui.\"",
+    qaStatus: "ok",
+    qaLabel: "✅ QA 100% OK",
+    qaDetail: "Pronto para rodar: copy humana aprovada, entrega imediata no WhatsApp falada e na cartela, cartas reais PNG e áudio normalizado.",
+    driveId: "1snD28hOZ8RSO7Z4rhSnl9OQjoUwmntAE"
+  },
+  {
+    id: "FLOW-02",
+    slug: "flow-02-polegares-doendo",
+    group: "flow",
+    groupTitle: "Leva 1 · Flow Hooks + B-roll GSAP v2 (4 prontos)",
+    title: "Polegares doendo",
+    format: "Flow Hook + GSAP v2",
+    duration: "33,0s",
+    price: "a partir de R$ 12,90",
+    audience: "Quebra técnica · Quem massageia",
+    angle: "Quebra de crença forte: mostra que cansar os dedos em 2 minutos acontece por usar a parte errada da mão, ensinando o deslize com a palma inteira.",
+    hook: "\"Seus polegares doem em dois minutos de massagem? Você está usando a parte errada da mão.\"",
+    qaStatus: "ok",
+    qaLabel: "✅ QA 100% OK",
+    qaDetail: "Pronto para rodar: alto gancho de curiosidade nos 3s iniciais, WhatsApp falado e na tela, cartas reais M02-006 / M02-011 / M01-001.",
+    driveId: "1odhQsI9W3zExXI1_St-fZxdlfoL0r7vR"
+  },
+  {
+    id: "FLOW-03",
+    slug: "flow-03-pes-chumbo",
+    group: "flow",
+    groupTitle: "Leva 1 · Flow Hooks + B-roll GSAP v2 (4 prontos)",
+    title: "Pés parecendo chumbo",
+    format: "Flow Hook + GSAP v2",
+    duration: "30,0s",
+    price: "a partir de R$ 12,90",
+    audience: "Pós-turno · Automassagem solo",
+    angle: "Alívio solo em 3 minutos no sofá depois do expediente em pé, sem depender de outra pessoa nem ficar procurando vídeo longo.",
+    hook: "\"Chegou em casa com os pés parecendo chumbo? Em três minutos no sofá você resolve sozinha.\"",
+    qaStatus: "ok",
+    qaLabel: "✅ QA 100% OK",
+    qaDetail: "Pronto para rodar: foco 100% compra direta solo, WhatsApp na fala e na cartela, cartas reais de pés e pernas.",
+    driveId: "1oXYc3O4UK4vDvHi0GPBs4iiwxJgTpzBj"
+  },
+  {
+    id: "FLOW-05",
+    slug: "flow-05-sem-oleo-roupa",
+    group: "flow",
+    groupTitle: "Leva 1 · Flow Hooks + B-roll GSAP v2 (4 prontos)",
+    title: "Sem óleo / por cima da roupa",
+    format: "Flow Hook + GSAP v2",
+    duration: "32,0s",
+    price: "a partir de R$ 12,90",
+    audience: "Quebra de objeção · Praticidade",
+    angle: "Derruba a objeção de preguiça/sujeira no lençol mostrando roteiros de toque a seco por cima da roupa, sem precisar de outro banho.",
+    hook: "\"Preguiça de melar o lençol de óleo? Dá pra relaxar o corpo todo por cima da roupa.\"",
+    qaStatus: "ok",
+    qaLabel: "✅ QA 100% OK",
+    qaDetail: "Pronto para rodar: ângulo super diferenciado para sofá/dia a dia, WhatsApp na fala e na tela, cartas reais de toque a seco.",
+    driveId: "1EBqXpHlwzGLY7ySckQT9fV69JgSa856Z"
+  },
+
+  // LEVA 2 · ROTINAS SUTIS (10)
+  {
+    id: "R01",
+    slug: "r01-o-elastico",
+    group: "rotinas",
+    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
+    groupNote: "Cenas cinematográficas sem fala no Flow (~18s–21s) + locução intimista + microgesto real que prende mesmo no mudo + WhatsApp na fala e na tela.",
+    title: "O Elástico",
+    format: "Leva 2 · Rotina Sutil",
+    duration: "21,0s",
+    price: "a partir de R$ 12,90",
+    audience: "Mulher ~30a · Fim de turno",
+    angle: "O alívio de tirar o elástico do coque apertado no fim do turno, estendido com a carta Coroa Leve na raiz do cabelo em 3 minutos.",
+    hook: "Topo: \"Quando o elástico finalmente sai\"",
+    qaStatus: "ok",
+    qaLabel: "✅ QA 100% OK",
+    qaDetail: "Aprovado no QA técnico e visual (-16,6 LUFS, 0 erros). Cartas reais M04-039 + M01-030 e WhatsApp na fala e na cartela.",
+    driveId: "16Uxr3z8pzCyc2G8QbEFfA7R30rY3P2ym"
+  },
+  {
+    id: "R02",
+    slug: "r02-entre-uma-cliente",
+    group: "rotinas",
+    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
+    title: "Entre uma Cliente e Outra",
+    format: "Leva 2 · Rotina Sutil",
+    duration: "18,4s",
+    price: "a partir de R$ 12,90",
+    audience: "Mulher ~40a · Trabalho manual",
+    angle: "Para manicures, cabeleireiras e artesãs que cuidam dos outros o dia todo: 5 minutos na bancada soltando palma e punho.",
+    hook: "Topo: \"Cinco minutos antes da próxima cliente\"",
+    qaStatus: "ok",
+    qaLabel: "✅ QA 100% OK",
+    qaDetail: "Aprovado no QA técnico e visual (-16,6 LUFS, 0 erros). Cartas reais M04-034 + M04-044 e WhatsApp na fala e na cartela.",
+    driveId: "1vqFyYguuLmRY2ernf0OFrlIyPje4okTH"
+  },
+  {
+    id: "R03",
+    slug: "r03-motor-desligado",
+    group: "rotinas",
+    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
+    title: "Motor Desligado",
+    format: "Leva 2 · Rotina Sutil",
+    duration: "18,2s",
+    price: "a partir de R$ 12,90",
+    audience: "Homem ~38a · Motorista / trânsito",
+    angle: "O trânsito fica preso no pescoço mesmo depois de estacionar na garagem às 21h; carta de 3 min no celular para destravar ombro e perna.",
+    hook: "Topo: \"Carro estacionado, 21h\"",
+    qaStatus: "ok",
+    qaLabel: "✅ QA 100% OK",
+    qaDetail: "Aprovado no QA técnico e visual (-16,8 LUFS, 0 erros). Excelente recorte masculino realista com cartas M04-037 + M04-042.",
+    driveId: "11wAWKW21bUiymHXMUhbNZ1aGQW4BBYJF"
+  },
+  {
+    id: "R04",
+    slug: "r04-dente-travado",
+    group: "rotinas",
+    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
+    title: "Dente Travado",
+    format: "Leva 2 · Rotina Sutil",
+    duration: "19,2s",
+    price: "a partir de R$ 12,90",
+    audience: "Jovem/Adulto ~26a · Home office / tela",
+    angle: "Efeito espelho instantâneo: quem passa horas na frente da tela percebe na hora o maxilar trincado e vê 3 toques leves da carta Linha da Mandíbula.",
+    hook: "Topo: \"Você percebeu agora, né?\"",
+    qaStatus: "ok",
+    qaLabel: "✅ QA 100% OK",
+    qaDetail: "Aprovado no QA técnico e visual (-17,0 LUFS, 0 erros). Gancho reflexivo de amplo alcance com cartas M04-043 + M04-038.",
+    driveId: "13NvZ6B-sK-8RFiMQ7SP-DWRIM-AbhQon"
+  },
+  {
+    id: "R05",
+    slug: "r05-casa-em-silencio",
+    group: "rotinas",
+    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
+    title: "Casa em Silêncio",
+    format: "Leva 2 · Rotina Sutil",
+    duration: "18,6s",
+    price: "a partir de R$ 12,90",
+    audience: "Mãe ~34a · Pausa noturna sem culpa",
+    angle: "Quando a casa finalmente dorme, 15 minutos no sofá com um roteiro pronto devolvem o fôlego sem precisar de 2 horas livres nem gastar caro.",
+    hook: "Topo: \"A casa finalmente silenciou\"",
+    qaStatus: "ok",
+    qaLabel: "✅ QA 100% OK",
+    qaDetail: "Aprovado no QA técnico e visual (-16,8 LUFS, 0 erros). Alta conexão emocional com mães; cartas M04-036 + M05-047.",
+    driveId: "1LQYFckT6MhC1dl-sNQ36QKGV52uK8m_a"
+  },
+  {
+    id: "R06",
+    slug: "r06-mao-da-mae",
+    group: "rotinas",
+    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
+    title: "Mão da Mãe",
+    format: "Leva 2 · Rotina Sutil",
+    duration: "17,9s",
+    price: "a partir de R$ 12,90",
+    audience: "Filha ~35a + Mãe ~68a · Cuidado seguro",
+    angle: "Quebra o medo de apertar demais ao massagear mãe ou pais idosos mostrando a escala de pressão 1 a 5 e toque em concha.",
+    hook: "Topo: \"Cuidar sem medo de apertar demais\"",
+    qaStatus: "ok",
+    qaLabel: "✅ QA 100% OK",
+    qaDetail: "Aprovado no QA técnico e visual (-16,8 LUFS, 0 erros). Destaca o Guia de Pressão 1–5 + cartas M01-019 e M03-007.",
+    driveId: "1A-fzFkjADkmA70bQLuIWgoBIbu2Jbpkq"
+  },
+  {
+    id: "R07",
+    slug: "r07-pistola-na-gaveta",
+    group: "rotinas",
+    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
+    title: "A Pistola na Gaveta",
+    format: "Leva 2 · Rotina Sutil",
+    duration: "17,8s",
+    price: "a partir de R$ 12,90",
+    audience: "Homem ~32a · Comparação com gadget",
+    angle: "Contraste direto com a pistola de massagem elétrica que faz barulho, incomoda no pescoço e acaba na gaveta vs. o peso certo das mãos em silêncio.",
+    hook: "Topo: \"Também ficou na gaveta?\"",
+    qaStatus: "ok",
+    qaLabel: "✅ QA 100% OK",
+    qaDetail: "Aprovado no QA técnico e visual (-16,8 LUFS, 0 erros). Excelente gancho visual de produto/contraste; cartas M04-035 + M04-037.",
+    driveId: "1uu3bw5_ypQCX-Bn4OMHjwdMNNjq1gzkT"
+  },
+  {
+    id: "R08",
+    slug: "r08-tela-virada-pra-baixo",
+    group: "rotinas",
+    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
+    title: "Tela Virada pra Baixo",
+    format: "Leva 2 · Rotina Sutil",
+    duration: "18,0s",
+    price: "a partir de R$ 12,90",
+    audience: "Mulher ~42a · Ritual pré-sono sem tela",
+    angle: "Destaca o valor das cartas impressas na cabeceira: largar o celular na cama só funciona quando você coloca um ritual real de 3 minutos no lugar.",
+    hook: "Topo: \"Largar o celular na cama só falha por um motivo\"",
+    qaStatus: "ok",
+    qaLabel: "✅ QA 100% OK",
+    qaDetail: "Aprovado no QA técnico e visual (-16,9 LUFS, 0 erros). Forte ângulo de higiene do sono/papel impresso; cartas M03-014 + M04-038.",
+    driveId: "1llrI0_oZkIY5kPjUpeIROEhDHr7fLXpB"
+  },
+  {
+    id: "R09",
+    slug: "r09-a-vez-dela",
+    group: "rotinas",
+    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
+    title: "A Vez Dela",
+    format: "Leva 2 · Rotina Sutil",
+    duration: "17,2s",
+    price: "a partir de R$ 12,90",
+    audience: "Casal maduro 52–58a · Reciprocidade",
+    angle: "Recorte maduro (50+) fugindo do clichê jovem: transformar 15 minutos no sofá num hábito leve de troca de cuidado entre o casal.",
+    hook: "Topo: \"Depois de anos juntos, o cuidado volta\"",
+    qaStatus: "ok",
+    qaLabel: "✅ QA 100% OK",
+    qaDetail: "Aprovado no QA técnico e visual (-17,0 LUFS, 0 erros). Ótimo para abrir público 45–60+; cartas M03-012 + M01-016 + M05-049.",
+    driveId: "15utGp65xOS-mb0rJVH-h8INcyDkEuYX6"
+  },
+  {
+    id: "R10",
+    slug: "r10-tenis-na-porta",
+    group: "rotinas",
+    groupTitle: "Leva 2 · Rotinas Sutis no Mudo + GSAP v2 (10 prontos)",
+    title: "Tênis na Porta",
+    format: "Leva 2 · Rotina Sutil",
+    duration: "17,8s",
+    price: "a partir de R$ 12,90",
+    audience: "Homem ~25a · Pós-futebol / corrida",
+    angle: "Linguagem prática e sem frescura para quem chega do futebol, corrida ou treino com os pés pesados: 3 passos diretos no sofá.",
+    hook: "Topo: \"Depois do jogo ou da corrida\"",
+    qaStatus: "ok",
+    qaLabel: "✅ QA 100% OK",
+    qaDetail: "Aprovado no QA técnico e visual (-16,7 LUFS, 0 erros). Recorte esportivo/prático; cartas M04-040 + M04-041.",
+    driveId: "1ZuEY5ArdWqh568-LBFWs89HbNC1O4S2s"
+  },
+
+  // LEVA 1 · UGC / TELA VERDE (3)
+  {
+    id: "C1",
+    slug: "c1-tela-verde",
+    group: "ugc",
+    groupTitle: "Leva 1 · UGC / Tela Verde + B-roll GSAP v2 (3 prontos)",
+    groupNote: "Primeiros 3 criativos UGC/Tela Verde já atualizados com B-roll GSAP v2 e cartela WhatsApp R$ 12,90 — atenção às ressalvas de áudio/fundo abaixo.",
+    title: "Tela Verde · Ela vai te agradecer",
+    format: "Leva 1 · Tela Verde UGC",
+    duration: "31,3s",
+    price: "a partir de R$ 12,90",
+    audience: "Casal · React de massagem nas costas",
+    angle: "Avatar UGC recortado em tela verde comentando vídeo real de massagem nas costas, entrando no Baralho do Toque em GSAP v2.",
+    hook: "Topo: \"ELA VAI TE AGRADECER POR ISSO\"",
+    qaStatus: "warn",
+    qaLabel: "⚠️ Pronto c/ ressalva",
+    qaDetail: "Render GSAP v2 validado (-16,3 LUFS) com selo visual WhatsApp e R$ 12,90. Ressalva leve: o react de fundo traz legenda pequena original parcialmente atrás do avatar e a fala não cita WhatsApp.",
+    driveId: "1OJS_L0X4GfkijN5uKd2LO5eQacjr5ekg"
+  },
+  {
+    id: "C3",
+    slug: "c3-ugc-casal",
+    group: "ugc",
+    groupTitle: "Leva 1 · UGC / Tela Verde + B-roll GSAP v2 (3 prontos)",
+    title: "UGC Casal · Qual foi a última vez?",
+    format: "Leva 1 · Tela Verde UGC",
+    duration: "45,8s",
+    price: "a partir de R$ 12,90",
+    audience: "Casal · Reaproximação emocional",
+    angle: "Fala emocional sobre casais que dividem a cama mas quase não se tocam mais, apresentando o baralho como ponte leve de reconexão.",
+    hook: "Topo: \"Qual foi a última vez?\" (casal se abraçando)",
+    qaStatus: "warn",
+    qaLabel: "⚠️ Pronto c/ ressalva",
+    qaDetail: "Render GSAP v2 validado (-16,3 LUFS) com selo visual WhatsApp e R$ 12,90. Ressalva leve: o vídeo de fundo da abertura tem frase curta em inglês (\"your hugs are my therapy\") e a fala não cita WhatsApp.",
+    driveId: "1XONiFAWG7YkyhxqIuF7nPpXfDvr4B61m"
+  },
+  {
+    id: "C2",
+    slug: "c2-ugc-autocuidado",
+    group: "ugc",
+    groupTitle: "Leva 1 · UGC / Tela Verde + B-roll GSAP v2 (3 prontos)",
+    title: "UGC Autocuidado",
+    format: "Leva 1 · UGC Avatar",
+    duration: "21,8s",
+    price: "a partir de R$ 12,90",
+    audience: "Autocuidado · Teste pessoal",
+    angle: "Avatar apresentando o produto como ritual de autocuidado pessoal com B-roll GSAP v2 de cartas e cartela R$ 12,90.",
+    hook: "Topo: \"Massagem também é autocuidado, sabia?\"",
+    qaStatus: "fix",
+    qaLabel: "✏️ Ajuste pendente",
+    qaDetail: "Não recomendado subir antes de ajustar: o fechamento herdado da locução original fala em \"trazer o toque de volta à relação\" (contradição com a abertura de autocuidado + corte brusco no final do áudio original) e não cita WhatsApp na voz.",
+    driveId: "1AYuewSAi8nJf_la-vqVVlFtqaw4l81UB"
+  }
+];
+
+const RECOMMENDED = ["FLOW-01", "FLOW-02", "R04"];
+const STORAGE_KEY = "ltw_casa_calma_criativos_131_v1";
+let currentFilter = "all";
+
+function loadState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    return {
+      picked: Array.isArray(raw.picked) ? raw.picked : [],
+      notes: raw.notes && typeof raw.notes === "object" ? raw.notes : {}
+    };
+  } catch (_) {
+    return { picked: [], notes: {} };
+  }
+}
+
+function saveState(st) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (_) {}
+}
+
+function escapeHtml(s) {
+  return (s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function updateSummary() {
+  const st = loadState();
+  const n = st.picked.length;
+  document.getElementById("kpi-picked").textContent = `${n}/3`;
+  document.getElementById("tab-picked").textContent = `Escolhidos (${n})`;
+
+  const strip = document.getElementById("picked-summary");
+  const clearBtn = document.getElementById("btn-clear");
+  if (n === 0) {
+    strip.textContent = "Nenhum criativo marcado ainda (escolha 3 ângulos diferentes)";
+    clearBtn.style.display = "none";
+  } else {
+    const names = st.picked.map((id, i) => {
+      const c = CREATIVES.find(x => x.id === id);
+      return `${i + 1}. ${id}${c ? " (" + c.title + ")" : ""}`;
+    }).join(" · ");
+    strip.textContent = `1-3-1 (${n}/3): ${names}`;
+    clearBtn.style.display = "inline-block";
+  }
+}
+
+function buildCopyText() {
+  const st = loadState();
+  const lines = [
+    "ESCOLHA DE CRIATIVOS · TESTE 1-3-1 · CASA CALMA (BARALHO DO TOQUE)",
+    `Selecionados: ${st.picked.length}/3`,
+    ""
+  ];
+  if (st.picked.length) {
+    st.picked.forEach((id, idx) => {
+      const c = CREATIVES.find(x => x.id === id);
+      if (!c) return;
+      const note = (st.notes[id] || "").trim();
+      lines.push(`${idx + 1}. ${c.id} · ${c.title} (${c.format} · ${c.duration} · ${c.price})`);
+      lines.push(`   Ângulo: ${c.audience} | QA: ${c.qaLabel}`);
+      if (note) lines.push(`   Obs: ${note}`);
+    });
+  } else {
+    lines.push("- Nenhum criativo selecionado ainda.");
+  }
+
+  const otherNotes = Object.entries(st.notes)
+    .filter(([id, val]) => val && val.trim() && !st.picked.includes(id));
+  if (otherNotes.length) {
+    lines.push("", "OBSERVAÇÕES EM OUTROS CRIATIVOS:");
+    otherNotes.forEach(([id, val]) => {
+      const c = CREATIVES.find(x => x.id === id);
+      lines.push(`- ${id}${c ? " (" + c.title + ")" : ""}: ${val.trim()}`);
+    });
+  }
+  return lines.join("\n");
+}
+
+function render() {
+  const st = loadState();
+  updateSummary();
+  const root = document.getElementById("content");
+
+  const filtered = CREATIVES.filter(c => {
+    if (currentFilter === "all") return true;
+    if (currentFilter === "ok") return c.qaStatus === "ok";
+    if (currentFilter === "picked") return st.picked.includes(c.id);
+    return c.group === currentFilter;
+  });
+
+  if (!filtered.length) {
+    root.innerHTML = `<div class="empty-state">Nenhum criativo neste filtro ainda. Toque em <strong>"Escolher pro 1-3-1"</strong> nos cards que você mais curtir.</div>`;
+    return;
+  }
+
+  const groups = [];
+  filtered.forEach(c => {
+    let g = groups.find(x => x.key === c.group);
+    if (!g) {
+      g = { key: c.group, title: c.groupTitle, note: c.groupNote || "", items: [] };
+      groups.push(g);
+    }
+    g.items.push(c);
+  });
+
+  const html = groups.map(g => `
+    <div class="group-head">
+      <h2 class="group-title">${escapeHtml(g.title)}</h2>
+      ${g.note ? `<span class="group-note">${escapeHtml(g.note)}</span>` : ""}
+    </div>
+    <div class="cards-grid">
+      ${g.items.map(c => {
+        const pickIdx = st.picked.indexOf(c.id);
+        const isPicked = pickIdx !== -1;
+        const badgeCls = c.qaStatus === "ok" ? "b-ok" : c.qaStatus === "warn" ? "b-warn" : "b-fix";
+        const cardCls = (isPicked ? "picked " : "") + (c.qaStatus === "fix" ? "st-ajuste" : "");
+        const noteVal = st.notes[c.id] || "";
+        const driveUrl = `https://drive.google.com/file/d/${c.driveId}/view`;
+
+        return `
+          <article class="card ${cardCls}" data-id="${c.id}">
+            <div class="c-top">
+              <div>
+                <span class="c-code">${escapeHtml(c.id)}</span>
+                <h3 class="c-title">${escapeHtml(c.title)}</h3>
+              </div>
+              <span class="c-badge ${badgeCls}">${escapeHtml(c.qaLabel)}</span>
+            </div>
+
+            <div class="meta-chips">
+              <span class="chip">${escapeHtml(c.format)}</span>
+              <span class="chip">⏱️ ${escapeHtml(c.duration)}</span>
+              <span class="chip price">💰 ${escapeHtml(c.price)}</span>
+              <span class="chip">🎯 ${escapeHtml(c.audience)}</span>
+            </div>
+
+            <div class="video-shell">
+              <span class="vid-pill">${escapeHtml(c.id)} · ${escapeHtml(c.duration)}</span>
+              <video controls playsinline preload="none" poster="./media/${c.slug}.jpg" src="./media/${c.slug}.mp4"></video>
+            </div>
+
+            <p class="c-angle">${escapeHtml(c.angle)}</p>
+            <div class="c-hook"><strong>Abertura:</strong> ${escapeHtml(c.hook)}</div>
+            <div class="c-qa ${c.qaStatus}"><strong>QA:</strong> ${escapeHtml(c.qaDetail)}</div>
+
+            <div class="c-actions">
+              <button class="pick-btn ${isPicked ? "active" : (c.qaStatus === "fix" ? "secondary" : "")}" data-pick="${c.id}">
+                ${isPicked ? `✅ Escolhido #${pickIdx + 1} (remover)` : "⭐ Escolher pro 1-3-1"}
+              </button>
+              <a class="drive-btn" href="${driveUrl}" target="_blank" rel="noopener">HD Drive ↗</a>
+            </div>
+
+            <input class="note-input" type="text" data-note="${c.id}" value="${escapeHtml(noteVal)}" placeholder="Anotação rápida sobre este vídeo (opcional)..."/>
+          </article>
+        `;
+      }).join("")}
+    </div>
+  `).join("");
+
+  const queueHtml = currentFilter === "all" ? `
+    <details class="queue-card">
+      <summary>⏳ Na fila de produção (ainda não renderizados · fora dos 17 prontos)</summary>
+      <ul class="queue-list">
+        <li><strong>FLOW-04 · Mente acelerada às 23h:</strong> clipe do Flow pronto; aguardando narração MiniMax + montagem GSAP v2.</li>
+        <li><strong>Leva 3 · Virais Sem Rosto (VS01–VS10):</strong> 10 vídeos virais baixados localmente + 10 roteiros aprovados (<code>R-CRI-01</code>); apenas locução raw de <code>VS01</code> iniciada, 0 MP4s finais renderizados.</li>
+        <li><strong>Leva 3 · App Mãos Livres (R11–R20):</strong> 10 fichas/roteiros planejados com foco no Plano Completo (<code>R$ 27,00</code>), aguardando aprovação humana de copy.</li>
+      </ul>
+    </details>
+  ` : "";
+
+  root.innerHTML = html + queueHtml;
+
+  // Garante apenas 1 vídeo tocando por vez no celular
+  const vids = root.querySelectorAll("video");
+  vids.forEach(v => {
+    v.addEventListener("play", () => {
+      vids.forEach(other => {
+        if (other !== v && !other.paused) other.pause();
+      });
+    });
+  });
+
+  root.querySelectorAll("[data-pick]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.pick;
+      const cur = loadState();
+      const idx = cur.picked.indexOf(id);
+      if (idx !== -1) {
+        cur.picked.splice(idx, 1);
+      } else {
+        cur.picked.push(id);
+      }
+      saveState(cur);
+      render();
+    };
+  });
+
+  root.querySelectorAll("[data-note]").forEach(inp => {
+    inp.oninput = () => {
+      const id = inp.dataset.note;
+      const cur = loadState();
+      cur.notes[id] = inp.value;
+      saveState(cur);
+    };
+  });
+}
+
+document.querySelectorAll(".f-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentFilter = btn.dataset.filter;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+});
+
+document.getElementById("btn-apply-rec").onclick = () => {
+  const st = loadState();
+  st.picked = [...RECOMMENDED];
+  saveState(st);
+  render();
+};
+
+document.getElementById("btn-clear").onclick = () => {
+  const st = loadState();
+  st.picked = [];
+  saveState(st);
+  render();
+};
+
+document.getElementById("btn-copy").onclick = (e) => {
+  const btn = e.currentTarget;
+  const txt = buildCopyText();
+  const done = () => {
+    const orig = btn.textContent;
+    btn.textContent = "✅ Escolha copiada! Cole na conversa com o Mathias";
+    btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 2600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(() => {
+      const ta = document.createElement("textarea");
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (_) {}
+      document.body.removeChild(ta);
+    });
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+};
+
+render();
+</script>
+</body>
+</html>
