@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Baralho do Toque · Spa em Casa · Casa Calma</title>
+<meta content="50 ou 100 cartas ilustradas de massagem relaxante em casa + Mini-App Sessão Mãos Livres. Conheça as cartas e compare os pacotes." name="description"/>
+<meta content="noindex, nofollow" name="robots"/>
+<link as="font" crossorigin="" href="montserrat.woff2" rel="preload" type="font/woff2"/>
+<link as="image" href="v6/topo-cartas-mesa.webp" rel="preload"/>
+<link href="estilo.css" rel="stylesheet"/>
+<link href="versoes.css" rel="stylesheet"/>
+<style>
+/* Identidade Casa Calma aplicada sobre a arquitetura oficial */
+.pg{--ink:#16382E;--green-band:#133128;--green:#1D6B55;--cream:#fffbf4;background:var(--cream)}
+.pg .hero{background:radial-gradient(ellipse at 65% 15%,#215244,#0F2720 78%);color:ivory}
+.pg .pg-footer{background:#0F2720}
+.pg #carousel{height:calc(var(--foto)*1.25)}
+.pg #carousel .card,.pg #carousel .card .frame{aspect-ratio:4/5}
+.pg #carousel .card img,.pg .testi-row .tcard .zoom img,.pg .bonus-card img,.pg .kit img:only-child{width:100%;aspect-ratio:1;height:auto;padding:0;transform:none;margin-inline:auto;border-radius:14px}
+.pg .kit{max-width:340px;margin:auto}
+.pg .fonte{display:block;width:min(100%,360px);margin:24px auto}
+.pg .dupla button{width:min(44%,310px);transform:none;margin:0 1%;border-radius:14px}
+.pg .dupla button+button{margin-left:1%}
+.pg .objetivo .zoom{width:100%}
+</style>
+<style>
+@media (prefers-reduced-motion:no-preference){
+.pg a.cta{position:relative;overflow:hidden}
+.pg a.cta::after{content:"";display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,#ffffff38 47%,#ffffff80 50%,#ffffff38 53%,transparent 62%);animation:brilhoV5 4s ease-in-out infinite}
+@keyframes brilhoV5{0%{transform:translateX(-100%)}34%,100%{transform:translateX(100%)}}
+}
+</style>
+<style>
+.c5{--ease-out:cubic-bezier(.23,1,.32,1);--sh-tint:12,34,27;position:relative;max-width:45rem;margin:1.7rem auto 0;padding-bottom:17%;isolation:isolate}
+.c5 figure{margin:0;position:absolute;overflow:hidden}
+.c5 figure img{display:block;width:100%;height:100%;object-fit:cover}
+.c5 figure::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);pointer-events:none}
+.c5 .p1{position:relative;width:88%;aspect-ratio:4/3;border-radius:18px;
+  box-shadow:0 1px 2px rgba(var(--sh-tint),.30),0 8px 18px -6px rgba(var(--sh-tint),.45),0 26px 44px -18px rgba(0,0,0,.45)}
+.c5 .p1::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 70% at 10% 105%,rgba(var(--sh-tint),.42),transparent 55%)}
+.c5 .p2{width:45%;aspect-ratio:1/1;right:0;top:33%;border-radius:14px;padding:6px;background:#fbf8f1;rotate:2.5deg;z-index:2;
+  box-shadow:0 1px 1px rgba(0,0,0,.12),0 6px 12px -4px rgba(var(--sh-tint),.40),0 22px 36px -12px rgba(0,0,0,.50)}
+.c5 .p2 img{border-radius:8px;object-position:center 38%}
+.c5 .p2::after{inset:6px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.c5 .dop{position:absolute;width:39%;left:3%;bottom:0;z-index:3;border-radius:14px;padding:5px;background:#fffdf8;
+  box-shadow:0 1px 2px rgba(0,0,0,.18),0 10px 22px -6px rgba(var(--sh-tint),.55),0 22px 36px -12px rgba(0,0,0,.55),0 0 0 1px rgba(255,224,138,.45)}
+.c5 .dop img{display:block;width:100%;border-radius:10px}
+.c5 .in{opacity:0;translate:0 14px;scale:.97;animation:c5in 620ms var(--ease-out) forwards}
+.c5 .p1.in{animation-delay:120ms}.c5 .p2.in{animation-delay:230ms}.c5 .dop.in{animation-delay:320ms}
+@keyframes c5in{to{opacity:1;translate:0 0;scale:1}}
+.c5 .p2.in{animation-name:c5in2}@keyframes c5in2{from{rotate:6deg}to{opacity:1;translate:0 0;scale:1;rotate:2.5deg}}
+@media (prefers-reduced-motion:reduce){.c5 .in{translate:none;scale:none;animation:c5fade .3s ease forwards}.c5 .p2.in{rotate:2.5deg}@keyframes c5fade{to{opacity:1}}}
+</style>
+<style>
+.k2{--e:cubic-bezier(.23,1,.32,1);--t:18,52,42;position:relative;width:100%;margin:auto;isolation:isolate}
+.k2 figure{margin:0;overflow:hidden;position:relative}
+.k2 figure img{display:block;width:100%;height:100%;object-fit:cover}
+.k2 .big{border-radius:16px;box-shadow:0 1px 2px rgba(var(--t),.18),0 8px 18px -6px rgba(var(--t),.28),0 24px 40px -18px rgba(var(--t),.35)}
+.k2 .big::after,.k2 .pol::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);pointer-events:none}
+.k2 .app{position:absolute;z-index:3;border-radius:18px;padding:4px;background:#111a17;
+  box-shadow:0 0 0 1px rgba(255,226,163,.45),0 14px 28px -8px rgba(var(--t),.48),0 4px 10px rgba(0,0,0,.22)}
+.k2 .app img{display:block;width:100%;border-radius:14px}
+.k2 .in{opacity:0;translate:0 12px;scale:.97;animation:k2 600ms var(--e) forwards}
+.k2 .in:nth-child(2){animation-delay:110ms}
+@keyframes k2{to{opacity:1;translate:0 0;scale:1}}
+@media (prefers-reduced-motion:reduce){.k2 .in{translate:none;scale:none}}
+</style>
+<style id="acabamento-ouro">
+/* Acabamento ouro nas dobras 1, 2 e 3 */
+.c5 .p1:after,.k2 .big:after{box-shadow:inset 0 0 0 1px #ffe2a355,inset 0 -50px 50px -40px #0b241d66;z-index:1}
+.pg .hero a.cta{position:relative;overflow:hidden;isolation:isolate;border:0;border-radius:16px;min-height:60px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;white-space:nowrap;
+ font:900 clamp(14.5px,4.1vw,18.5px)/1 Montserrat,sans-serif;color:#2f1f00;text-decoration:none;animation:none;
+ background:linear-gradient(180deg,#ffe9a6 0%,#ffd255 45%,#f7b52c 100%);
+ box-shadow:inset 0 1px 0 #fff8,inset 0 -3px 0 #c98a14,0 12px 26px -10px #f7b52cbb,0 0 0 1px #b9801299;
+ transition:transform 160ms cubic-bezier(.23,1,.32,1),box-shadow 160ms ease}
+.pg .hero a.cta:after{content:"";position:absolute;z-index:-1;top:0;left:-40%;width:30%;height:100%;skew:-20deg;background:linear-gradient(90deg,transparent,#ffffffd0,transparent);animation:brilhoBtn 3.6s cubic-bezier(.77,0,.175,1) .8s infinite}
+.pg .hero a.cta i{font-style:normal;transition:translate 200ms cubic-bezier(.23,1,.32,1)}
+.pg .hero a.cta:active{transform:scale(.97);box-shadow:inset 0 1px 0 #fff8,inset 0 -1px 0 #c98a14,0 6px 14px -8px #f7b52cbb,0 0 0 1px #b9801299}
+@media (hover:hover) and (pointer:fine){.pg .hero a.cta:hover i{translate:4px 0}}
+.pg .hero .hero-checks .check{display:inline-grid;place-content:center;width:22px;height:22px;flex:none;border-radius:50%;font-size:13px;font-weight:900;color:#3a2600;
+ background:radial-gradient(circle at 35% 30%,#fff3c4,#ffd255 45%,#e9a521);box-shadow:0 0 10px -2px #ffcf65aa}
+.pg .sol li:before{background:radial-gradient(circle at 35% 30%,#fff3c4,#ffd255 45%,#e9a521);color:#3a2600;box-shadow:0 3px 8px -3px #b9801288}
+@media (prefers-reduced-motion:reduce){.pg .hero a.cta:after{animation:none;opacity:0}}
+.cena3b{isolation:isolate}.cena3b .foto{position:relative;z-index:0}.cena3b:after{z-index:1}.cena3b .pol,.cena3b .carta{z-index:3}.cena3b .tag3{z-index:3}.cena3b .selo3{z-index:4}
+</style>
+<style id="dobra4-nova">
+#vitrine4{position:relative;isolation:isolate}
+.pg #vitrine4 .olho4{display:block;width:max-content;margin:0 auto 12px;padding:6px 12px;border-radius:999px;font:800 11.5px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#165b44;background:#e3f3ec}
+.pg #vitrine4 .wpp4{display:flex;align-items:center;gap:12px;margin:22px auto 0;max-width:470px;padding:14px 16px;border-radius:16px;text-align:left;background:#16382E;color:#fff9eb;box-shadow:0 1px 2px #0003,0 14px 28px -14px #16382Ecc}
+.wpp4 svg{flex:none;width:34px;height:34px;padding:7px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 0 0 4px #25d36633}
+.pg #vitrine4 .wpp4 p{margin:0;font-size:14.5px;line-height:1.4}.wpp4 b{color:#ffcf65}
+</style>
+<!-- RASTREIO PRODUÇÃO: ativar <script async src="https://deuroi.com.br/utm/pxdfgggrf2r6e9yfwwvz6qxd.js"></script> somente ao promover para casa-calma-oferta.vercel.app -->
+</head>
+<body class="v3">
+<div class="pg" style="--brown:#16382E;--brown-bar:#0F2720;--orange:#C27147;--cta2:#ffcd57;--cta-text:#fff">
+
+<header class="topbar"><a href="#oferta">Pacotes a partir de R$ 12,90</a></header>
+
+<main>
+
+<!-- 01 · Topo — Produto primeiro, promessa curta, composição de fotos reais e CTA dourado -->
+<section class="hero"><div class="wrap">
+<h1><span class="o">Baralho do Toque · Casa Calma</span>Massagem relaxante em casa: abra a carta e comece</h1>
+<p class="sub">50 ou 100 cartas ilustradas de ombros, costas, lombar, rosto e pés para fazer na cama ou no sofá, sem improvisar nem cansar os polegares.</p>
+
+<div class="c5">
+  <figure class="p1 in"><img src="v6/topo-cartas-mesa.webp" alt="Cartas ilustradas do Baralho do Toque sobre mesa de madeira com toalha e sais de banho" fetchpriority="high" style="object-position:center 38%"></figure>
+  <figure class="p2 in"><img src="v6/topo-carta-bandeja.webp" alt="Carta Ritual No Sofá a Dois em bandeja de madeira com manta aconchegante"></figure>
+  <div class="dop in"><img src="v6/topo-box-mockup.webp" alt="Baralho do Toque no celular, no tablet e em cartas ilustradas"></div>
+</div>
+
+<ul class="hero-checks">
+  <li class="rv"><span aria-hidden="true" class="check">✓</span><span>PDF para celular e versão A4 para imprimir quantas vezes quiser</span></li>
+  <li class="rv"><span aria-hidden="true" class="check">✓</span><span>Passo a passo com pressão 1 a 5, ritmo e postura que poupa as mãos</span></li>
+  <li class="rv"><span aria-hidden="true" class="check">✓</span><span>Acesso vitalício na área de membros, sem mensalidade</span></li>
+</ul>
+
+<a class="cta square" href="#oferta">Ver pacotes a partir de R$&nbsp;12,90 <i aria-hidden="true">→</i></a>
+<p class="foot">Pagamento único · Acesso vitalício · Material 100% digital</p>
+</div></section>
+
+<!-- 02 · Como funciona — Quatro passos simples + foto de uso com Mini-App + faixa de 10 cartas reais -->
+<section id="beneficios" aria-label="Como conduzir a sessão">
+<div class="sol">
+  <div>
+    <h2>Da tensão ao alívio<br><em>em quatro passos</em></h2>
+    <ul>
+      <li><b>Escolha a região</b>: ombros, costas, lombar, pés, rosto ou automassagem.</li>
+      <li><b>Abra a carta</b> e separe o creme corporal comum que você já tem em casa.</li>
+      <li><b>Siga a ordem e a pressão</b> com palmas abertas, sem cansar os polegares.</li>
+      <li><b>Ajuste o tempo</b>: pausas rápidas de 5 min ou roteiros prontos de até 45 min.</li>
+    </ul>
+  </div>
+  <div class="k2" style="padding-bottom:16%">
+    <figure class="big in" style="aspect-ratio:4/3"><img src="v6/uso-sessao.jpg" alt="Mãos aplicando massagem relaxante nas costas em ambiente acolhedor"></figure>
+    <div class="app in" style="width:34%;right:-2%;bottom:0"><img src="v5-artes/celular-miniapp.png" alt="Mini-App Sessão Mãos Livres no celular com cronômetro automático"></div>
+  </div>
+</div>
+
+<p class="resumo">Você bate o olho na carta e sabe exatamente o que fazer.<br><strong>No&nbsp;Pacote&nbsp;Completo,</strong> o Mini-App “Sessão Mãos Livres” avança o cronômetro sozinho para você não encostar no celular com a mão de creme.</p>
+
+<div class="visor"><div class="rolo"><div class="lote"><button type="button" class="amostra-mini" aria-label="Destacar Ombros Tensos · Soltura do Trapézio"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-01.png" alt="Ombros Tensos · Soltura do Trapézio"></button><button type="button" class="amostra-mini" aria-label="Destacar Costas Rígidas · Deslizamento em Leque"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-02.png" alt="Costas Rígidas · Deslizamento em Leque"></button><button type="button" class="amostra-mini" aria-label="Destacar Peso na Lombar · Calor e Amassamento"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-03.png" alt="Peso na Lombar · Calor e Amassamento"></button><button type="button" class="amostra-mini" aria-label="Destacar Mente Acelerada · Relaxamento Facial"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-04.png" alt="Mente Acelerada · Relaxamento Facial"></button><button type="button" class="amostra-mini" aria-label="Destacar Pés Cansados · Ritual dos Pés"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-05.png" alt="Pés Cansados · Ritual dos Pés"></button><button type="button" class="amostra-mini" aria-label="Destacar Nuca Travada · Alívio Cervical"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-06.png" alt="Nuca Travada · Alívio Cervical"></button><button type="button" class="amostra-mini" aria-label="Destacar Escápulas Soltas · Base da Palma"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-07.png" alt="Escápulas Soltas · Base da Palma"></button><button type="button" class="amostra-mini" aria-label="Destacar Mãos Cansadas · Pausa Pós-Teclado"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-08.png" alt="Mãos Cansadas · Pausa Pós-Teclado"></button><button type="button" class="amostra-mini" aria-label="Destacar Pernas Pesadas · Deslizamento Ascendente"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-09.png" alt="Pernas Pesadas · Deslizamento Ascendente"></button><button type="button" class="amostra-mini" aria-label="Destacar Roteiro Casal 15 min · Noite Calma"><img loading="lazy" width="264" height="396" draggable="false" src="v5-artes/mini-10.png" alt="Roteiro Casal 15 min · Noite Calma"></button></div></div></div>
+
+<style>
+.pg #beneficios{background:linear-gradient(#fffaf0 0%,#fffdf8 65%,#eaf4ef);color:#16382E;padding:clamp(48px,7vw,84px) 0 36px;overflow:hidden}
+.sol{width:min(100% - 44px,530px);margin:auto;display:grid;align-items:center;gap:30px}
+.pg .sol h2{font-size:clamp(1.2rem,6.1vw,2.25rem);line-height:1.15;color:#16382E;margin:0;text-align:center}
+.sol em{font-style:normal;color:#1D6B55}
+.pg .sol ul{display:grid;gap:18px;list-style:none;margin:32px auto 0;padding:0;max-width:27rem}
+.pg .sol li{font-size:clamp(1rem,1.45vw,1.125rem);line-height:1.52;font-weight:500;position:relative;padding-left:32px;text-wrap:pretty}
+.pg .sol b{font-weight:800}
+.sol li:before{content:"✓";position:absolute;left:0;top:2px;background:#ffcf65;border-radius:50%;font-weight:900;width:21px;height:21px;display:grid;place-content:center;font-size:14px}
+.pg #beneficios .resumo{width:min(100% - 44px,660px);margin:28px auto 36px;text-align:center;font-size:clamp(1rem,1.45vw,1.125rem);line-height:1.55;text-wrap:balance}
+.resumo strong{color:#1B634E;font-weight:800}
+@media(min-width:840px){.sol{width:min(90%,1050px);grid-template-columns:1.1fr 1fr;gap:5%}.pg .sol h2{text-align:left;font-size:clamp(1.6rem,3vw,2.375rem)}.pg .sol ul{margin-left:0}.pg #beneficios .resumo{margin:42px auto}}
+.visor{overflow:hidden;padding:28px 0 26px}
+.rolo,.lote{display:flex;width:max-content}
+.rolo{animation:passar 54s linear infinite}
+.lote{gap:14px;padding-right:14px}
+.pg .amostra-mini{position:relative;width:clamp(150px,18vw,210px);padding:0;border:none;background:none;cursor:default;touch-action:pan-y pinch-zoom}
+.pg .amostra-mini img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 3px 9px #16382e24;transition:transform .22s,box-shadow .22s}
+@keyframes passar{to{transform:translateX(-50%)}}
+.rolo:has(.destaque,.amostra-mini:focus-visible){animation-play-state:paused}
+.pg .amostra-mini:is(.destaque,:focus-visible){z-index:1}
+.pg .amostra-mini:is(.destaque,:focus-visible) img{transform:scale(1.11);box-shadow:0 9px 18px #16382e40}
+@media(prefers-reduced-motion:reduce){.visor{overflow-x:auto}.rolo{animation:none}.lote[aria-hidden]{display:none}.pg .amostra-mini{touch-action:auto}.pg .amostra-mini img{transition:none}}
+</style>
+<script>
+(()=>{
+const track=document.querySelector('#beneficios .rolo'),copy=track.firstElementChild.cloneNode(true);
+copy.setAttribute('aria-hidden','true');copy.querySelectorAll('button').forEach(b=>b.tabIndex=-1);track.append(copy);
+const clear=()=>track.querySelectorAll('.destaque').forEach(c=>c.classList.remove('destaque'));
+track.querySelectorAll('.amostra-mini').forEach(c=>{
+ c.onpointerenter=e=>{if(e.pointerType==='mouse'){clear();c.classList.add('destaque')}};
+ c.onpointerleave=e=>{if(e.pointerType==='mouse')clear()};
+ c.onclick=e=>{if(e.pointerType==='mouse')return;const was=c.classList.contains('destaque');clear();if(!was)c.classList.add('destaque')};
+ c.onblur=()=>c.classList.remove('destaque')
+});
+document.addEventListener('pointerdown',e=>{if(!track.contains(e.target))clear()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')clear()});
+document.addEventListener('DOMContentLoaded',()=>document.querySelector('#lightbox-close').onclick=()=>document.querySelector('#lightbox').close())
+})()
+</script>
+<dialog aria-label="Amostra ampliada" class="lightbox" id="lightbox">
+<button id="lightbox-close" type="button">Fechar ×</button><img alt="" id="lightbox-img"/><p id="leitura"></p>
+</dialog></section>
+
+<!-- 03 · Duas formas de usar — Seletor entre Pacote Essencial e Pacote Completo -->
+<section id="comparacao" aria-labelledby="dor3">
+<style>
+.pg #comparacao{background:radial-gradient(120% 60% at 50% 0%,#1f5041 0%,#16382E 55%,#0e261f 100%);color:#fff9eb;padding:46px 0 52px;overflow:hidden}
+#comparacao{--e:cubic-bezier(.23,1,.32,1);--ouro:#ffcf65}
+.m3{width:min(100% - 36px,520px);margin:auto}
+.olho3{margin:0 0 10px;text-align:center;font:800 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro)}
+.pg #dor3{font-size:clamp(1.4rem,6.4vw,2.35rem);line-height:1.14;color:#fff9eb;margin:0;text-align:center;text-wrap:balance}
+#dor3 span{display:block;color:var(--ouro)}
+.sel3{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:22px auto 22px;padding:5px;border-radius:999px;background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff26}
+.sel3 .pil{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--ouro);box-shadow:0 6px 16px -6px #0008;transition:transform 260ms var(--e)}
+.sel3[data-i="1"] .pil{transform:translateX(100%)}
+.pg .sel3 button{position:relative;z-index:1;border:0;background:none;color:#fff9eb;min-height:54px;border-radius:999px;font:800 clamp(14px,3.9vw,16.5px)/1.1 Montserrat,sans-serif;cursor:pointer;transition:color 200ms ease,transform 140ms var(--e);padding:6px 8px}
+.pg .sel3 button small{display:block;font:600 11px/1.3 Montserrat,sans-serif;opacity:.85;margin-top:3px}
+.pg .sel3 button[aria-selected=true]{color:#16382E}
+.pg .sel3 button:active{transform:scale(.97)}
+.pg .sel3 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.paineis3{display:grid}
+.p3{grid-area:1/1;transition:opacity 280ms var(--e),transform 280ms var(--e),filter 280ms var(--e),visibility 0s}
+.p3[aria-hidden=true]{opacity:0;transform:translateY(8px);filter:blur(4px);visibility:hidden;pointer-events:none;transition:opacity 180ms ease,transform 180ms ease,filter 180ms ease,visibility 0s 180ms}
+.cena3b{position:relative;margin:0 0 34px}
+.cena3b .foto{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;box-shadow:0 1px 2px #0005,0 12px 24px -8px #0008,0 32px 50px -24px #000a}
+.cena3b:after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;box-shadow:inset 0 0 0 1px #ffe2a333,inset 0 -60px 60px -40px #091d1799}
+.cena3b .pol{position:absolute;padding:6px;background:#fffdf8;border-radius:12px;box-shadow:0 2px 3px #0003,0 14px 26px -8px #000a;right:10px;bottom:-26px;rotate:3deg}
+.cena3b .pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px}
+.selo3{position:absolute;top:-14px;left:auto;right:-10px;width:96px;height:96px;border-radius:50%;display:grid;place-content:center;text-align:center;rotate:10deg;overflow:hidden;color:#3a2600;font:900 11.5px/1.05 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.02em;
+ background:radial-gradient(circle at 32% 28%,#fff7d6 0%,#ffe08a 22%,#ffc93f 52%,#e9a521 78%,#c98612 100%);
+ box-shadow:0 0 0 3px #16382E,0 0 0 5px #ffd770,0 0 0 6px #b98012,0 14px 22px -6px #000c,0 0 28px -4px #ffcf6599;
+ text-shadow:0 1px 0 #fff6}
+.selo3:before{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed #8a5d0a80}
+.selo3:after{content:"";position:absolute;top:-30%;left:-60%;width:40%;height:160%;rotate:25deg;background:linear-gradient(90deg,transparent,#fffbe8d9,transparent);animation:brilho3 5.5s cubic-bezier(.77,0,.175,1) 1.2s infinite}
+.selo3>span{position:relative;z-index:1;font-size:11px;padding:0 6px}
+.selo3 b{display:block;font-size:14.5px;letter-spacing:-.02em}.selo3 .n{font-size:24px}
+@keyframes brilho3{0%{translate:0 0}22%,100%{translate:400% 0}}
+.tag3{position:absolute;top:12px;left:12px;padding:7px 12px;border-radius:999px;background:#16382Ee6;color:#fff9eb;font:800 12px/1 Montserrat,sans-serif;box-shadow:inset 0 0 0 1px #ffffff33;backdrop-filter:blur(4px)}
+.pills3{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}
+.pills3 span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font:800 12.5px/1 Montserrat,sans-serif;background:#ffffff14;box-shadow:inset 0 0 0 1px #ffcf6580;color:#ffe2a3}
+.pills3 span:before{content:"";width:6px;height:6px;border-radius:50%;background:#ffcf65;box-shadow:0 0 8px #ffcf65}
+.pg .p3 h3{margin:0;text-align:center;font-size:clamp(1.2rem,5.4vw,1.75rem);line-height:1.18;color:#fff9eb;text-wrap:balance}
+.pg .p3 h3 em{font-style:normal;color:var(--ouro)}
+.pg .p3 ul{list-style:none;margin:10px 0 0;padding:0;font-size:clamp(15.5px,4vw,17px);line-height:1.48}
+.p3 li{position:relative;padding:13px 0 13px 34px}
+.p3 li+li{border-top:1px solid #ffffff22}
+.p3 li:before{content:'✓';position:absolute;left:0;top:15px;width:22px;height:22px;border-radius:50%;background:var(--ouro);color:#16382E;display:grid;place-content:center;font-weight:900;font-size:13px}
+.p3 li b{color:#ffdc8e}
+.preco3{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;margin:22px 0 14px;padding:18px 16px 16px;border-radius:18px;text-align:center;
+ background:linear-gradient(#1f5041,#14352b) padding-box,linear-gradient(135deg,#ffe08a,#ffcf6533 40%,#ffcf6533 60%,#ffe08a) border-box;border:1.5px solid transparent;box-shadow:0 14px 30px -14px #000c}
+.preco3 small{font:800 11px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffe2a3}
+.preco3 strong{font:900 clamp(36px,10vw,44px)/1 Montserrat,sans-serif;color:var(--ouro);letter-spacing:-.02em;text-shadow:0 0 24px #ffcf6555}
+.preco3 strong sup{font-size:.42em;vertical-align:.95em;margin-right:3px;letter-spacing:0}
+.preco3 span{font-size:13.5px;color:#e9dfc6}
+.pg #comparacao .cta.brilho{position:relative;overflow:hidden;isolation:isolate;border:0;border-radius:16px;min-height:60px;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0;
+ font:900 clamp(17px,4.8vw,19px)/1 Montserrat,sans-serif;color:#2f1f00;text-decoration:none;animation:none;
+ background:linear-gradient(180deg,#ffe9a6 0%,#ffd255 45%,#f7b52c 100%);
+ box-shadow:inset 0 1px 0 #fff8,inset 0 -3px 0 #c98a14,0 12px 26px -10px #f7b52cbb,0 0 0 1px #b9801299;
+ transition:transform 160ms cubic-bezier(.23,1,.32,1),box-shadow 160ms ease}
+.pg #comparacao .cta.brilho:after{content:"";position:absolute;z-index:-1;top:0;left:-40%;width:30%;height:100%;skew:-20deg;background:linear-gradient(90deg,transparent,#ffffffd0,transparent);animation:brilhoBtn 3.6s cubic-bezier(.77,0,.175,1) .8s infinite}
+.pg #comparacao .cta.brilho i{font-style:normal;transition:translate 200ms cubic-bezier(.23,1,.32,1)}
+.pg #comparacao .cta.brilho:active{transform:scale(.97);box-shadow:inset 0 1px 0 #fff8,inset 0 -1px 0 #c98a14,0 6px 14px -8px #f7b52cbb,0 0 0 1px #b9801299}
+@media (hover:hover) and (pointer:fine){.pg #comparacao .cta.brilho:hover i{translate:4px 0}}
+@keyframes brilhoBtn{0%{translate:0 0}30%,100%{translate:520% 0}}
+.garantia3{margin:10px 0 0;text-align:center;font-size:12.5px;color:#cfe1da}
+@media (prefers-reduced-motion:reduce){.selo3:after,.pg #comparacao .cta.brilho:after{animation:none;opacity:0}.p3,.p3[aria-hidden=true]{transform:none;filter:none}.sel3 .pil{transition:none}}
+@media(min-width:900px){.m3{width:min(90%,620px)}}
+</style>
+<div class="m3">
+<p class="olho3">Duas formas de usar</p>
+<h2 id="dor3">Abra as cartas em PDF <span>ou use o Mini&#8209;App guiado.</span></h2>
+<div class="sel3" role="tablist" aria-label="Escolha como usar" data-i="0"><i class="pil" aria-hidden="true"></i>
+  <button type="button" role="tab" id="t3a" aria-controls="p3a" aria-selected="true">Pacote Essencial<small>50 cartas em PDF</small></button>
+  <button type="button" role="tab" id="t3b" aria-controls="p3b" aria-selected="false" tabindex="-1">Pacote Completo<small>100 cartas + Mini-App</small></button>
+</div>
+<div class="paineis3">
+  <div class="p3" id="p3a" role="tabpanel" aria-labelledby="t3a" aria-hidden="false">
+    <div class="cena3b">
+      <img class="foto" loading="lazy" src="v6/essencial-cena.webp" alt="Carta Ombros Tensos impressa sobre manta acolhedora ao lado de creme corporal" style="object-position:50% 35%">
+      <figure class="pol" style="margin:0;width:38%"><img loading="lazy" src="v6/essencial-box.webp" alt="Baralho do Toque Pacote Essencial com 50 cartas"></figure>
+      <span class="selo3"><span><b class="n">50</b>cartas para usar hoje</span></span>
+      <span class="tag3">Celular + A4 para imprimir</span>
+    </div>
+    <div class="pills3"><span>Guia de Uso por Código</span></div>
+    <h3>Pacote Essencial: <em>comece hoje sem travar no meio</em></h3>
+    <ul>
+      <li><b>50 cartas ilustradas</b>: ombros, costas, lombar, rosto, pés e mãos.</li>
+      <li><b>No celular ou no papel</b>: PDF 1 carta por tela e versão A4 com marcas de corte.</li>
+      <li><b>Guia de Uso por Código</b>: preparo, postura das mãos, pressão 1 a 5 e zonas seguras.</li>
+    </ul>
+    <div class="preco3"><small>Pagamento único · sem mensalidade</small><strong><sup>R$</sup>12,90</strong><span>menos de R$&nbsp;0,26 por carta</span></div>
+    <a class="cta brilho" href="#plano-basico">Quero o Pacote Essencial <i aria-hidden="true">→</i></a>
+    <p class="garantia3">Pix ou cartão · acesso imediato na área de membros, e-mail e WhatsApp</p>
+  </div>
+
+  <div class="p3" id="p3b" role="tabpanel" aria-labelledby="t3b" aria-hidden="true">
+    <div class="cena3b">
+      <img class="foto" loading="lazy" src="v6/completo-cena.png" alt="Pacote Completo Casa Calma com 100 cartas, 3 bônus e Mini-App Sessão Mãos Livres" style="object-fit:contain;background:#16382E;padding:10px">
+      <span class="selo3"><span>Acesso<b>vitalício</b></span></span>
+      <span class="tag3">Cronômetro automático · tela acesa</span>
+    </div>
+    <div class="pills3"><span>Mini-App Mãos Livres</span><span>+3 bônus inclusos</span></div>
+    <h3>Pacote Completo: <em>a sessão guiada sem sujar o celular</em></h3>
+    <ul>
+      <li><b>O dobro de cartas + 16 roteiros</b>: 100 cartas ilustradas e sequências de 15, 20 e 45 min.</li>
+      <li><b>Mini-App “Sessão Mãos Livres”</b>: filtre por região e tempo; o aviso suave avança sozinho.</li>
+      <li><b>3 bônus exclusivos</b>: automassagem solo, protocolo casal sem maca e guia de óleos.</li>
+    </ul>
+    <div class="preco3"><small>Pagamento único · sem mensalidade</small><strong><sup>R$</sup>27,00</strong><span>R$&nbsp;0,27 por carta + Mini-App e 3 bônus</span></div>
+    <a class="cta brilho" href="#plano-completo">Quero o Pacote Completo <i aria-hidden="true">→</i></a>
+    <p class="garantia3">Pix ou cartão · acesso imediato na área de membros, e-mail e WhatsApp</p>
+  </div>
+</div></div>
+<script>
+(()=>{const s=document.querySelector('.sel3'),t=[...s.querySelectorAll('[role=tab]')],p=[...document.querySelectorAll('.p3')];
+function ir(i,f){s.dataset.i=i;t.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1;p[k].setAttribute('aria-hidden',k!==i)});if(f)t[i].focus()}
+t.forEach((b,k)=>{b.onclick=()=>ir(k);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();ir(1-k,1)}}})})();
+</script></section>
+
+<!-- 04 · Vitrine e entrega — Leque 3D de 5 cartas reais + entrega imediata + Mini-App e Guia -->
+<section id="vitrine4" aria-labelledby="titulo4">
+<style>
+.pg #vitrine4{padding:48px 0 0;background:linear-gradient(#fffaf0,#fff 58%);color:#16382E;overflow:hidden}
+.pg #titulo4{font-size:clamp(21px,6vw,38px);line-height:1.14;max-width:740px;margin:0 auto 28px;padding:0 16px}
+#titulo4 span{color:#1D6B55}
+.palco4{position:relative;margin:auto;width:min(100%,580px);--w:min(82vw,390px);height:calc(var(--w)*1.48);touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+.palco4:active{cursor:grabbing}
+.pg .palco4 img{position:absolute;top:0;left:50%;width:var(--w);height:100%;object-fit:cover;border-radius:4.5%;box-shadow:0 12px 24px #16382e2b;will-change:transform,opacity;pointer-events:none}
+.pg #vitrine4 .detalhes4{margin:30px auto 0;text-align:center;max-width:510px;padding:0 20px}
+.pg #vitrine4 h3{font:900 clamp(24px,6.3vw,36px)/1.15 Montserrat,sans-serif;letter-spacing:-.035em;color:#16382E;margin:0}
+#vitrine4 h3 b{color:#B85530;font-weight:900}
+.pg #vitrine4 p{font-size:16px;line-height:1.5;margin:16px auto;text-wrap:pretty}
+.pg #vitrine4 ul{text-align:left;padding:0;list-style:none;margin:24px 0 0}
+.pg #vitrine4 li{padding:15px 0 15px 34px;position:relative;line-height:1.48;font-size:16px}
+#vitrine4 li+li{border-top:1px solid #d5e6df}
+#vitrine4 li:before{position:absolute;left:0;top:15px;content:'✓';background:#dff2e9;color:#165b44;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:900}
+@media(min-width:960px){.grade4{display:grid;grid-template-columns:1.12fr 1fr;gap:4%;align-items:center;width:min(94%,1120px);margin:auto}.pg #vitrine4 .detalhes4{text-align:left;margin:0 auto}.pg #titulo4{margin-bottom:48px}.pg #vitrine4{padding:68px 0 0}.palco4{--w:min(35vw,395px)}}
+@media(prefers-reduced-motion:reduce){.pg .palco4 img{transition:none}}
+</style>
+<span class="olho4">Amostra real das cartas</span>
+<h2 id="titulo4">Assim são as cartas <span>que chegam no seu acesso</span></h2>
+
+<div class="grade4">
+  <div class="palco4" tabindex="0" aria-description="Toque para pausar ou retomar. Deslize para trocar de carta." role="region" aria-label="Amostras reais das cinco regiões" aria-roledescription="carrossel">
+    <img loading="lazy" width="420" height="630" alt="Carta #01 · Ombros Tensos" src="v5-artes/mini-01.png" draggable="false">
+    <img loading="lazy" width="420" height="630" alt="Carta #02 · Costas Rígidas" src="v5-artes/mini-02.png" draggable="false">
+    <img loading="lazy" width="420" height="630" alt="Carta #03 · Peso na Lombar" src="v5-artes/mini-03.png" draggable="false">
+    <img loading="lazy" width="420" height="630" alt="Carta #04 · Mente Acelerada" src="v5-artes/mini-04.png" draggable="false">
+    <img loading="lazy" width="420" height="630" alt="Carta #05 · Pés Cansados" src="v5-artes/mini-05.png" draggable="false">
+  </div>
+
+  <div class="detalhes4">
+    <h3>Pagou, <b>chegou</b>: acesso imediato no e-mail e WhatsApp</h3>
+    <p>Logo após a aprovação do pagamento, o link da sua área de membros chega no WhatsApp e no e-mail. Você abre a carta no celular (ou imprime em A4) e já faz a primeira sessão hoje.</p>
+    <ul>
+      <li><b>Cada carta mostra região, ritmo e pressão:</b> Ombros Tensos, Costas Rígidas, Peso na Lombar, Mente Acelerada e Pés Cansados.</li>
+      <li><b>Feito para cama ou sofá:</b> passo a passo com creme corporal comum que você já tem em casa, poupando os polegares.</li>
+      <li><b>Tudo organizado na área de membros:</b> baixe os PDFs quantas vezes quiser e, no Pacote Completo, abra o Mini-App direto no navegador.</li>
+    </ul>
+    <div class="wpp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><p>Sem esperar correio: <b>o link da área de membros chega no seu WhatsApp e e-mail</b> logo após o pagamento.</p></div>
+  </div>
+</div>
+
+<aside class="extra4" aria-label="Guia de Uso e Mini-App">
+<style>
+.pg .extra4{display:flex;justify-content:center;align-items:center;gap:3%;position:relative;isolation:isolate;padding:24px 12px 30px;background:linear-gradient(transparent 68%,#fff8ec 68%);margin-top:10px}
+.extra4 .ap4{width:min(49vw,265px);position:relative;aspect-ratio:1.03}
+.ap4 img{position:absolute;display:block;background:#141817;box-shadow:0 0 0 1px #8e918d,0 9px 14px -4px #06292655;border:1px solid #333}
+.ap4 img:first-child{width:71%;padding:3%;border-radius:7%;left:4%;top:0;transform:rotate(-6deg)}
+.ap4 img:nth-child(2){width:35%;padding:1.5%;border-radius:16% / 8%;right:4%;bottom:0;transform:rotate(5deg)}
+.pg .extra4 .copy4{color:#16382E;text-align:left;padding-bottom:6px;align-self:flex-start;margin-top:min(7vw,40px);margin-left:1%}
+.pg .extra4 strong{display:block;font-size:clamp(16px,4.65vw,33px);font-weight:900;letter-spacing:-.045em;line-height:1.2;white-space:nowrap}
+.extra4 strong b{color:#B85530}
+.extra4 small{font-size:clamp(12px,3.2vw,16px);font-weight:700;display:block;margin-top:6px;color:#2f554b}
+.pg .ap4 .fonte{position:absolute;width:39%;margin:0;bottom:-4%;right:-15%;filter:drop-shadow(0 6px 4px #08293040);transform:rotate(3deg)}
+.pg .ap4 .fonte img{position:static;width:100%;background:none;border:0;box-shadow:none;transform:none;padding:0;border-radius:6px}
+</style>
+<div class="ap4">
+  <img width="560" height="738" loading="lazy" src="v5-artes/tablet-miniapp.png" alt="Mini-App Sessão Mãos Livres no tablet">
+  <img width="390" height="844" loading="lazy" src="v5-artes/celular-miniapp.png" alt="Cronômetro Mãos Livres no modo quarto escuro">
+  <button type="button" class="zoom fonte" aria-label="Abrir amostra do Guia de Uso por Código"><img width="340" height="510" alt="Amostra real do Guia de Uso por Código" loading="lazy" src="v5-artes/guia-uso.png"></button>
+</div>
+<div class="copy4"><strong><b>+</b> Guia de Uso<br>nos dois pacotes</strong><small>e Mini-App no Pacote Completo</small></div>
+</aside>
+<script>
+(()=>{const box=document.querySelector('.palco4'),cards=[...box.querySelectorAll('img')];let n=0,start=null,last=0,frame,visible=false,paused=false,origin,step;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const topCard=cards[0].cloneNode();topCard.setAttribute('aria-hidden','true');topCard.style.zIndex='10';box.append(topCard);
+function draw(){
+ n=(n%5+5)%5;
+ const index=Math.floor(n),t=n-index;
+ const q=Math.max(0,Math.min(1,(t-.41)/.18)),blend=q*q*(3-2*q);
+ cards.forEach((im,j)=>{
+ const x=(j-n+7.5)%5-2.5,k=Math.abs(x);
+ const offset=21*x+10*Math.tanh(2*x);
+ const scale=1-.085*Math.min(k,2);
+ im.style.transform='translate3d('+(offset-50)+'%,0,0) scale('+scale+')';
+ im.style.opacity=Math.max(0,Math.min(1,(2.5-k)*3,1.12-.2*k));
+ im.style.zIndex=String(6-Math.round(k*2));
+ im.setAttribute('aria-hidden',String(Math.round(n)%5!==j))
+ });
+ const front=cards[index];
+ if(topCard.src!==front.src)topCard.src=front.src;
+ topCard.style.transform=front.style.transform;
+ topCard.style.opacity=1-blend;
+ if(t>.41&&t<.99)cards[(index+1)%5].style.zIndex='9';
+}
+function tick(t){if(last)n+=Math.min(65,t-last)/4800;last=t;draw();frame=requestAnimationFrame(tick)}
+function schedule(){cancelAnimationFrame(frame);last=0;if(visible&&!document.hidden&&!paused&&!reduced.matches&&start===null)frame=requestAnimationFrame(tick)}
+draw();new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()}).observe(box);
+document.addEventListener('visibilitychange',schedule);reduced.addEventListener('change',schedule);
+box.onpointerdown=e=>{if(!e.isPrimary)return;start=e.clientX;origin=n;step=cards[0].offsetWidth*.38;box.setPointerCapture(e.pointerId);schedule()};
+box.onpointermove=e=>{if(start!==null&&e.isPrimary){n=origin+(start-e.clientX)/step;draw()}};
+box.onpointercancel=()=>{start=null;schedule()};
+box.onpointerup=e=>{if(start===null||!e.isPrimary)return;let delta=start-e.clientX;if(Math.abs(delta)<8)paused=!paused;else n=origin+delta/step;if(reduced.matches)n=Math.round(n);draw();start=null;schedule()};
+box.onkeydown=e=>{if(['ArrowLeft','ArrowRight',' ','Enter'].includes(e.key)){e.preventDefault();if(e.key.startsWith('Arrow'))n=Math.round(n)+(e.key==='ArrowLeft'?-1:1);else paused=!paused;draw();schedule()}}
+})();
+</script></section>
+
+<!-- 05 · Relatos — Prints reais da oferta Casa Calma -->
+<section id="relatos" aria-labelledby="titulo-relatos">
+<style>
+.pg #relatos{background:white;text-align:center;padding:clamp(36px,6vw,68px) 0}
+#relatos h2{max-width:24ch;margin:0 auto 26px;text-wrap:balance;padding:0 12px;text-transform:uppercase}
+#relatos h2 span{color:#1D6B55}
+#relatos .prints{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:0 16px 8px;max-width:1144px;margin:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#98ccc1 transparent}
+#relatos img{flex:none;width:min(82vw,360px);aspect-ratio:900/1601;height:auto;align-self:flex-start;scroll-snap-align:start;border-radius:18px;box-shadow:0 8px 22px #16382e18}
+#relatos .cta{background:#16382E;color:white;box-shadow:0 4px #0b1f19;width:fit-content;max-width:92%;font-size:clamp(12px,3.5vw,16px);padding:16px 20px;margin-top:20px}
+#plano-completo{scroll-margin-top:64px}
+@media(pointer:fine){#relatos .prints{cursor:grab;user-select:none}#relatos .prints.drag{cursor:grabbing;scroll-snap-type:none}}
+</style>
+<h2 id="titulo-relatos">Veja o que diz <span>quem já usou as cartas</span></h2>
+<div class="prints" tabindex="0" role="region" aria-label="Relatos reais de clientes que já usaram o Baralho do Toque">
+  <img src="v5-artes/relato-01-rafael.webp" width="900" height="1601" draggable="false" loading="lazy" alt="Rafael contou que fez a carta dos ombros na esposa e ela dormiu no meio da massagem.">
+  <img src="v5-artes/relato-02-claudia.webp" width="900" height="1601" draggable="false" loading="lazy" alt="Cláudia pegou o Pacote Completo pelo bônus de automassagem e faz 4 minutinhos todo dia ao voltar do trabalho.">
+  <img src="v5-artes/relato-03-jorge.webp" width="900" height="1633" draggable="false" loading="lazy" alt="Jorge comprou o Essencial para testar com a esposa e destacou que a carta mostrando a pressão deixou bem mais fácil.">
+  <img src="v5-artes/relato-04-bia.webp" width="900" height="1633" draggable="false" loading="lazy" alt="Beatriz contou que o namorado achou besteira no começo, sorteou uma carta e mudou de ideia rapidinho.">
+</div>
+<a class="cta" href="#plano-completo">Quero conhecer o Pacote Completo <span aria-hidden="true">→</span></a>
+<script>
+(()=>{const el=document.querySelector('#relatos .prints');let start,left;
+el.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.button!==0)return;start=e.clientX;left=el.scrollLeft;el.setPointerCapture(e.pointerId);el.classList.add('drag')};
+el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId)&&el.classList.contains('drag'))el.scrollLeft=left+start-e.clientX};
+el.onlostpointercapture=()=>el.classList.remove('drag');
+let timer,hover=false,held=false,visible=false;
+function schedule(){
+ clearTimeout(timer);
+ if(!visible||held||hover||document.hidden||el.matches(':focus-visible')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ timer=setTimeout(()=>{
+ const end=el.scrollWidth-el.clientWidth;
+ el.scrollTo({left:el.scrollLeft>=end-2?0:el.scrollLeft+el.children[1].offsetLeft-el.children[0].offsetLeft,behavior:'smooth'});
+ schedule()
+ },10000)
+}
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(el);
+el.addEventListener('pointerenter',e=>{hover=e.pointerType==='mouse';schedule()});
+el.addEventListener('pointerleave',()=>{hover=false;schedule()});
+el.addEventListener('pointerdown',()=>{held=true;schedule()});
+for(const event of ['pointerup','pointercancel'])window.addEventListener(event,()=>{if(held){held=false;schedule()}});
+for(const event of ['scroll','focus','blur'])el.addEventListener(event,schedule);
+document.addEventListener('visibilitychange',schedule)})();
+</script></section>
+
+<!-- 06 · Bônus — Estilo G1 creme + ouro com capa e página real de cada um dos 3 bônus -->
+<section id="extras" class="g1 pre6" aria-labelledby="extras-title">
+<style id="bonus-presente">
+#extras{--e:cubic-bezier(.23,1,.32,1);--ouro:linear-gradient(180deg,#ffe9a6 0%,#ffd255 45%,#f7b52c 100%)}
+.pg #extras{position:relative;isolation:isolate;text-align:center;padding:50px 0 56px;background:#fffbf4;overflow:hidden}
+#extras .m6{width:min(100% - 32px,480px);margin:auto}
+#extras .laco6{display:grid;place-content:center;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;color:#3a2600;background:radial-gradient(circle at 35% 30%,#fff3c4,#ffd255 45%,#e9a521);box-shadow:0 0 0 5px #fff6dc,0 0 0 6px #e9b23f88,0 14px 30px -10px #e9a521cc,0 0 40px -8px #ffcf65}
+#extras .laco6 svg{width:30px;height:30px}
+.pg #extras .olho6{display:inline-block;padding:6px 12px;border-radius:999px;font:800 11.5px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a4d00;background:#fff0c7;box-shadow:inset 0 0 0 1px #f2cf7a}
+.pg #extras h2{margin:12px auto 10px;max-width:19ch;text-transform:uppercase;text-wrap:balance;color:#16382E}
+#extras h2 .ouro6{display:block;font-size:1.32em;line-height:1.05;background:linear-gradient(180deg,#f9c43c,#d98a07 60%,#b86e00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 6px 10px #e9a52155)}
+.pg #extras .sub6{margin:0 auto;max-width:34ch;font-size:15.5px;line-height:1.45;color:#2e5146}
+.pg #extras .sub6 b{color:#16382E}
+#extras .lista6{display:grid;gap:26px;margin-top:30px}
+#extras .b6{position:relative;text-align:left;border-radius:22px;padding:2px;background:linear-gradient(150deg,#ffe7a0,#f2b83a 35%,#fff1c8 60%,#d99a22);box-shadow:0 18px 36px -18px #b9801288,0 0 0 1px #c9921f33}
+#extras .in6{position:relative;border-radius:20px;overflow:hidden;background:#fff;height:100%;display:flex;flex-direction:column}
+#extras .mesa{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+#extras .tag6{position:absolute;z-index:2;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;overflow:hidden;isolation:isolate;padding:8px 12px 8px 10px;border-radius:999px;font:900 12px/1 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#3a2600;background:var(--ouro);box-shadow:inset 0 1px 0 #fff9,inset 0 -2px 0 #c98a14,0 6px 14px -6px #0006}
+#extras .tag6:after{content:"";position:absolute;z-index:-1;top:0;left:-60%;width:40%;height:100%;skew:-20deg;background:linear-gradient(90deg,transparent,#fffffff0,transparent);animation:brilho6 5.5s cubic-bezier(.77,0,.175,1) infinite}
+#extras .b6:nth-child(2) .tag6:after{animation-delay:.35s}#extras .b6:nth-child(3) .tag6:after{animation-delay:.7s}
+@keyframes brilho6{0%,62%{left:-60%}100%{left:130%}}
+#extras .pag6{position:absolute;z-index:2;top:12px;right:12px;padding:6px 10px;border-radius:999px;font:800 11px/1 Montserrat,sans-serif;color:#16382E;background:#fffdf7e6;box-shadow:0 4px 10px -4px #0005}
+#extras .txt6{padding:16px 18px 14px;flex:1}
+.pg #extras .txt6 h3{margin:0 0 6px;font:900 clamp(18px,5vw,21px)/1.2 Montserrat,sans-serif;letter-spacing:-.02em;color:#16382E}
+.pg #extras .txt6 p{margin:0;font-size:15px;line-height:1.45;color:#2f5046;text-wrap:pretty}
+#extras .inc6{display:flex;align-items:center;gap:8px;margin:0;padding:11px 18px;font:800 13px/1.2 Montserrat,sans-serif;color:#7a4d00;background:linear-gradient(90deg,#fff4d6,#fffaf0);border-top:1px dashed #efcf86}
+#extras .ok6{display:inline-grid;place-content:center;width:20px;height:20px;flex:none;border-radius:50%;font-style:normal;font-size:12px;font-weight:900;color:#3a2600;background:radial-gradient(circle at 35% 30%,#fff3c4,#ffd255 45%,#e9a521);box-shadow:0 0 10px -2px #ffcf65aa}
+#extras .soma6{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;margin:30px auto 0;padding:16px 18px;border-radius:18px;text-align:left;color:#fff9eb;background:#16382E;box-shadow:0 0 0 2px #e9b23f,0 18px 34px -16px #16382E}
+#extras .soma6 .n6{font:900 44px/1 Montserrat,sans-serif;background:var(--ouro);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pg #extras .soma6 p{margin:0;font-size:14.5px;line-height:1.4}.pg #extras .soma6 p b{display:block;font:900 16px/1.25 Montserrat,sans-serif;color:#ffd66b}
+#extras .b6{transition:opacity 500ms var(--e),transform 500ms var(--e)}
+#extras.pre6 .b6{opacity:0;transform:translateY(14px) scale(.98)}
+#extras .b6:nth-child(2){transition-delay:60ms}#extras .b6:nth-child(3){transition-delay:110ms}
+@media (prefers-reduced-motion:reduce){#extras .tag6:after{animation:none;opacity:0}#extras.pre6 .b6{transform:none}}
+@media (min-width:860px){#extras .m6{width:min(94%,1040px)}#extras .lista6{grid-template-columns:repeat(3,1fr)}}
+</style>
+<div class="m6">
+  <div class="laco6"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></div>
+  <span class="olho6">De presente no Pacote Completo</span>
+  <h2 id="extras-title">Você ainda leva <span class="ouro6">3 bônus</span></h2>
+  <p class="sub6">Para usar sozinho ou a dois: <b>27 páginas ilustradas prontas para consultar ou imprimir</b>.</p>
+
+  <div class="lista6">
+    <article class="b6"><div class="in6">
+      <span class="tag6"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Bônus 1</span>
+      <span class="pag6">14 páginas</span>
+      <div class="foto6"><img class="mesa" src="v6/cena-01-automassagens.png" alt="Capa e página real do guia 12 Automassagens Pescoço e Ombros" loading="lazy"></div>
+      <div class="txt6"><h3>12 Automassagens Pescoço &amp; Ombros</h3><p>Sequências solo de 3 a 5 minutos para soltar a tensão do expediente sem depender de outra pessoa.</p></div>
+      <p class="inc6"><i class="ok6" aria-hidden="true">✓</i>Incluso no Pacote Completo</p>
+    </div></article>
+
+    <article class="b6"><div class="in6">
+      <span class="tag6"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Bônus 2</span>
+      <span class="pag6">7 páginas</span>
+      <div class="foto6"><img class="mesa" src="v6/cena-02-casal-15min.png" alt="Capa e página real do guia Protocolo Casal 15 min Sem Maca" loading="lazy"></div>
+      <div class="txt6"><h3>Protocolo Casal 15 min Sem Maca</h3><p>Roteiro guiado passo a passo para cama ou sofá usando apenas travesseiros comuns.</p></div>
+      <p class="inc6"><i class="ok6" aria-hidden="true">✓</i>Incluso no Pacote Completo</p>
+    </div></article>
+
+    <article class="b6"><div class="in6">
+      <span class="tag6"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Bônus 3</span>
+      <span class="pag6">6 páginas</span>
+      <div class="foto6"><img class="mesa" src="v6/cena-03-oleos-creme.png" alt="Capa e página real do Guia de Óleos e Creme Morno" loading="lazy"></div>
+      <div class="txt6"><h3>Guia de Óleos &amp; Creme Morno</h3><p>Como escolher, dosar e aquecer creme corporal ou óleo comum de casa com segurança.</p></div>
+      <p class="inc6"><i class="ok6" aria-hidden="true">✓</i>Incluso no Pacote Completo</p>
+    </div></article>
+  </div>
+
+  <div class="soma6"><span class="n6">+3</span><p><b>3 bônus · 27 páginas ilustradas</b>Inclusos no Pacote Completo, sem pagar nada a mais.</p></div>
+</div>
+<script>(()=>{const s=document.getElementById("extras");if(!("IntersectionObserver"in window)){s.classList.remove("pre6");return}new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){s.classList.remove("pre6");o.disconnect()}},{threshold:.12}).observe(s)})()</script></section>
+
+<!-- 07 · Pacotes — Card escuro + ouro (Completo) e Card claro (Essencial) -->
+<section id="oferta" class="k1" aria-label="Pacotes do Baralho do Toque">
+<style id="pacotes7">
+#oferta{--e:cubic-bezier(.23,1,.32,1);--ouro:linear-gradient(180deg,#ffe9a6 0%,#ffd255 45%,#f7b52c 100%)}
+.pg #oferta{background:linear-gradient(#fff,#fffbf4);padding:50px 0 40px;color:#16382E;text-align:center}
+#oferta .m7{width:min(100% - 28px,470px);margin:auto}
+.pg #oferta .olho7{display:inline-block;padding:6px 12px;border-radius:999px;font:800 11.5px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#165b44;background:#e3f3ec}
+.pg #oferta h2{margin:12px auto 8px;max-width:19ch;text-transform:uppercase;text-wrap:balance;color:#16382E}
+#oferta h2 span{color:#1D6B55}
+.pg #oferta .sub7{margin:0 auto 30px;max-width:34ch;font-size:15.5px;line-height:1.45;color:#2f5046}
+#oferta .lista7{display:grid;gap:30px}
+#oferta .p7{position:relative;text-align:left;border-radius:22px;padding:26px 20px 22px;background:#fff;box-shadow:0 0 0 1px #e6d8c2,0 14px 30px -18px #43321455}
+#oferta .p7 .nome7{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 2px}
+.pg #oferta .p7 h3{position:static;transform:none;margin:0;padding:0;background:none;font:900 24px/1.08 Montserrat,sans-serif;letter-spacing:-.03em;color:#16382E;text-transform:none;white-space:normal}
+.pg #oferta .p7 h3:before{content:none}
+#oferta .p7 .selo7{flex:none;padding:6px 10px;border-radius:999px;font:800 11px/1 Montserrat,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#165b44;background:#e3f3ec}
+.pg #oferta .p7 .res7{margin:2px 0 14px;text-align:left;font-size:14.5px;color:#3d5c52}
+#oferta .p7 .foto7{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin:0 0 16px;box-shadow:0 1px 2px #0002,0 10px 20px -12px #0006}
+#oferta .p7 ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px;font-size:14.5px;line-height:1.4}
+#oferta .p7 li{display:flex;gap:10px;align-items:flex-start;padding:0}
+#oferta .p7 li:before{content:"✓";flex:none;display:grid;place-content:center;width:20px;height:20px;margin-top:1px;border-radius:50%;font-size:12px;font-weight:900;color:#fff;background:#1D6B55}
+#oferta .p7 li b{color:#16382E}
+#oferta .bon7{margin:0 0 16px;padding:12px 14px;border-radius:14px;background:#fff6dc;box-shadow:inset 0 0 0 1px #f2d48a}
+#oferta .bon7 b{display:flex;align-items:center;gap:8px;font:900 13px/1 Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#7a4d00;margin-bottom:8px}
+#oferta .bon7 span{display:block;font-size:13.5px;line-height:1.5;color:#5b4a22}
+#oferta .falta7{margin:0 0 16px;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.4;color:#556660;background:#f2f4f3}
+#oferta .preco7{text-align:center;margin:4px 0 12px}
+#oferta .preco7 small{display:block;font-size:12.5px;color:#567067;margin-bottom:2px}
+#oferta .preco7 .v7{font:900 54px/1 Montserrat,sans-serif;letter-spacing:-.04em;color:#16382E}
+#oferta .preco7 .v7 sup{font-size:.36em;vertical-align:.95em;margin-right:3px}#oferta .preco7 .v7 sub{font-size:.42em;vertical-align:.95em;margin-left:2px}
+#oferta .preco7 em{display:block;font-style:normal;font-size:13px;font-weight:700;color:#1D6B55;margin-top:4px}
+#oferta a.btn7{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border-radius:16px;font:900 clamp(15px,4.2vw,17.5px)/1 Montserrat,sans-serif;white-space:nowrap;text-decoration:none;color:#2f1f00;background:var(--ouro);box-shadow:inset 0 1px 0 #fff8,inset 0 -3px 0 #c98a14,0 12px 26px -10px #f7b52cbb,0 0 0 1px #b9801299;transition:transform 160ms var(--e);padding:0 12px}
+#oferta a.btn7:after{content:"";position:absolute;z-index:-1;top:0;left:-40%;width:30%;height:100%;skew:-20deg;background:linear-gradient(90deg,transparent,#ffffffd0,transparent);animation:brilho7 3.6s cubic-bezier(.77,0,.175,1) .8s infinite}
+@keyframes brilho7{0%,55%{left:-40%}100%{left:130%}}
+#oferta a.btn7:active{transform:scale(.97)}
+#oferta a.btn7.leve7{color:#16382E;background:#fff;box-shadow:inset 0 0 0 2px #16382E,0 8px 18px -12px #0005}
+#oferta a.btn7.leve7:after{content:none}
+.pg #oferta .seg7{margin:10px 0 0;text-align:center;font-size:12.5px;color:#567067}
+#oferta .p7.top7{color:#eaf6f2;background:radial-gradient(120% 50% at 50% 0%,#1f5041,#16382E 60%,#0e261f);box-shadow:0 0 0 2px #e9b23f,0 0 0 5px #fff4d6,0 24px 44px -22px #16382E}
+.pg #oferta .p7.top7 h3{color:#fff8ea}.pg #oferta .p7.top7 .res7{color:#cfe6de}
+#oferta .p7.top7 .selo7{color:#3a2600;background:var(--ouro)}
+#oferta .p7.top7 li b{color:#ffd66b}#oferta .p7.top7 li:before{color:#3a2600;background:radial-gradient(circle at 35% 30%,#fff3c4,#ffd255 45%,#e9a521)}
+#oferta .p7.top7 .bon7{background:#ffffff12;box-shadow:inset 0 0 0 1px #ffd66b55}#oferta .p7.top7 .bon7 b{color:#ffd66b}#oferta .p7.top7 .bon7 span{color:#e0eee9}
+#oferta .p7.top7 .preco7 small{color:#b9d6cc}#oferta .p7.top7 .preco7 .v7{color:#fff;text-shadow:0 0 30px #ffd25555}#oferta .p7.top7 .preco7 em{color:#ffd66b}
+.pg #oferta .p7.top7 .seg7{color:#b9d6cc}
+#oferta .tag7{position:absolute;top:0;left:50%;translate:-50% -50%;white-space:nowrap;padding:8px 16px;border-radius:999px;font:900 12px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#3a2600;background:var(--ouro);box-shadow:inset 0 1px 0 #fff9,inset 0 -2px 0 #c98a14,0 8px 16px -8px #0007}
+#oferta .rodape5{margin:28px auto 0;width:min(100% - 28px,470px);font-size:13px;color:#3d5c52}
+#oferta .rodape5 p{margin:6px 0;font-size:12.5px}
+#oferta .rodape5 details{margin-top:8px}
+@media (prefers-reduced-motion:reduce){#oferta a.btn7:after{animation:none;opacity:0}}
+@media (min-width:760px){#oferta .m7{width:min(92%,940px)}#oferta .lista7{grid-template-columns:1fr 1fr;align-items:start}}
+</style>
+<div class="m7">
+  <span class="olho7">Pagamento único · sem mensalidade</span>
+  <h2>Escolha o seu <span>pacote</span></h2>
+  <p class="sub7">Os dois trazem PDF para celular, versão A4 e Guia de Uso. A diferença é o volume, o Mini-App e os 3 bônus.</p>
+
+  <div class="lista7">
+    <article id="plano-completo" class="p7 top7" data-k="completo">
+      <span class="tag7">Mais completo</span>
+      <div class="nome7"><h3>Pacote Completo</h3><span class="selo7">Acesso vitalício</span></div>
+      <p class="res7">100 cartas + 16 roteiros + Mini-App + 3 bônus</p>
+      <img class="foto7" src="v6/pacote-completo.png" alt="Pacote Completo Baralho do Toque com 100 cartas, 3 bônus e Mini-App" loading="lazy" style="object-fit:contain;background:#16382E;padding:6px">
+      <ul>
+        <li><span><b>100 cartas ilustradas</b> (50 do Essencial + 50 de expansão) em PDF Mobile e A4</span></li>
+        <li><span><b>16 roteiros encadeados</b> prontos para sessões de 15, 20 e 45 minutos</span></li>
+        <li><span><b>Mini-App “Sessão Mãos Livres”</b> no navegador: filtros, cronômetro automático e tela acesa</span></li>
+        <li><span><b>Guia de Uso por Código</b> (preparo, postura das mãos, pressão 1 a 5 e zonas seguras)</span></li>
+        <li><span><b>Área de membros vitalícia</b> com acesso imediato por e-mail e WhatsApp</span></li>
+      </ul>
+      <div class="bon7">
+        <b><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>+ 3 bônus inclusos (27 páginas)</b>
+        <span>· 12 Automassagens Pescoço &amp; Ombros (14 páginas)</span>
+        <span>· Protocolo Casal 15 min Sem Maca (7 páginas)</span>
+        <span>· Guia de Óleos &amp; Creme Morno (6 páginas)</span>
+      </div>
+      <div class="preco7"><small>Pagamento único de</small><span class="v7"><sup>R$</sup>27<sub>,00</sub></span><em>R$ 0,27 por carta + Mini-App e 3 bônus</em></div>
+      <a class="cta btn7" data-checkout="F02" data-valor="27,00" data-px-value="27.00" href="https://pay.wiapy.com/TvdvLcHiuND">Quero o Pacote Completo <span aria-hidden="true">→</span></a>
+      <p class="seg7">Pix ou cartão · acesso imediato na área de membros</p>
+    </article>
+
+    <article id="plano-basico" class="p7" data-k="essencial">
+      <div class="nome7"><h3>Pacote Essencial</h3><span class="selo7">Para começar hoje</span></div>
+      <p class="res7">50 cartas para celular e impressão A4</p>
+      <img class="foto7" src="v6/pacote-essencial.webp" alt="Pacote Essencial Baralho do Toque com 50 cartas digitais" loading="lazy">
+      <ul>
+        <li><span><b>50 cartas ilustradas</b> em PDF Mobile (1 carta por tela)</span></li>
+        <li><span><b>Versão imprimível A4</b> (300 ppi com marcas de corte)</span></li>
+        <li><span><b>Guia de Uso por Código</b> (preparo, postura das mãos, pressão e zonas seguras)</span></li>
+        <li><span><b>Área de membros vitalícia</b> com acesso imediato por e-mail e WhatsApp</span></li>
+      </ul>
+      <p class="falta7">Não inclui o Mini-App “Sessão Mãos Livres”, as outras 50 cartas de expansão, os 16 roteiros prontos nem os 3 bônus.</p>
+      <div class="preco7"><small>Pagamento único de</small><span class="v7"><sup>R$</sup>12<sub>,90</sub></span><em>menos de R$ 0,26 por carta</em></div>
+      <a class="cta btn7 leve7" data-checkout="F01" data-valor="12,90" data-px-value="12.90" href="https://pay.wiapy.com/fRQmCQyUhYi">Quero o Pacote Essencial <span aria-hidden="true">→</span></a>
+      <p class="seg7">Pix ou cartão · acesso imediato na área de membros</p>
+    </article>
+  </div>
+</div>
+
+<div class="rodape5">
+  <p>Entrega 100% digital. Impressão opcional. Caixas e aparelhos ilustrativos.</p>
+  <details><summary>Adicionais opcionais pagos à parte</summary>
+    <p>Manual Anti-Polegares Cansados · R$ 9,90</p>
+    <p>Ritual de Pés Cansados &amp; Pré-Sono · R$ 9,90</p>
+    <p>Cartões “Vale Massagem” (Casal) · R$ 9,90</p>
+    <p>Kit Clima de Spa (Playlists + Checklist) · R$ 9,90</p>
+    <p>50 Vídeo Aulas Práticas Casa Calma · R$ 27,00</p>
+    <p>Super Pack 175 Protocolos &amp; Rituais · R$ 37,00</p>
+    <p>Aplicativo Completo Casa Calma + Clara IA · R$ 57,00</p>
+  </details>
+</div></section>
+
+<!-- 08 · Garantia — Certificado claro com moldura dourada e 3 passos (7 dias) -->
+<section id="garantia7" class="q2" aria-label="Garantia de 7 dias">
+<style id="garantia8">
+#garantia7{--e:cubic-bezier(.23,1,.32,1);--ouro:linear-gradient(180deg,#ffe9a6 0%,#ffd255 45%,#f7b52c 100%)}
+.pg #garantia7{padding:44px 16px 46px;text-align:center}
+#garantia7 .m8{width:min(100%,470px);margin:auto}
+#garantia7 h2{color:inherit;max-width:20ch;text-wrap:balance;line-height:1.1;text-transform:uppercase;margin:0 auto 14px;font-size:clamp(24px,6.4vw,34px)}
+#garantia7 p.t8{max-width:36ch;text-wrap:pretty;font-size:16px;line-height:1.55;margin:0 auto}
+#garantia7 svg{display:block;width:clamp(128px,34vw,156px);margin:0 auto 20px;filter:drop-shadow(0 8px 10px #0d292055)}
+#garantia7 .passos8{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px;text-align:left}
+#garantia7 .passos8 li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:14px}
+#garantia7 .passos8 i{display:grid;place-content:center;width:36px;height:36px;border-radius:50%;font:900 16px/1 Montserrat,sans-serif;font-style:normal;color:#3a2600;background:var(--ouro);box-shadow:inset 0 -2px 0 #c98a14}
+#garantia7 .passos8 b{display:block;font-size:15.5px}#garantia7 .passos8 span{font-size:13.5px;opacity:.85}
+.pg #garantia7.q2{background:#fffbf4;color:#16382E}
+#garantia7 h2 span{color:#1D6B55}
+#garantia7 .cert8{position:relative;padding:30px 20px 24px;border-radius:22px;background:#fff;box-shadow:0 0 0 2px #e9b23f,0 0 0 7px #fff4d6,0 0 0 8px #f0d9a0,0 22px 40px -24px #6b4a0f88}
+#garantia7 .cert8:before{content:"";position:absolute;inset:10px;border:1.5px dashed #e8c879;border-radius:14px;pointer-events:none}
+#garantia7.q2 .passos8 li{background:#fff8e6}
+</style>
+<div class="m8"><div class="cert8">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true">
+<defs><linearGradient id="ouro7" x2="0.3" y2="1"><stop stop-color="#ffb12d"/><stop offset=".32" stop-color="#fff3a2"/><stop offset=".58" stop-color="#ffce51"/><stop offset="1" stop-color="#df800a"/></linearGradient>
+<path id="arco7" d="M34 100a66 66 0 0 1 132 0"/><path id="base7" d="M23 100a77 77 0 0 0 154 0"/></defs>
+<polygon points="100.00,2.00 109.12,7.45 119.12,3.88 127.00,11.00 137.50,9.46 143.84,17.98 154.45,18.52 159.00,28.11 169.30,30.70 171.89,41.00 181.48,45.55 182.02,56.16 190.54,62.50 189.00,73.00 196.12,80.88 192.55,90.88 198.00,100.00 192.55,109.12 196.12,119.12 189.00,127.00 190.54,137.50 182.02,143.84 181.48,154.45 171.89,159.00 169.30,169.30 159.00,171.89 154.45,181.48 143.84,182.02 137.50,190.54 127.00,189.00 119.12,196.12 109.12,192.55 100.00,198.00 90.88,192.55 80.88,196.12 73.00,189.00 62.50,190.54 56.16,182.02 45.55,181.48 41.00,171.89 30.70,169.30 28.11,159.00 18.52,154.45 17.98,143.84 9.46,137.50 11.00,127.00 3.88,119.12 7.45,109.12 2.00,100.00 7.45,90.88 3.88,80.88 11.00,73.00 9.46,62.50 17.98,56.16 18.52,45.55 28.11,41.00 30.70,30.70 41.00,28.11 45.55,18.52 56.16,17.98 62.50,9.46 73.00,11.00 80.88,3.88 90.88,7.45" fill="url(#ouro7)" stroke="#ffce56" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="100" cy="100" r="84" fill="#0d2920" stroke="#fff2ab" stroke-width="2"/>
+<circle cx="100" cy="100" r="59" fill="#164638" stroke="#ffda73" stroke-width="2"/>
+<g text-anchor="middle" fill="#ffe399" font-family="Arial,sans-serif" font-weight="900">
+<text font-size="15" letter-spacing="2"><textPath href="#arco7" startOffset="50%">GARANTIA</textPath></text>
+<text font-size="15" letter-spacing="2"><textPath href="#base7" startOffset="50%">GARANTIA</textPath></text>
+<text x="100" y="69" font-size="17">★ ★ ★</text><text x="100" y="151" font-size="17">★ ★ ★</text>
+<path d="M2 75H198V128H2Z" fill="url(#ouro7)" stroke="#e99a13" stroke-width="2"/>
+<text x="100" y="117" fill="#0d2920" font-size="44" stroke="#0d2920" stroke-width="1.6">7 DIAS</text></g></svg>
+<h2><span>7 dias</span> para decidir com calma</h2>
+<p class="t8">Experimente as cartas na sua casa. Se não fizer sentido para a sua rotina, peça o reembolso pelo suporte em até 7 dias após a compra.</p>
+<ol class="passos8">
+  <li><i>1</i><div><b>Compre</b><span>Pix ou cartão, pagamento único sem mensalidade</span></div></li>
+  <li><i>2</i><div><b>Use em casa</b><span>Consulte no celular, imprima em A4 ou abra no Mini-App</span></div></li>
+  <li><i>3</i><div><b>Não serviu?</b><span>Peça o reembolso pelo suporte em até 7 dias</span></div></li>
+</ol>
+</div></div></section>
+
+<!-- 09 · Como recebo — Duas fotos (No papel / Na tela) + 3 passos curtos -->
+<section id="entrega9" class="w3" aria-label="Como recebo">
+<style id="entrega9-css">
+#entrega9{--ouro:linear-gradient(180deg,#ffe9a6 0%,#ffd255 45%,#f7b52c 100%)}
+.pg #entrega9{padding:46px 16px 44px;background:#fff;color:#16382E;text-align:center}
+#entrega9 .m9{width:min(100%,470px);margin:auto}
+.pg #entrega9 h2{margin:0 auto 8px;max-width:19ch;text-transform:uppercase;text-wrap:balance;line-height:1.1;font-size:clamp(24px,6.4vw,34px);color:#16382E}
+#entrega9 h2 span{color:#1D6B55}
+.pg #entrega9 .sub9{margin:0 auto 24px;max-width:32ch;font-size:15.5px;line-height:1.45;color:#3d5c52}
+#entrega9 ol{list-style:none;padding:0;margin:0;text-align:left}
+#entrega9 b{display:block;font:800 16px/1.2 Montserrat,sans-serif;color:#16382E;margin-bottom:3px}
+#entrega9 .duo9{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}
+#entrega9 .duo9 figure{margin:0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #e6d8c2,0 12px 24px -18px #0006;text-align:left}
+#entrega9 .duo9 img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+#entrega9 .duo9 figcaption{padding:10px 11px 12px;font-size:13px;line-height:1.35;color:#3d5c52}
+#entrega9 .duo9 figcaption b{font-size:14.5px}
+#entrega9 .mini9{display:grid;gap:8px}
+#entrega9 .mini9 li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;font-size:14px;line-height:1.4;color:#3d5c52}
+#entrega9 .mini9 i{display:grid;place-content:center;width:30px;height:30px;border-radius:50%;font:900 14px/1 Montserrat,sans-serif;font-style:normal;color:#3a2600;background:var(--ouro)}
+#entrega9 .mini9 strong{color:#16382E}
+</style>
+<div class="m9">
+  <h2>Como recebo <span>o material?</span></h2>
+  <p class="sub9">Sem frete e sem espera: tudo é digital.</p>
+  <div class="duo9">
+    <figure><img src="v6/entrega-papel.webp" alt="Carta impressa do Baralho do Toque ao lado de toalha e creme corporal" loading="lazy"><figcaption><b>No papel ou PDF</b>Baixe na área de membros e use no celular ou imprima em A4.</figcaption></figure>
+    <figure><img src="v6/entrega-tela.png" alt="Mini-App Sessão Mãos Livres aberto no tablet e no celular" loading="lazy" style="object-fit:contain;background:#f7f2e8;padding:4px"><figcaption><b>Na tela guiada</b>No Pacote Completo, abra o Mini-App direto no navegador.</figcaption></figure>
+  </div>
+  <ol class="mini9">
+    <li><i>1</i><span><strong>Pague uma vez</strong> por Pix ou cartão, sem mensalidade.</span></li>
+    <li><i>2</i><span><strong>O acesso chega</strong> no e-mail e no WhatsApp com o link da sua área de membros.</span></li>
+    <li><i>3</i><span><strong>Escolha como usar</strong>, no celular, impresso em A4 ou no Mini-App.</span></li>
+  </ol>
+</div></section>
+
+<!-- 10 · Dúvidas e fechamento — Sanfona nativa com 8 perguntas + fecho escuro com 2 botões -->
+<section id="faq10" class="f4" aria-label="Perguntas frequentes">
+<style id="faq10-css">
+#faq10{--e:cubic-bezier(.23,1,.32,1);--ouro:linear-gradient(180deg,#ffe9a6 0%,#ffd255 45%,#f7b52c 100%)}
+.pg #faq10{padding:46px 16px 48px;background:#fffbf4;color:#16382E;text-align:center}
+#faq10 .m10{width:min(100%,520px);margin:auto}
+.pg #faq10 h2{margin:0 auto 8px;max-width:19ch;text-transform:uppercase;text-wrap:balance;line-height:1.1;font-size:clamp(24px,6.4vw,34px);color:#16382E}
+#faq10 h2 span{color:#1D6B55}
+#faq10 .lista10{display:grid;gap:10px;margin-top:22px;text-align:left}
+#faq10 details{border-radius:16px;background:#fff;box-shadow:0 0 0 1px #eadcc4,0 8px 18px -14px #6b4a0f66;transition:box-shadow 200ms ease}
+#faq10 details[open]{box-shadow:0 0 0 1.5px #e9b23f,0 12px 24px -16px #6b4a0f88}
+#faq10 summary{list-style:none;display:grid;grid-template-columns:auto 1fr 28px;gap:12px;align-items:center;min-height:56px;padding:12px 14px;cursor:pointer;font:800 15.5px/1.3 Montserrat,sans-serif;color:#16382E}
+#faq10 summary::-webkit-details-marker{display:none}
+#faq10 summary .n10{font:800 12px/1 Montserrat,sans-serif;color:#b07a12;letter-spacing:.05em}
+#faq10 summary .pm10{display:grid;place-content:center;width:28px;height:28px;border-radius:50%;font:900 17px/1 Montserrat,sans-serif;color:#3a2600;background:var(--ouro);box-shadow:inset 0 -2px 0 #c98a14;transition:rotate 200ms var(--e)}
+#faq10 details[open] .pm10{rotate:45deg}
+#faq10 summary span{text-align:left}
+.pg #faq10 .r10{text-align:left;padding:0 16px 16px 46px;margin:0;font-size:14.5px;line-height:1.55;color:#3d5c52}
+#faq10 .r10 b{color:#16382E}
+#faq10 a.btn10{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:16px;font:900 clamp(14px,3.9vw,16.5px)/1 Montserrat,sans-serif;white-space:nowrap;text-decoration:none;color:#2f1f00;background:var(--ouro);box-shadow:inset 0 1px 0 #fff8,inset 0 -3px 0 #c98a14,0 12px 26px -10px #f7b52cbb,0 0 0 1px #b9801299;transition:transform 160ms var(--e);padding:0 12px}
+#faq10 a.btn10:active{transform:scale(.97)}
+#faq10 .fecho10{margin:30px -16px -48px;padding:34px 16px 40px;color:#eaf6f2;background:radial-gradient(120% 70% at 50% 0%,#1f5041,#16382E 60%,#0e261f)}
+#faq10 .fecho10 h3{margin:0 0 6px;font:900 clamp(22px,6vw,28px)/1.15 Montserrat,sans-serif;text-transform:uppercase;color:#fff8ea}
+#faq10 .fecho10 h3 span{color:#ffd66b}
+#faq10 .fecho10 p{margin:0 auto 18px;max-width:34ch;font-size:14.5px;color:#cfe6de}
+#faq10 .fecho10 .dois10{display:grid;gap:10px;max-width:380px;margin:auto}
+#faq10 .fecho10 a.leve10{color:#fff8ea;background:transparent;box-shadow:inset 0 0 0 2px #ffd66b88}
+@media (prefers-reduced-motion:reduce){#faq10 .pm10{transition:none}}
+</style>
+<div class="m10">
+  <h2>Ficou com <span>alguma dúvida?</span></h2>
+  <div class="lista10">
+    <details open><summary><span class="n10">01</span><span>Qual pacote devo escolher?</span><span class="pm10" aria-hidden="true">+</span></summary><p class="r10">O <b>Pacote Essencial</b> (R$ 12,90) traz 50 cartas em PDF (celular e A4) e o Guia de Uso por Código. O <b>Pacote Completo</b> (R$ 27,00) traz as 100 cartas, os 16 roteiros prontos, o Mini-App “Sessão Mãos Livres” e os 3 bônus (27 páginas) — e já inclui tudo do Essencial.</p></details>
+    <details><summary><span class="n10">02</span><span>Preciso imprimir as cartas?</span><span class="pm10" aria-hidden="true">+</span></summary><p class="r10">Não. Você recebe o PDF Mobile (1 carta por tela) para usar direto no celular ou no tablet e também o PDF A4 com marcas de corte caso prefira imprimir. Não há envio físico pelos Correios.</p></details>
+    <details><summary><span class="n10">03</span><span>Preciso comprar óleo caro ou ter maca?</span><span class="pm10" aria-hidden="true">+</span></summary><p class="r10">Não. Todas as cartas foram feitas para aplicar na cama ou no sofá usando creme corporal comum ou óleo vegetal que você já tem em casa.</p></details>
+    <details><summary><span class="n10">04</span><span>Como funciona o Mini-App “Sessão Mãos Livres”?</span><span class="pm10" aria-hidden="true">+</span></summary><p class="r10">Ele vem no <b>Pacote Completo</b> e abre direto no navegador do celular, sem precisar instalar nada: você escolhe a região e o tempo, apoia o celular ao lado e o cronômetro avança cada movimento sozinho com aviso sonoro suave e tela sempre acesa.</p></details>
+    <details><summary><span class="n10">05</span><span>Os 3 bônus vêm nos dois pacotes?</span><span class="pm10" aria-hidden="true">+</span></summary><p class="r10">Os 3 bônus (12 Automassagens, Protocolo Casal 15 min Sem Maca e Guia de Óleos &amp; Creme Morno — 27 páginas ao todo) são inclusos no <b>Pacote Completo</b>. O Pacote Essencial traz as 50 cartas e o Guia de Uso por Código.</p></details>
+    <details><summary><span class="n10">06</span><span>Como recebo o acesso?</span><span class="pm10" aria-hidden="true">+</span></summary><p class="r10">Logo após a aprovação do pagamento, o link da sua área de membros chega no e-mail e no WhatsApp. O pagamento é único, com acesso vitalício e sem mensalidade.</p></details>
+    <details><summary><span class="n10">07</span><span>E se não for para mim?</span><span class="pm10" aria-hidden="true">+</span></summary><p class="r10">Você tem 7 dias após a compra para testar com calma em casa. Se não fizer sentido para a sua rotina, basta pedir o reembolso pelo suporte dentro desse prazo.</p></details>
+    <details><summary><span class="n10">08</span><span>Serve para iniciantes? Substitui atendimento médico?</span><span class="pm10" aria-hidden="true">+</span></summary><p class="r10">Sim, serve para quem nunca fez massagem: cada carta mostra o passo a passo, a pressão de 1 a 5 e como poupar os polegares. O Baralho do Toque é um guia educativo de relaxamento e bem-estar cotidiano e não substitui fisioterapia nem atendimento médico. Diante de lesões, febre, trombose ou dor clínica, procure um profissional de saúde.</p></details>
+  </div>
+
+  <div class="fecho10">
+    <h3>Sua próxima noite calma <span>começa aqui</span></h3>
+    <p>Pagamento único, acesso imediato na área de membros e 7 dias para decidir.</p>
+    <div class="dois10">
+      <a class="cta btn10" data-checkout="F02" data-valor="27,00" data-px-value="27.00" href="https://pay.wiapy.com/TvdvLcHiuND">Quero o Pacote Completo · R$&nbsp;27,00 <span aria-hidden="true">→</span></a>
+      <a class="cta btn10 leve10" data-checkout="F01" data-valor="12,90" data-px-value="12.90" href="https://pay.wiapy.com/fRQmCQyUhYi">Quero o Pacote Essencial · R$&nbsp;12,90 <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div></section>
+
+</main>
+
+<footer class="pg-footer">
+  <p>Baralho do Toque · Casa Calma</p>
+  <p>Casa Calma · por Clara Mendes · Material digital · Pagamento único</p>
+</footer>
+
+</div>
+<script src="interacoes.js"></script>
+<script>
+document.querySelectorAll('.zoom').forEach(b=>b.onclick=()=>{
+ const im=b.querySelector('img'),big=document.querySelector('#lightbox-img');
+ big.src=im.dataset.original||im.src;big.alt=im.alt;
+ document.querySelector('#leitura').textContent=im.alt;
+ document.querySelector('#lightbox').showModal();
+});
+</script>
+<script>
+(() => {
+  const qs = new URLSearchParams(location.search);
+  const keep = [...qs.entries()].filter(([k]) => /^(utm_(source|medium|campaign|content|term)|src|sck|fbclid|drid)$/.test(k));
+  if (!keep.length) return;
+  document.querySelectorAll('a[data-checkout]').forEach((a) => {
+    try {
+      const u = new URL(a.href);
+      for (const [k, v] of keep) u.searchParams.set(k, v);
+      a.href = u.href;
+    } catch {}
+  });
+})();
+</script>
+</body></html>
