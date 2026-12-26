@@ -9,6 +9,12 @@ body.batch aside{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-he
 .batch h1{font-size:24px}
 .batch section{margin-top:10px}
 .batch #meta{display:block;line-height:1.4}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#pair video{display:block;aspect-ratio:9/16;max-height:52vh;object-fit:contain}
+#pair strong{font-size:14px}#pair label{grid-column:1/-1}
+#pair #player{display:contents}#pair #player video{grid-column:2;grid-row:2}
+#pair #original{grid-column:1;grid-row:2}
+#pair video{margin:0}#pair label{font-size:14px}
 </style>
 <header><h1>Central de revisão</h1><a href="/casa-calma/">Central</a></header>
 <nav><select aria-label=Oferta id=offer></select><select aria-label=Área id=area></select><select aria-label=Estado id=statusFilter></select><small id=count></small></nav>
@@ -66,7 +72,7 @@ for(const p of items){
  const sub=document.createElement('div')
  sub.textContent=batch?state(p):p.area+' · '+state(p);sub.style.fontSize='14px';b.append(sub)
  b.setAttribute('aria-current',p===current)
- b.onclick=()=>{filter(p.id);panel.scrollIntoView({block:'nearest'})}
+ b.onclick=()=>{filter(p.id);panel.scrollIntoView({block:'start'})}
  list.append(b)
 }
 if(!batch&&id&&!items.some(p=>p.id===id)&&!pieces.some(p=>p.id===id)){panel.textContent='Peça não encontrada.';return}
@@ -75,7 +81,7 @@ else panel.textContent='Nenhuma peça com estes filtros.'
 }
 function show(p){
 const versions=pieces.filter(x=>x.id===p.id)
-panel.innerHTML='<small id=meta></small><h2></h2><div id=player></div><label>Comentário<textarea maxlength=2000 rows=3 placeholder="O que precisa mudar?"></textarea></label><footer></footer><output role=status></output>'
+panel.innerHTML='<small id=meta></small><h2></h2><p>Compare a abertura, o ritmo dos cortes e como as cartas aparecem. As prévias estão sem locução.</p><div id=pair><strong id=refLabel></strong><strong id=varLabel></strong><video id=original controls playsinline preload=metadata controlslist=nodownload aria-labelledby=refLabel></video><div id=player></div></div><label>Comentário<textarea maxlength=2000 rows=3 placeholder="O que precisa mudar?"></textarea></label><footer></footer><output role=status></output>'
 $('#meta').textContent='Versão '+p.version+' · '+state(p)
 $('h2').textContent=p.title
 const field=panel.querySelector('textarea')
@@ -95,6 +101,17 @@ if(batch){
 if(/\.mp[34]$/.test(p.file)){
  const media=document.createElement(p.file.endsWith('4')?'video':'audio')
  media.controls=true;media.setAttribute('controlslist','nodownload noremoteplayback');media.oncontextmenu=e=>e.preventDefault();media.onerror=()=>$('output').value='Vídeo indisponível. Recarregue a página para conferir o acesso.';media.playsInline=true;media.preload='metadata';media.src='/'+p.file
+ const number=p.code.slice(3,5)
+ const source={'01':'topcorpus-1414640084162545','02':'ilustrada-1490658939626533','03':'toqueecalma-1684571170115711'}[number]
+ const original=$('#original'),url='/casa-calma/concorrentes-criativos/assets/'+source
+ $('#refLabel').textContent='Original '+number
+ $('#varLabel').textContent='Variante '+p.code.slice(-1)
+ original.poster=url+'.jpg'
+ original.src=url+'.mp4'
+ original.onerror=()=>$('output').value='Referência indisponível. Recarregue a página.'
+ media.setAttribute('aria-labelledby','varLabel')
+ media.onplay=()=>original.pause()
+ original.onplay=()=>media.pause()
  $('#player').append(media)
  if(media.tagName==='VIDEO')$('#player').insertAdjacentHTML('beforeend','<label><input style="width:auto;vertical-align:middle" type=checkbox> Registrar posição do vídeo</label>')
 }
@@ -103,7 +120,7 @@ const b=document.createElement('button');b.textContent=label;
 b.onclick=()=>{
  const noteValue=field.value
  if(s!=='Aprovada'&&!noteValue.trim())return $('output').value='Informe o motivo.'
- if(save(p,{state:s,note:noteValue,seconds:$('input').checked?$('video').currentTime:null,stamp:new Date().toISOString()}))filter(p.id)
+ if(save(p,{state:s,note:noteValue,seconds:$('input').checked?$('#player video').currentTime:null,stamp:new Date().toISOString()}))filter(p.id)
 }
 $('footer').append(b)
 }
