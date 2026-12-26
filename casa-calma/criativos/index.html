@@ -125,7 +125,8 @@
     padding: 14px; box-shadow: var(--shadow);
     display: flex; flex-direction: column; gap: 10px;
   }
-  .card.picked { border-color: #1B8755; box-shadow: 0 10px 28px rgba(27,135,85,0.16); background: #FCFDFC; }
+  .card.picked, .card.approved { border-color: #1B8755; box-shadow: 0 10px 28px rgba(27,135,85,0.16); background: #F8FDF9; }
+  .card.rejected { border-color: #C0392B; box-shadow: 0 10px 28px rgba(192,57,43,0.14); background: #FFF8F7; }
   .card.st-ajuste { border-color: rgba(163,66,27,0.42); background: #FFFBF8; }
 
   .c-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
@@ -176,14 +177,16 @@
   .c-qa.warn { background: #FDF6E6; color: #7C4A0A; }
   .c-qa.fix { background: #FDECE4; color: #8F3715; }
 
-  .c-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: auto; }
-  .pick-btn {
-    border: 1.5px solid var(--forest); background: var(--forest); color: #FFFDF9;
-    border-radius: 12px; padding: 11px 12px; font-size: 13.5px; font-weight: 800;
-    cursor: pointer; text-align: center;
+  .c-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 7px; margin-top: auto; }
+  .dec-btn {
+    border: 1.5px solid var(--border); background: #FFFDF9; color: var(--ink);
+    border-radius: 12px; padding: 11px 8px; font-size: 13px; font-weight: 800;
+    cursor: pointer; text-align: center; transition: background .15s, color .15s, border-color .15s;
   }
-  .pick-btn.active { background: #1B8755; border-color: #1B8755; }
-  .pick-btn.secondary { background: #FFFDF9; color: var(--forest); }
+  .dec-btn.btn-approve { border-color: rgba(27,135,85,0.45); color: #146339; }
+  .dec-btn.btn-approve.active { background: #1B8755; border-color: #1B8755; color: #FFFDF9; }
+  .dec-btn.btn-reject { border-color: rgba(192,57,43,0.45); color: #A93226; }
+  .dec-btn.btn-reject.active { background: #C0392B; border-color: #C0392B; color: #FFFDF9; }
   .drive-btn {
     display: inline-flex; align-items: center; justify-content: center;
     text-decoration: none; background: var(--soft); color: var(--forest);
@@ -245,7 +248,7 @@
       <span class="h-tag">Painel de Criativos · Teste 1-3-1</span>
     </div>
     <h1>Criativos Prontos · Baralho do Toque</h1>
-    <p>Todos os <strong>17 vídeos finais (9:16)</strong> já produzidos para a Casa Calma, otimizados para assistir direto no celular. Marque as <strong>3 ideias diferentes</strong> que vão entrar no teste <code>1-3-1</code> e copie o resumo pro Mathias.</p>
+    <p>Todos os <strong>17 vídeos finais (9:16)</strong> já produzidos para a Casa Calma, otimizados para assistir direto no celular. Toque em <strong>Aprovar</strong> ou <strong>Reprovar</strong> em cada criativo e copie o resumo para enviar ao Mathias.</p>
   </div>
 </header>
 
@@ -253,15 +256,15 @@
   <div class="summary-card">
     <div class="kpi-grid">
       <div><div class="kpi-num">17</div><div class="kpi-lbl">Prontos (MP4)</div></div>
-      <div><div class="kpi-num ok">14</div><div class="kpi-lbl">QA 100% OK</div></div>
-      <div><div class="kpi-num warn">3</div><div class="kpi-lbl">Ressalva / Ajuste</div></div>
-      <div><div class="kpi-num pick" id="kpi-picked">0/3</div><div class="kpi-lbl">Pro 1-3-1</div></div>
+      <div><div class="kpi-num ok" id="kpi-approved">0</div><div class="kpi-lbl">Aprovados</div></div>
+      <div><div class="kpi-num" style="color:#C0392B" id="kpi-rejected">0</div><div class="kpi-lbl">Reprovados</div></div>
+      <div><div class="kpi-num pick" id="kpi-pending">17</div><div class="kpi-lbl">Pendentes</div></div>
     </div>
 
     <div class="rec-box">
       <div class="rec-head">
         <span class="rec-title">Sugestão rápida pro 1-3-1 (3 ideias bem diferentes · 100% QA OK)</span>
-        <button class="rec-apply" id="btn-apply-rec">Marcar esta trinca</button>
+        <button class="rec-apply" id="btn-apply-rec">Aprovar esta trinca</button>
       </div>
       <ol class="rec-list">
         <li><strong>FLOW-01 · Massagem de 2 minutos</strong> (32s) — Humor de casal universal + hook falado pra câmera + Mini-App.</li>
@@ -285,7 +288,8 @@
     <button class="f-btn" data-filter="rotinas">Leva 2 · Rotinas (10)</button>
     <button class="f-btn" data-filter="ugc">Leva 1 · UGC (3)</button>
     <button class="f-btn" data-filter="ok">100% QA OK (14)</button>
-    <button class="f-btn" data-filter="picked" id="tab-picked">Escolhidos (0)</button>
+    <button class="f-btn" data-filter="approved" id="tab-approved">✅ Aprovados (0)</button>
+    <button class="f-btn" data-filter="rejected" id="tab-rejected">❌ Reprovados (0)</button>
   </div>
 </nav>
 
@@ -294,10 +298,10 @@
 <div class="sticky-bar">
   <div class="sticky-inner">
     <div class="picked-strip">
-      <span class="picked-tags" id="picked-summary">Nenhum criativo marcado ainda (escolha 3 ângulos diferentes)</span>
+      <span class="picked-tags" id="picked-summary">Nenhum criativo avaliado ainda (toque em Aprovar ou Reprovar)</span>
       <button class="clear-btn" id="btn-clear" style="display:none;">Limpar</button>
     </div>
-    <button class="copy-btn" id="btn-copy">📋 Copiar Escolha pro Teste 1-3-1 (enviar ao Mathias)</button>
+    <button class="copy-btn" id="btn-copy">📋 Copiar Revisão (Aprovados × Reprovados) pro Mathias</button>
   </div>
 </div>
 
@@ -603,18 +607,18 @@ const CREATIVES = [
 ];
 
 const RECOMMENDED = ["FLOW-01", "FLOW-02", "R04"];
-const STORAGE_KEY = "ltw_casa_calma_criativos_131_v1";
+const STORAGE_KEY = "ltw_casa_calma_criativos_rev_v2";
 let currentFilter = "all";
 
 function loadState() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     return {
-      picked: Array.isArray(raw.picked) ? raw.picked : [],
+      decisions: raw.decisions && typeof raw.decisions === "object" ? raw.decisions : {},
       notes: raw.notes && typeof raw.notes === "object" ? raw.notes : {}
     };
   } catch (_) {
-    return { picked: [], notes: {} };
+    return { decisions: {}, notes: {} };
   }
 }
 
@@ -626,51 +630,77 @@ function escapeHtml(s) {
   return (s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
 
+function getGroupsByDecision(st) {
+  const approved = [];
+  const rejected = [];
+  CREATIVES.forEach(c => {
+    const d = st.decisions[c.id];
+    if (d === "approve") approved.push(c);
+    else if (d === "reject") rejected.push(c);
+  });
+  return { approved, rejected };
+}
+
 function updateSummary() {
   const st = loadState();
-  const n = st.picked.length;
-  document.getElementById("kpi-picked").textContent = `${n}/3`;
-  document.getElementById("tab-picked").textContent = `Escolhidos (${n})`;
+  const { approved, rejected } = getGroupsByDecision(st);
+  const pending = CREATIVES.length - approved.length - rejected.length;
+
+  document.getElementById("kpi-approved").textContent = approved.length;
+  document.getElementById("kpi-rejected").textContent = rejected.length;
+  document.getElementById("kpi-pending").textContent = pending;
+  document.getElementById("tab-approved").textContent = `✅ Aprovados (${approved.length})`;
+  document.getElementById("tab-rejected").textContent = `❌ Reprovados (${rejected.length})`;
 
   const strip = document.getElementById("picked-summary");
   const clearBtn = document.getElementById("btn-clear");
-  if (n === 0) {
-    strip.textContent = "Nenhum criativo marcado ainda (escolha 3 ângulos diferentes)";
+  if (approved.length === 0 && rejected.length === 0) {
+    strip.textContent = "Nenhum criativo avaliado ainda (toque em Aprovar ou Reprovar)";
     clearBtn.style.display = "none";
   } else {
-    const names = st.picked.map((id, i) => {
-      const c = CREATIVES.find(x => x.id === id);
-      return `${i + 1}. ${id}${c ? " (" + c.title + ")" : ""}`;
-    }).join(" · ");
-    strip.textContent = `1-3-1 (${n}/3): ${names}`;
+    const parts = [];
+    if (approved.length) parts.push(`✅ ${approved.length} aprovado(s): ${approved.map(c => c.id).join(", ")}`);
+    if (rejected.length) parts.push(`❌ ${rejected.length} reprovado(s): ${rejected.map(c => c.id).join(", ")}`);
+    strip.textContent = parts.join(" · ");
     clearBtn.style.display = "inline-block";
   }
 }
 
 function buildCopyText() {
   const st = loadState();
+  const { approved, rejected } = getGroupsByDecision(st);
   const lines = [
-    "ESCOLHA DE CRIATIVOS · TESTE 1-3-1 · CASA CALMA (BARALHO DO TOQUE)",
-    `Selecionados: ${st.picked.length}/3`,
+    "REVISÃO DE CRIATIVOS · CASA CALMA (BARALHO DO TOQUE)",
+    `Resumo: ${approved.length} aprovado(s) · ${rejected.length} reprovado(s) · ${CREATIVES.length - approved.length - rejected.length} sem avaliação`,
     ""
   ];
-  if (st.picked.length) {
-    st.picked.forEach((id, idx) => {
-      const c = CREATIVES.find(x => x.id === id);
-      if (!c) return;
-      const note = (st.notes[id] || "").trim();
+
+  lines.push(`✅ APROVADOS (${approved.length}):`);
+  if (approved.length) {
+    approved.forEach((c, idx) => {
+      const note = (st.notes[c.id] || "").trim();
       lines.push(`${idx + 1}. ${c.id} · ${c.title} (${c.format} · ${c.duration} · ${c.price})`);
-      lines.push(`   Ângulo: ${c.audience} | QA: ${c.qaLabel}`);
       if (note) lines.push(`   Obs: ${note}`);
     });
   } else {
-    lines.push("- Nenhum criativo selecionado ainda.");
+    lines.push("- Nenhum aprovado.");
+  }
+
+  lines.push("", `❌ REPROVADOS (${rejected.length}):`);
+  if (rejected.length) {
+    rejected.forEach((c, idx) => {
+      const note = (st.notes[c.id] || "").trim();
+      lines.push(`${idx + 1}. ${c.id} · ${c.title} (${c.format})`);
+      if (note) lines.push(`   Motivo/Obs: ${note}`);
+    });
+  } else {
+    lines.push("- Nenhum reprovado.");
   }
 
   const otherNotes = Object.entries(st.notes)
-    .filter(([id, val]) => val && val.trim() && !st.picked.includes(id));
+    .filter(([id, val]) => val && val.trim() && !st.decisions[id]);
   if (otherNotes.length) {
-    lines.push("", "OBSERVAÇÕES EM OUTROS CRIATIVOS:");
+    lines.push("", "📝 OBSERVAÇÕES (SEM APROVAR/REPROVAR):");
     otherNotes.forEach(([id, val]) => {
       const c = CREATIVES.find(x => x.id === id);
       lines.push(`- ${id}${c ? " (" + c.title + ")" : ""}: ${val.trim()}`);
@@ -687,12 +717,13 @@ function render() {
   const filtered = CREATIVES.filter(c => {
     if (currentFilter === "all") return true;
     if (currentFilter === "ok") return c.qaStatus === "ok";
-    if (currentFilter === "picked") return st.picked.includes(c.id);
+    if (currentFilter === "approved") return st.decisions[c.id] === "approve";
+    if (currentFilter === "rejected") return st.decisions[c.id] === "reject";
     return c.group === currentFilter;
   });
 
   if (!filtered.length) {
-    root.innerHTML = `<div class="empty-state">Nenhum criativo neste filtro ainda. Toque em <strong>"Escolher pro 1-3-1"</strong> nos cards que você mais curtir.</div>`;
+    root.innerHTML = `<div class="empty-state">Nenhum criativo neste filtro ainda. Toque em <strong>"Aprovar"</strong> ou <strong>"Reprovar"</strong> nos cards.</div>`;
     return;
   }
 
@@ -713,10 +744,11 @@ function render() {
     </div>
     <div class="cards-grid">
       ${g.items.map(c => {
-        const pickIdx = st.picked.indexOf(c.id);
-        const isPicked = pickIdx !== -1;
+        const dec = st.decisions[c.id] || "";
+        const isApp = dec === "approve";
+        const isRej = dec === "reject";
         const badgeCls = c.qaStatus === "ok" ? "b-ok" : c.qaStatus === "warn" ? "b-warn" : "b-fix";
-        const cardCls = (isPicked ? "picked " : "") + (c.qaStatus === "fix" ? "st-ajuste" : "");
+        const cardCls = (isApp ? "approved " : isRej ? "rejected " : "") + (!isApp && !isRej && c.qaStatus === "fix" ? "st-ajuste" : "");
         const noteVal = st.notes[c.id] || "";
         const driveUrl = `https://drive.google.com/file/d/${c.driveId}/view`;
 
@@ -747,13 +779,16 @@ function render() {
             <div class="c-qa ${c.qaStatus}"><strong>QA:</strong> ${escapeHtml(c.qaDetail)}</div>
 
             <div class="c-actions">
-              <button class="pick-btn ${isPicked ? "active" : (c.qaStatus === "fix" ? "secondary" : "")}" data-pick="${c.id}">
-                ${isPicked ? `✅ Escolhido #${pickIdx + 1} (remover)` : "⭐ Escolher pro 1-3-1"}
+              <button class="dec-btn btn-approve ${isApp ? "active" : ""}" data-dec="approve" data-id="${c.id}">
+                ${isApp ? "✅ Aprovado" : "✅ Aprovar"}
               </button>
-              <a class="drive-btn" href="${driveUrl}" target="_blank" rel="noopener">HD Drive ↗</a>
+              <button class="dec-btn btn-reject ${isRej ? "active" : ""}" data-dec="reject" data-id="${c.id}">
+                ${isRej ? "❌ Reprovado" : "❌ Reprovar"}
+              </button>
+              <a class="drive-btn" href="${driveUrl}" target="_blank" rel="noopener">HD ↗</a>
             </div>
 
-            <input class="note-input" type="text" data-note="${c.id}" value="${escapeHtml(noteVal)}" placeholder="Anotação rápida sobre este vídeo (opcional)..."/>
+            <input class="note-input" type="text" data-note="${c.id}" value="${escapeHtml(noteVal)}" placeholder="Motivo ou observação sobre este vídeo (opcional)..."/>
           </article>
         `;
       }).join("")}
@@ -766,7 +801,7 @@ function render() {
       <ul class="queue-list">
         <li><strong>FLOW-04 · Mente acelerada às 23h:</strong> clipe do Flow pronto; aguardando narração MiniMax + montagem GSAP v2.</li>
         <li><strong>Leva 3 · Virais Sem Rosto (VS01–VS10):</strong> 10 vídeos virais baixados localmente + 10 roteiros aprovados (<code>R-CRI-01</code>); apenas locução raw de <code>VS01</code> iniciada, 0 MP4s finais renderizados.</li>
-        <li><strong>Leva 3 · App Mãos Livres (R11–R20):</strong> 10 fichas/roteiros planejados com foco no Plano Completo (<code>R$ 27,00</code>), aguardando aprovação humana de copy.</li>
+        <li><strong>Leva 3 · App Mãos Livres (R11–R20):</strong> 10 fichas/roteiros planejados com foco no Pacote Completo (<code>R$ 27,00</code>), aguardando aprovação humana de copy.</li>
       </ul>
     </details>
   ` : "";
@@ -783,15 +818,15 @@ function render() {
     });
   });
 
-  root.querySelectorAll("[data-pick]").forEach(btn => {
+  root.querySelectorAll("[data-dec]").forEach(btn => {
     btn.onclick = () => {
-      const id = btn.dataset.pick;
+      const id = btn.dataset.id;
+      const dec = btn.dataset.dec;
       const cur = loadState();
-      const idx = cur.picked.indexOf(id);
-      if (idx !== -1) {
-        cur.picked.splice(idx, 1);
+      if (cur.decisions[id] === dec) {
+        delete cur.decisions[id];
       } else {
-        cur.picked.push(id);
+        cur.decisions[id] = dec;
       }
       saveState(cur);
       render();
@@ -820,14 +855,14 @@ document.querySelectorAll(".f-btn").forEach(btn => {
 
 document.getElementById("btn-apply-rec").onclick = () => {
   const st = loadState();
-  st.picked = [...RECOMMENDED];
+  RECOMMENDED.forEach(id => { st.decisions[id] = "approve"; });
   saveState(st);
   render();
 };
 
 document.getElementById("btn-clear").onclick = () => {
   const st = loadState();
-  st.picked = [];
+  st.decisions = {};
   saveState(st);
   render();
 };
@@ -837,7 +872,7 @@ document.getElementById("btn-copy").onclick = (e) => {
   const txt = buildCopyText();
   const done = () => {
     const orig = btn.textContent;
-    btn.textContent = "✅ Escolha copiada! Cole na conversa com o Mathias";
+    btn.textContent = "✅ Revisão copiada! Cole na conversa com o Mathias";
     btn.classList.add("copied");
     setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 2600);
   };
