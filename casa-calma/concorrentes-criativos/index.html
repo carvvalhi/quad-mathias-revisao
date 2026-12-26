@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Criativos Concorrentes · Massagem Relaxante · Casa Calma</title>
+<style>
+  :root {
+    --bg: #F4EFE6;
+    --surface: #FFFDF9;
+    --soft: #ECE4D6;
+    --forest: #1A3E34;
+    --forest-2: #245245;
+    --terracotta: #C87D55;
+    --terracotta-dark: #A85932;
+    --ink: #26201C;
+    --muted: #6A5D53;
+    --ok-bg: #E3F4EA;
+    --ok-ink: #146339;
+    --warn-bg: #FEF3E2;
+    --warn-ink: #9A5506;
+    --direct-bg: #E6F2EE;
+    --direct-ink: #144D3D;
+    --border: rgba(38,32,28,0.11);
+    --shadow: 0 10px 26px rgba(26,62,52,0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.48; padding-bottom: 92px;
+  }
+
+  header {
+    background: linear-gradient(145deg, #16362D 0%, #235244 100%);
+    color: #F5EFE6; padding: 18px 16px 26px;
+  }
+  .h-wrap { max-width: 900px; margin: 0 auto; }
+  .h-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .h-crumb {
+    color: #E5D4BE; text-decoration: none; font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,0.12); padding: 6px 11px; border-radius: 999px;
+  }
+  .h-tag {
+    font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+    background: rgba(200,125,85,0.28); color: #F9D8C3; padding: 4px 10px; border-radius: 999px;
+  }
+  header h1 {
+    margin: 0 0 6px; font-family: Georgia, serif; font-size: clamp(22px, 5vw, 30px); line-height: 1.15;
+  }
+  header p { margin: 0; font-size: 13.5px; opacity: .92; max-width: 720px; }
+
+  .kpi-wrap { max-width: 900px; margin: -16px auto 14px; padding: 0 14px; }
+  .kpi-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+  .kpi-num { font-size: 20px; font-weight: 800; color: var(--forest); line-height: 1.1; }
+  .kpi-num.warm { color: var(--terracotta-dark); }
+  .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+  .kpi-note {
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  }
+
+  .section { max-width: 900px; margin: 0 auto 14px; padding: 0 14px; }
+  .sec-title {
+    font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--terracotta-dark); margin: 18px 2px 10px;
+  }
+
+  .patterns-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+  .pat-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px; box-shadow: var(--shadow);
+  }
+  .pat-num {
+    display: inline-block; font-size: 11px; font-weight: 800; color: var(--forest);
+    background: var(--direct-bg); padding: 3px 8px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .pat-card h3 { margin: 0 0 6px; font-family: Georgia, serif; font-size: 15.5px; color: var(--forest); }
+  .pat-card p { margin: 0 0 8px; font-size: 12.8px; color: var(--ink); }
+  .pat-model {
+    font-size: 12px; background: var(--soft); border-radius: 10px; padding: 8px 10px; color: var(--ink);
+  }
+
+  .filters-bar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(244,239,230,0.96); backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+  }
+  .filters-inner { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+  .pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+  .pills::-webkit-scrollbar { display: none; }
+  .pill {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 700;
+    white-space: nowrap; cursor: pointer; flex-shrink: 0;
+  }
+  .pill.active { background: var(--forest); color: #FFFDF9; border-color: var(--forest); }
+  .sort-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-size: 12px; color: var(--muted);
+  }
+  .sort-select {
+    font: inherit; font-size: 12px; font-weight: 700; color: var(--forest);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 5px 9px;
+  }
+
+  main { max-width: 900px; margin: 14px auto 0; padding: 0 14px; }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  @media (max-width: 680px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .ad-card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px;
+    overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .ad-card.pinned { border-color: #1B8755; box-shadow: 0 10px 28px rgba(27,135,85,0.14); }
+
+  .ad-top { padding: 13px 14px 10px; border-bottom: 1px solid var(--border); }
+  .ad-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .badge {
+    font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .b-days { background: #1A3E34; color: #FFFDF9; }
+  .b-days.hot { background: #A85932; color: #FFFDF9; }
+  .b-direct { background: var(--direct-bg); color: var(--direct-ink); }
+  .b-adj { background: var(--soft); color: var(--muted); }
+  .b-fmt { background: #EEF2FF; color: #3730A3; }
+  .b-warn { background: var(--warn-bg); color: var(--warn-ink); }
+
+  .ad-title { margin: 0 0 2px; font-family: Georgia, serif; font-size: 16.5px; color: var(--forest); line-height: 1.22; }
+  .ad-adv { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+  .media-box {
+    background: #141917; position: relative; display: flex; align-items: center; justify-content: center;
+    min-height: 220px; max-height: 430px; overflow: hidden;
+  }
+  .media-box video {
+    width: 100%; max-height: 430px; object-fit: contain; display: block; background: #141917;
+  }
+  .media-box img {
+    width: 100%; max-height: 420px; object-fit: contain; display: block; cursor: zoom-in;
+    background: #F4EFE6;
+  }
+  .media-tag {
+    position: absolute; top: 8px; right: 8px; font-size: 10.5px; font-weight: 800;
+    background: rgba(20,25,23,0.78); color: #FFFDF9; padding: 3px 8px; border-radius: 999px;
+    pointer-events: none;
+  }
+
+  .ad-body { padding: 13px 14px 14px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .info-block { background: #FAF6F0; border: 1px solid rgba(38,32,28,0.07); border-radius: 12px; padding: 9px 11px; }
+  .info-lbl {
+    font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+    color: var(--terracotta-dark); margin-bottom: 3px;
+  }
+  .info-val { font-size: 13px; color: var(--ink); margin: 0; }
+  .info-val strong { color: var(--forest); }
+
+  .model-box {
+    background: var(--ok-bg); border: 1px solid rgba(20,99,57,0.18); border-radius: 12px; padding: 9px 11px;
+  }
+  .model-box .info-lbl { color: var(--ok-ink); }
+  .warn-box {
+    background: var(--warn-bg); border: 1px solid rgba(154,85,6,0.2); border-radius: 10px;
+    padding: 7px 10px; font-size: 12px; color: var(--warn-ink);
+  }
+
+  .ad-actions { margin-top: auto; display: flex; flex-direction: column; gap: 7px; padding-top: 4px; }
+  .btn-meta {
+    display: block; width: 100%; text-align: center; text-decoration: none;
+    background: var(--forest); color: #FFFDF9; border-radius: 11px;
+    padding: 10px 12px; font-size: 13px; font-weight: 800;
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .btn-sec {
+    display: block; text-align: center; text-decoration: none;
+    background: var(--soft); color: var(--forest); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .btn-pin.active { background: #1B8755; color: #fff; border-color: #1B8755; }
+
+  details.copy-det { font-size: 12px; }
+  details.copy-det summary { cursor: pointer; font-weight: 700; color: var(--muted); padding: 2px 0; }
+  .raw-copy {
+    margin-top: 5px; background: var(--soft); border-radius: 9px; padding: 8px 10px;
+    font-size: 12px; color: var(--ink); white-space: pre-line;
+  }
+
+  .lightbox {
+    position: fixed; inset: 0; z-index: 100; background: rgba(15,20,18,0.92);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 12px; }
+  .lb-close {
+    position: fixed; top: 14px; right: 14px; background: #fff; color: #1A3E34; border: none;
+    border-radius: 999px; width: 38px; height: 38px; font-size: 20px; font-weight: 800; cursor: pointer;
+  }
+
+  .sticky-cta {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: rgba(255,253,249,0.96); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border); padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+  .sticky-inner { max-width: 900px; margin: 0 auto; display: flex; gap: 8px; align-items: center; }
+  .copy-btn {
+    flex: 1; border: none; border-radius: 13px; padding: 12px 14px;
+    background: #1B8755; color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer;
+  }
+  .copy-btn.copied { background: #14532D; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-wrap">
+    <div class="h-top">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="h-crumb" href="../index.html">← Revisão Casa Calma</a>
+        <a class="h-crumb" href="../criativos/index.html">🎬 Nossos 17 Criativos →</a>
+      </div>
+      <span class="h-tag">Inteligência Competitiva · Pré-Teste 1-3-1</span>
+    </div>
+    <h1>Criativos Concorrentes · Massagem Relaxante</h1>
+    <p>Auditoria real na <strong>Biblioteca de Anúncios da Meta (BR)</strong> em <strong>26/12/2026</strong>. Todos os 16 criativos abaixo estão ativos hoje, com mídia reproduzível direto no card, gancho exato de abertura (0–3s) e link oficial da Meta Ad Library.</p>
+  </div>
+</header>
+
+<section class="kpi-wrap">
+  <div class="kpi-card">
+    <div class="kpi-grid">
+      <div><div class="kpi-num">8</div><div class="kpi-lbl">Concorrentes ativos</div></div>
+      <div><div class="kpi-num">16</div><div class="kpi-lbl">Criativos (12 vídeos · 4 img)</div></div>
+      <div><div class="kpi-num warm">81d</div><div class="kpi-lbl">Maior longevidade</div></div>
+      <div><div class="kpi-num">12</div><div class="kpi-lbl">Ativos há 50+ dias</div></div>
+    </div>
+    <div class="kpi-note">
+      <span>📌 Base: Meta Ad Library BR · Status <strong>Ativo</strong> em 26/12/2026</span>
+      <span>🛡️ Regra R-MIN-01: modelar estrutura/gancho, nunca copiar</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-title">Os 3 padrões de gancho mais fortes para o teste 1-3-1 da Casa Calma</div>
+  <div class="patterns-grid">
+    <article class="pat-card">
+      <span class="pat-num">Padrão #1 · Produto na Mão + Trajeto Desenhado</span>
+      <h3>"Folheando o mapa" / Caminho numerado no corpo</h3>
+      <p><strong>Onde domina:</strong> Massagem Ilustrada (60d, 3 variações folheando apostila espiral com dedo nas setas), Toque e Calma (linha 1→2→3→4 sobre os ombros reais) e Tio Mapa (dedo apontando a folha impressa).</p>
+      <div class="pat-model"><strong>Como superar na Casa Calma:</strong> mostrar a carta física/mobile do <em>Baralho do Toque</em> + o <strong>Mini-App Mãos Livres</strong> trocando a carta sozinho (zero tela melada de óleo).</div>
+    </article>
+
+    <article class="pat-card">
+      <span class="pat-num">Padrão #2 · Dor do Toque Mecânico / Travar na Hora H</span>
+      <h3>"Sempre os mesmos 2 movimentos"</h3>
+      <p><strong>Onde domina:</strong> Massagem Ilustrada (60d e 53d: <em>"O cliente percebe quando você domina apenas uma sequência repetitiva"</em>) e Toque e Calma (<em>"Por onde começar nos ombros de quem você ama?"</em>).</p>
+      <div class="pat-model"><strong>Como superar na Casa Calma:</strong> traduzir para a dor real de casa validada no YouTube: <em>"Aperta sempre o mesmo ponto no ombro e em 3 min o polegar já dói?"</em></div>
+    </article>
+
+    <article class="pat-card">
+      <span class="pat-num">Padrão #3 · Close Sensorial ASMR + Preço-Âncora no 0s</span>
+      <h3>Toque hipnótico + preço explícito sem rodeio</h3>
+      <p><strong>Onde domina:</strong> Vitta Massagem (80d/81d: close nas costas com setas tracejadas + selo <em>"Apenas R$ 37,90"</em>), TopCorpus (64d: <em>"Por apenas R$ 27,00"</em> no segundo 0) e Mapas Visuais (57d: <em>"R$ 5,90"</em> gigante).</p>
+      <div class="pat-model"><strong>Como superar na Casa Calma:</strong> abrir com close cinematográfico de toque suave + selo claro a partir de <strong>R$ 12,90</strong> (ou Completo <strong>R$ 27,00</strong>), mantendo 100% compliance White.</div>
+    </article>
+  </div>
+</section>
+
+<nav class="filters-bar" aria-label="Filtros dos criativos">
+  <div class="filters-inner">
+    <div class="pills" id="filter-pills">
+      <button class="pill active" data-filter="all">Todos (16)</button>
+      <button class="pill" data-filter="direto">Diretos · Mapas/Guias em Casa (8)</button>
+      <button class="pill" data-filter="50plus">Longevos 50d+ (12)</button>
+      <button class="pill" data-filter="video">Vídeos (12)</button>
+      <button class="pill" data-filter="image">Estáticos (4)</button>
+      <button class="pill" data-filter="adjacente">Adjacentes / Massoterapia (8)</button>
+      <button class="pill" data-filter="pinned">⭐ Favoritos (<span id="pin-count">0</span>)</button>
+    </div>
+    <div class="sort-row">
+      <span id="shown-label">Mostrando 16 de 16 criativos reais</span>
+      <label>Ordenar:
+        <select class="sort-select" id="sort-select">
+          <option value="days">Mais longevos (dias ativo)</option>
+          <option value="direct">Concorrentes diretos primeiro</option>
+          <option value="recent">Recentes / Novidades primeiro</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="cards-grid" id="cards-grid"></div>
+</main>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()">×</button>
+  <img id="lb-img" src="" alt="Ampliação do criativo"/>
+</div>
+
+<div class="sticky-cta">
+  <div class="sticky-inner">
+    <button class="copy-btn" id="copy-refs">📋 Copiar criativos favoritados pro Mathias / Estrategista</button>
+  </div>
+</div>
+
+<script>
+const ADS = [
+  {
+    id: "1490658939626533",
+    offer: "+300 Técnicas de Massagem Relaxante e Terapêutica Ilustradas",
+    advertiser: "Massagem Ilustrada",
+    category: "direto",
+    categoryLabel: "Direto · Low Ticket",
+    startDate: "27/10/2026",
+    daysActive: 60,
+    scaleNote: "4 vídeos ativos (2 há 60d + 2 há 53d)",
+    mediaType: "video",
+    duration: "46s",
+    poster: "./assets/ilustrada-1490658939626533.jpg",
+    video: "./assets/ilustrada-1490658939626533.mp4",
+    format: "POV Folheando produto impresso + locução + legenda dinâmica",
+    hook: "\"O cliente percebe quando você domina apenas uma sequência repetitiva e quando você realmente entende de massagem corporal.\"",
+    visual: "Mão humana folheando apostila espiral impressa em cima da mesa, dedo apontando o desenho anatômico com setas verdes/vermelhas e os quadros de ritmo/duração. Faixa fixa roxa no topo.",
+    pricePromise: "Básico R$ 10,00 · Completo + 4 bônus R$ 27,90 (downsell pop-up R$ 17,90). Promete +300 técnicas ilustradas em material visual.",
+    model: "Filmar mão real passando páginas/cartas do Baralho do Toque em cima da cama/mesa com legenda dinâmica + faixa de topo limpa; adaptar a dor do \"repetir sempre os mesmos 2 movimentos\" para quem faz massagem no parceiro(a) em casa.",
+    warn: "",
+    lpUrl: "https://massagem-relaxante.pages.dev/massagemrelaxante/",
+    adUrl: "https://www.facebook.com/ads/library/?id=1490658939626533",
+    rawCopy: "Muito prazer, somos o Kit Mais Completo de Massagem Relaxante e Terapêutica Ilustrada 💙✨\nAqui você vai encontrar:\n✅ +300 Técnicas de Massagem Relaxante e Terapêutica Ilustradas\n✅ Material visual, organizado e fácil de consultar\n✅ Manobras prontas para aplicar nos atendimentos e destravar de vez."
+  },
+  {
+    id: "2187421428839137",
+    offer: "+300 Técnicas de Massagem Relaxante e Terapêutica Ilustradas",
+    advertiser: "Massagem Ilustrada",
+    category: "direto",
+    categoryLabel: "Direto · Low Ticket",
+    startDate: "27/10/2026",
+    daysActive: 60,
+    scaleNote: "4 vídeos ativos (mesma leva de 60d)",
+    mediaType: "video",
+    duration: "41s",
+    poster: "./assets/ilustrada-2187421428839137.jpg",
+    video: "./assets/ilustrada-2187421428839137.mp4",
+    format: "POV Folheando produto impresso + preço-âncora no banner",
+    hook: "\"Se você trabalha com massagem relaxante, massoterapia ou estética, dá uma olhada nisso. Reunimos mais de 300 técnicas...\"",
+    visual: "Mesma gravação POV folheando a apostila espiral, mas trocando o gancho falado para chamada direta de público e colocando o preço explícito no banner azul do topo: \"+300 Técnicas... por apenas R$ 10,00\".",
+    pricePromise: "A partir de R$ 10,00 (Básico) / R$ 27,90 (Completo). Prova clássica de teste de gancho + banner usando o mesmo vídeo-base.",
+    model: "Replicar essa disciplina de teste 1-3-1: manter o mesmo vídeo-base forte do Baralho + Mini-App e testar 3 aberturas diferentes (Dor × Chamada Direta × Preço R$ 12,90 no topo).",
+    warn: "",
+    lpUrl: "https://massagem-relaxante.pages.dev/massagemrelaxante/",
+    adUrl: "https://www.facebook.com/ads/library/?id=2187421428839137",
+    rawCopy: "Muito prazer, somos o Kit Mais Completo de Massagem Relaxante e Terapêutica Ilustrada 💙✨ (mesmo texto principal, variando apenas gancho falado e banner com R$ 10,00)."
+  },
+  {
+    id: "1129649103325023",
+    offer: "+300 Técnicas de Massagem Relaxante e Terapêutica Ilustradas",
+    advertiser: "Massagem Ilustrada",
+    category: "direto",
+    categoryLabel: "Direto · Low Ticket",
+    startDate: "03/11/2026",
+    daysActive: 53,
+    scaleNote: "2ª leva vencedora (53d ativo)",
+    mediaType: "video",
+    duration: "48s",
+    poster: "./assets/ilustrada-1129649103325023.jpg",
+    video: "./assets/ilustrada-1129649103325023.mp4",
+    format: "B-roll viral sensorial (mãos nas costas/pescoço) + locução",
+    hook: "\"O cliente nota nos primeiros 10 minutos se você decorou um protocolo básico ou se realmente tem segurança nas mãos.\"",
+    visual: "Abre com close real de mãos deslizando com óleo sobre ombros e costas sob iluminação quente de spa (alta retenção visual), seguido pela exibição do guia ilustrado. Banner amarelo no topo.",
+    pricePromise: "Básico R$ 10,00 · Completo R$ 27,90.",
+    model: "Validar nossa Leva 3 (B-roll sensorial sem rosto + luz quente de quarto/casa): abrir com mãos reais deslizando nos ombros nos 0–3s e cortar para a carta do Baralho do Toque + Mini-App no celular.",
+    warn: "",
+    lpUrl: "https://massagem-relaxante.pages.dev/massagemrelaxante/",
+    adUrl: "https://www.facebook.com/ads/library/?id=1129649103325023",
+    rawCopy: "Muito prazer, somos o Kit Mais Completo de Massagem Relaxante e Terapêutica Ilustrada 💙✨ — variação de abertura com vídeo real de massagem nas costas."
+  },
+  {
+    id: "1696809705482036",
+    offer: "+300 Técnicas de Massagem Relaxante e Terapêutica Ilustradas",
+    advertiser: "Massagem Ilustrada",
+    category: "direto",
+    categoryLabel: "Direto · Low Ticket",
+    startDate: "03/11/2026",
+    daysActive: 53,
+    scaleNote: "2ª leva vencedora (53d ativo)",
+    mediaType: "video",
+    duration: "46s",
+    poster: "./assets/ilustrada-1696809705482036.jpg",
+    video: "./assets/ilustrada-1696809705482036.mp4",
+    format: "POV Folheando apostila + gancho de cansaço nos braços",
+    hook: "\"Quem deita na sua maca sente de imediato se o toque é mecânico ou se você domina a musculatura. Fazer a mesma sequência... cansa os seus braços à toa.\"",
+    visual: "Mesma cena POV folheando a apostila impressa, com destaque na dor física de quem aplica (braços cansados à toa) + banner verde no topo.",
+    pricePromise: "Básico R$ 10,00 · Completo R$ 27,90.",
+    model: "Confirma que a dor física de quem faz a massagem (polegares/braços cansados) converte em escala há 53+ dias — exatamente o nosso diferencial \"Zero Dor no Polegar\" no Baralho do Toque.",
+    warn: "",
+    lpUrl: "https://massagem-relaxante.pages.dev/massagemrelaxante/",
+    adUrl: "https://www.facebook.com/ads/library/?id=1696809705482036",
+    rawCopy: "Muito prazer, somos o Kit Mais Completo de Massagem Relaxante e Terapêutica Ilustrada 💙✨ — variação focada em toque mecânico e cansaço nos braços."
+  },
+  {
+    id: "1809213977076630",
+    offer: "100 Mapas Visuais para Massagem Relaxante",
+    advertiser: "Mapas Visuais & ilustrados",
+    category: "direto",
+    categoryLabel: "Direto · Benchmark Original",
+    startDate: "30/10/2026",
+    daysActive: 57,
+    scaleNote: "3 estáticos ativos (anunciante com ~850 ads em várias verticais)",
+    mediaType: "image",
+    duration: "Estático 4:5",
+    poster: "./assets/mapas-1809213977076630.jpg",
+    video: "",
+    format: "Estático vitrine 3D + páginas abertas + preço gigante",
+    hook: "\"100 MAPAS DE MASSAGEM — Material digital em PDF · POR APENAS R$ 5,90 · QUERO MEU GUIA\"",
+    visual: "Fundo claro bege limpo, livro 3D preto/dourado ao lado de 3 páginas ilustradas abertas (Preparação do Ambiente, Movimentos Principais, Sequência de Massagem) + preço dourado gigante e botão verde.",
+    pricePromise: "Básico R$ 5,90 (50 mapas) · Completo R$ 19,90 (+3 bônus) · Exit-intent R$ 9,90 (Wiapy).",
+    model: "Testar 1 estático limpo de controle na nossa esteira mostrando o leque real das Cartas do Baralho do Toque + tela do Mini-App Mãos Livres com oferta direta (R$ 12,90 / R$ 27,00).",
+    warn: "",
+    lpUrl: "https://mapas-massagem.pages.dev/",
+    adUrl: "https://www.facebook.com/ads/library/?id=1809213977076630",
+    rawCopy: "MAPAS-MASSAGEM.PAGES.DEV · ⭐⭐⭐⭐ 9.8/10 · 100 mapas visuais para acompanhar cada movimento da massagem relaxante. Completo com 3 bônus por R$ 19,90. Básico por R$ 5,90."
+  },
+  {
+    id: "1744127189993483",
+    offer: "100 Mapas Visuais para Massagem Relaxante",
+    advertiser: "Mapas Visuais & ilustrados",
+    category: "direto",
+    categoryLabel: "Direto · Benchmark Original",
+    startDate: "30/10/2026",
+    daysActive: 57,
+    scaleNote: "3 estáticos ativos (variação de preço no topo)",
+    mediaType: "image",
+    duration: "Estático 4:5",
+    poster: "./assets/mapas-1744127189993483.jpg",
+    video: "",
+    format: "Estático choque de preço no topo + mockup aberto",
+    hook: "\"R$ 5,90 — MASSAGEM PASSO A PASSO · 100 mapas visuais em PDF · ACESSE O GUIA >\"",
+    visual: "Inverte a hierarquia do criativo anterior: coloca \"R$ 5,90\" gigantesco no topo para parar o scroll por preço antes mesmo de mostrar o mockup e as 3 folhas ilustradas.",
+    pricePromise: "Básico R$ 5,90 · Completo R$ 19,90 (Wiapy).",
+    model: "Ótima variação de estático direto para remarketing ou público frio curioso: testar versão \"A partir de R$ 12,90 · Baralho do Toque\" com as cartas reais em destaque.",
+    warn: "",
+    lpUrl: "https://mapas-massagem.pages.dev/",
+    adUrl: "https://www.facebook.com/ads/library/?id=1744127189993483",
+    rawCopy: "MAPAS-MASSAGEM.PAGES.DEV · ⭐⭐⭐⭐ 9.8/10 · 100 mapas visuais para acompanhar cada movimento da massagem relaxante. Completo com 3 bônus por R$ 19,90. Básico por R$ 5,90."
+  },
+  {
+    id: "3664426843725011",
+    offer: "100 Mapas Visuais para Massagem Relaxante",
+    advertiser: "Mapas Visuais & ilustrados",
+    category: "direto",
+    categoryLabel: "Direto · Baixa Impressão (Aprendizado)",
+    startDate: "30/10/2026",
+    daysActive: 57,
+    scaleNote: "Marcado pela Meta como 100–999 impressões (perdeu p/ os outros 2)",
+    mediaType: "image",
+    duration: "Estático 4:5",
+    poster: "./assets/mapas-3664426843725011.jpg",
+    video: "",
+    format: "Estático headline de mecanismo + rodapé escuro",
+    hook: "\"OLHE O MAPA. SIGA AS SETAS. — 100 mapas de massagem em PDF · R$ 5,90\"",
+    visual: "Mesmo mockup, mas troca o nome explícito do produto no topo pela frase curta \"Olhe o mapa. Siga as setas.\" e joga o preço para uma barra marrom escura no rodapé.",
+    pricePromise: "Básico R$ 5,90 · Completo R$ 19,90.",
+    model: "Lição de ouro do próprio teste A/B do concorrente: no estático de feed, clareza imediata do produto + preço no topo venceu a frase criativa abstrata em entrega da Meta.",
+    warn: "",
+    lpUrl: "https://mapas-massagem.pages.dev/",
+    adUrl: "https://www.facebook.com/ads/library/?id=3664426843725011",
+    rawCopy: "MAPAS-MASSAGEM.PAGES.DEV · ⭐⭐⭐⭐ 9.8/10 · 100 mapas visuais para acompanhar cada movimento da massagem relaxante. Completo com 3 bônus por R$ 19,90. Básico por R$ 5,90."
+  },
+  {
+    id: "1684571170115711",
+    offer: "Mãos que Relaxam · 150 Mapas de Massagem Relaxante",
+    advertiser: "Toque e Calma (pág. Frau Anna Mathe)",
+    category: "direto",
+    categoryLabel: "Direto · Recém-lançado (Público Casa/Casal)",
+    startDate: "20/12/2026",
+    daysActive: 6,
+    scaleNote: "1 vídeo ativo (teste novo direto no nosso posicionamento exato!)",
+    mediaType: "video",
+    duration: "26s",
+    poster: "./assets/toqueecalma-1684571170115711.jpg",
+    video: "./assets/toqueecalma-1684571170115711.mp4",
+    format: "Demonstração animada sobre costas reais + transição para a folha do mapa",
+    hook: "\"Por onde começar nos ombros de quem você ama? O caminho já vem desenhado. Cada mapa mostra onde pôr as mãos e com quanta força.\"",
+    visual: "Costas reais vistas de cima; mãos entram e desenham sobre a pele uma linha numerada (1 → 2 → 3 → 4) dos ombros, cortando direto para a folha real do mapa (Força 3 de 5 · Ritmo · Repita 3x).",
+    pricePromise: "Só os 150 mapas R$ 17,90 · Plano Completo (+5 bônus / 75 folhas extras) R$ 27,90. Usa UTMify e discurso \"Abre a folha, olha, faz\".",
+    model: "MUITO FORTE para modelar no nosso teste 1-3-1: sobreposição limpa de trajeto numerado sobre ombros reais em casa + corte para a Carta do Baralho do Toque e o Player Mãos Livres com cronômetro.",
+    warn: "Atenção: ainda tem apenas 6 dias ativos (não validou escala de 20d+), mas é o criativo mais próximo do nosso público de casa/casal.",
+    lpUrl: "https://toqueecalma.vercel.app/",
+    adUrl: "https://www.facebook.com/ads/library/?id=1684571170115711",
+    rawCopy: "Quer fazer uma massagem relaxante em quem mora com você, mas não sabe por onde começar? São 150 mapas de massagem relaxante. Cada folha mostra onde pôr as mãos, para onde ir e com quanta força... Sem curso longo em vídeo. Abre a folha, olha, faz."
+  },
+  {
+    id: "1414640084162545",
+    offer: "Manual Ilustrado para Alívio da Dor com Massagem",
+    advertiser: "Massagem TopCorpus",
+    category: "adjacente",
+    categoryLabel: "Escala 25+ ads · Manual Ilustrado",
+    startDate: "23/10/2026",
+    daysActive: 64,
+    scaleNote: "Maior escalador de manual ilustrado (25+ vídeos ativos na conta!)",
+    mediaType: "video",
+    duration: "30s",
+    poster: "./assets/topcorpus-1414640084162545.jpg",
+    video: "./assets/topcorpus-1414640084162545.mp4",
+    format: "UGC / Expert falando pra câmera segurando a apostila física",
+    hook: "\"Por apenas R$ 27,00, adquira o seu Manual da Dor pra poder ajudar alguém da sua família próximo a você ou fazer disso a sua profissão.\"",
+    visual: "Especialista sorrindo em jaleco segurando a apostila impressa encadernada em espiral bem perto da câmera, anunciando o preço R$ 27,00 logo no segundo 0 e empilhando 4 presentes/bônus.",
+    pricePromise: "R$ 27,00 (manual + 4 bônus: videoaulas, mapa de reflexologia, drenagem linfática e suporte). 64 dias ininterruptos!",
+    model: "Excelente estrutura para criativo UGC direto (15–30s): segurar o Baralho do Toque / celular com Mini-App na mão, falar o preço R$ 27,00 logo na abertura e destacar \"para fazer em quem você ama em casa\".",
+    warn: "Compliance White: NÃO prometer \"cura/alívio clínico de dor\" — na Casa Calma manter 100% foco em relaxamento, bem-estar e alívio de tensão cotidiana.",
+    lpUrl: "",
+    adUrl: "https://www.facebook.com/ads/library/?id=1414640084162545",
+    rawCopy: "📘 Mais de 70 aplicações ilustradas para você aliviar a dor da sua cliente! O Manual Ilustrado mostra, região por região, onde tocar, qual pressão usar e quando não massagear. Garanta o seu e receba 4 bônus incríveis."
+  },
+  {
+    id: "1596991342440525",
+    offer: "Manual Ilustrado para Alívio da Dor com Massagem",
+    advertiser: "Massagem TopCorpus",
+    category: "adjacente",
+    categoryLabel: "Escala · 2 anúncios ativos iguais",
+    startDate: "26/10/2026",
+    daysActive: 61,
+    scaleNote: "Duplicado em 2 anúncios ativos há 61 dias",
+    mediaType: "video",
+    duration: "1m40s",
+    poster: "./assets/topcorpus-1596991342440525.jpg",
+    video: "./assets/topcorpus-1596991342440525.mp4",
+    format: "Demonstração prática real de manobra + reação sensorial",
+    hook: "\"Segurei a mão dela assim e olha a reação, que delícia! Você vai ver como é gostoso receber essa manobra...\"",
+    visual: "Abre em close fechado das mãos executando o alongamento na palma da mão com legenda central \"MASSAGEM QUE ALIVIA TENSÃO NAS MÃOS\", entregando valor real antes do pitch.",
+    pricePromise: "R$ 27,00 (Manual Ilustrado + 4 bônus).",
+    model: "Formato \"Micro-aula de 1 manobra que dá vontade de testar hoje à noite\": ensinar 1 movimento simples de ombros ou pés em 10s e chamar para as 100 cartas completas da Casa Calma.",
+    warn: "",
+    lpUrl: "",
+    adUrl: "https://www.facebook.com/ads/library/?id=1596991342440525",
+    rawCopy: "📘 Mais de 70 aplicações ilustradas para você aliviar a dor da sua cliente! (mesma copy principal, criativo longo estilo conteúdo/mini-aula)."
+  },
+  {
+    id: "1032003163249079",
+    offer: "Manual Ilustrado para Alívio da Dor com Massagem",
+    advertiser: "Massagem TopCorpus",
+    category: "adjacente",
+    categoryLabel: "Escala · Gancho Contraintuitivo",
+    startDate: "29/10/2026",
+    daysActive: 58,
+    scaleNote: "58 dias ativo (série de ganchos por região do corpo)",
+    mediaType: "video",
+    duration: "1m46s",
+    poster: "./assets/topcorpus-1032003163249079.jpg",
+    video: "./assets/topcorpus-1032003163249079.mp4",
+    format: "Gancho contraintuitivo com marcação visual no pé",
+    hook: "\"Dor no ciático: comece por esse ponto no pé primeiro! Mas como assim ponto no pé se a dor está nas costas?\"",
+    visual: "Caneta desenhando um ponto exato no pé em close extremo (pattern interrupt visual instantâneo) + corte dinâmico quebrando objeção.",
+    pricePromise: "R$ 27,00 (Manual Ilustrado + 4 bônus).",
+    model: "Modelar a mecânica de pattern interrupt contraintuitivo no 100% White: \"Tensão no pescoço? Não comece apertando o pescoço! Olha a ordem certa nas costas primeiro\" (dor real validada nos comentários do YouTube!).",
+    warn: "Compliance White: NÃO usar \"dor no ciático\" ou termos clínicos/patologias nos nossos anúncios.",
+    lpUrl: "",
+    adUrl: "https://www.facebook.com/ads/library/?id=1032003163249079",
+    rawCopy: "📘 Mais de 70 aplicações ilustradas para você aliviar a dor da sua cliente! (gancho contraintuitivo de ponto no pé)."
+  },
+  {
+    id: "1604117661491262",
+    offer: "Curso Completo de Massoterapia (Low Ticket)",
+    advertiser: "Vitta Massagem",
+    category: "adjacente",
+    categoryLabel: "Longevidade #1 (81 dias)",
+    startDate: "06/10/2026",
+    daysActive: 81,
+    scaleNote: "4 anúncios ativos desde out/2026 (81d, 80d e 70d)",
+    mediaType: "image",
+    duration: "Estático 1:1",
+    poster: "./assets/vitta-1604117661491262.jpg",
+    video: "",
+    format: "Estático minimalista fundo branco + foto real + preço verde",
+    hook: "\"CURSO COMPLETO DE MASSOTERAPIA — POR APENAS R$ 37,90\"",
+    visual: "Zero poluição visual: fundo 100% branco, foto circular real de massagem relaxante nos ombros e preço verde em destaque absoluto.",
+    pricePromise: "R$ 37,90 pagamento único.",
+    model: "Comprova que simplicidade extrema no feed ainda vence fadiga de design complexo. Vale testar 1 estático ultra-limpo da Casa Calma só com foto/baralho + preço claro.",
+    warn: "",
+    lpUrl: "",
+    adUrl: "https://www.facebook.com/ads/library/?id=1604117661491262",
+    rawCopy: "Curso Completo de Massoterapia – Tudo que Você Precisa para se Tornar um Profissional de Sucesso por Apenas R$37,90!"
+  },
+  {
+    id: "28205986495750001",
+    offer: "Curso Completo de Massoterapia (Low Ticket)",
+    advertiser: "Vitta Massagem",
+    category: "adjacente",
+    categoryLabel: "Longevidade #2 (80 dias)",
+    startDate: "07/10/2026",
+    daysActive: 80,
+    scaleNote: "2 variações de vídeo ativas (80d e 70d)",
+    mediaType: "video",
+    duration: "24s",
+    poster: "./assets/vitta-28205986495750001.jpg",
+    video: "./assets/vitta-28205986495750001.mp4",
+    format: "B-roll satisfatório com setas tracejadas + batida musical (sem fala)",
+    hook: "Visual puro (0–3s): mãos deslizando nas costas com óleo + setas brancas tracejadas mostrando a direção exata + selo redondo fixo \"Apenas R$ 37,90\".",
+    visual: "Vídeo quadrado/vertical super simples sem locução, só trilha rítmica e setas animadas sobre o movimento real dos polegares/mãos nas costas.",
+    pricePromise: "R$ 37,90.",
+    model: "OURO PURO para criativo rápido e barato de produzir: B-roll real de massagem em casa com setas tracejadas animadas em GSAP/HyperFrames + badge \"A partir de R$ 12,90\" — funciona até no mudo!",
+    warn: "",
+    lpUrl: "",
+    adUrl: "https://www.facebook.com/ads/library/?id=28205986495750001",
+    rawCopy: "Descubra o Curso Completo de Massoterapia que Transformará sua Carreira! Clique no botão escrito \"Saiba Mais\" para garantir sua vaga!"
+  },
+  {
+    id: "29829010743370214",
+    offer: "Comb Massage · Protocolo de Head Massage",
+    advertiser: "Adriano Ponte",
+    category: "adjacente",
+    categoryLabel: "Adjacente · Lovable Low Ticket",
+    startDate: "19/11/2026",
+    daysActive: 37,
+    scaleNote: "1 vídeo ativo há 37 dias ininterruptos",
+    mediaType: "video",
+    duration: "33s",
+    poster: "./assets/adriano-29829010743370214.jpg",
+    video: "./assets/adriano-29829010743370214.mp4",
+    format: "ASMR sensorial (close no couro cabeludo) + narração limpa",
+    hook: "\"Não é apenas uma massagem na cabeça, é uma verdadeira liberação craniana...\"",
+    visual: "Close extremo satisfatório de pentes de madeira deslizando no cabelo/couro cabeludo (efeito hipnótico de arrepio nos 0–3s) + tarjas de benefícios na tela.",
+    pricePromise: "Acesso vitalício a partir de R$ 25,90–R$ 87,90 (LP Lovable).",
+    model: "Modelar a técnica de \"rebatismo do mecanismo\" na abertura: \"Não é só ficar apertando o ombro — é um ritual guiado de 15 minutos em casa\" com close sensorial de cabeça/nuca.",
+    warn: "Compliance White: concorrente menciona \"alívio imediato para ansiedade\" — NÃO usar ansiedade/depressão nos criativos da Casa Calma.",
+    lpUrl: "https://combmassageart.lovable.app/",
+    adUrl: "https://www.facebook.com/ads/library/?id=29829010743370214",
+    rawCopy: "Um protocolo de Head Massage fácil de aplicar, que se adapta ao que você já pratica: relaxante, reflexologia ou outras terapias. 🌿 Agregue valor às suas sessões com um investimento acessível."
+  },
+  {
+    id: "1725201139190173",
+    offer: "Catálogo Massagem Premium (Editável Canva)",
+    advertiser: "Eu sou a Nat",
+    category: "adjacente",
+    categoryLabel: "Adjacente · Operação Veterana (247d)",
+    startDate: "29/11/2026",
+    daysActive: 27,
+    scaleNote: "Operação com ~29 ads ativos em 4 verticais irmãs (Estética/Massagem/Nail)",
+    mediaType: "video",
+    duration: "54s",
+    poster: "./assets/nat-1725201139190173.jpg",
+    video: "./assets/nat-1725201139190173.mp4",
+    format: "Rotina UGC + cena realista de WhatsApp + demonstração do produto",
+    hook: "\"Massoterapeuta, a cliente pergunta quais massagens você faz e você começa a digitar uma por uma... e no final vem o 'vou ver e te aviso'?\"",
+    visual: "Abre com profissional sentada na maca digitando no celular, corta no segundo 7 para um mockup limpo de conversa de WhatsApp e depois mostra o produto aberto no celular.",
+    pricePromise: "R$ 10,00 / R$ 27,90 (LP própria).",
+    model: "Referência de ouro para o estilo ROTINA + print de WhatsApp: podemos adaptar para o casal (\"Quando você promete fazer uma massagem hoje à noite e no final trava sem saber o que fazer\") cortando para o Mini-App no celular.",
+    warn: "",
+    lpUrl: "https://massagem.eusounat.com.br/catalogo/",
+    adUrl: "https://www.facebook.com/ads/library/?id=1725201139190173",
+    rawCopy: "Massoterapeuta, a cliente pergunta quais massagens você faz e você digita uma por uma? Relaxante, drenagem, pedras quentes… e no final vem o \"vou ver e te aviso\". 😅"
+  },
+  {
+    id: "2368011463995563",
+    offer: "100 Mapas Visuais · Massagem Facial em Casa",
+    advertiser: "Tio Mapa",
+    category: "adjacente",
+    categoryLabel: "Adjacente · Mesmo Formato 100 Mapas",
+    startDate: "16/12/2026",
+    daysActive: 10,
+    scaleNote: "1 vídeo ativo (teste recente da estrutura 100 Mapas Visuais)",
+    mediaType: "video",
+    duration: "1m04s",
+    poster: "./assets/tiomapa-2368011463995563.jpg",
+    video: "./assets/tiomapa-2368011463995563.mp4",
+    format: "Tela dividida de dor cotidiana → POV dedo na folha impressa",
+    hook: "\"Você viu todo mundo usando, comprou, passou duas vezes e largou porque não sabia nem como segurar essa pedra. Olha esse mapa...\"",
+    visual: "0–5s: mosaico de rosto com setas brancas + cena real de frustração; 6s+: corta direto para dedo humano apontando os passos 1-2-3-4 na ficha impressa (\"Ficha Rápida · Tempo · Pressão · Cuidado\").",
+    pricePromise: "R$ 19,90 (Básico) / R$ 39,90 (Completo) — LP Lovable.",
+    model: "Gancho de identificação imediata aplicável à Casa Calma: \"Você já tentou ver vídeo de 40 minutos no YouTube pra fazer massagem e desistiu no meio com a mão cheia de creme? Olha essas cartas...\"",
+    warn: "Ativo há 10 dias (ainda em validação, não atingiu 20d+).",
+    lpUrl: "https://massagemfacialvisual.lovable.app/",
+    adUrl: "https://www.facebook.com/ads/library/?id=2368011463995563",
+    rawCopy: "100 Mapas Visuais prontos para cuidar do que mais incomoda no seu rosto, direto de casa, e consultar sempre que precisar."
+  }
+];
+
+const PIN_KEY = "ltw_casa_calma_concorrentes_pins_v1";
+let currentFilter = "all";
+let currentSort = "days";
+
+function loadPins() {
+  try { return new Set(JSON.parse(localStorage.getItem(PIN_KEY) || "[]")); } catch (_) { return new Set(); }
+}
+function savePins(set) {
+  try { localStorage.setItem(PIN_KEY, JSON.stringify(Array.from(set))); } catch (_) {}
+}
+function esc(s) {
+  return (s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function openLightbox(src) {
+  document.getElementById("lb-img").src = src;
+  document.getElementById("lightbox").classList.add("open");
+}
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+}
+
+function render() {
+  const pins = loadPins();
+  document.getElementById("pin-count").textContent = pins.size;
+
+  let list = ADS.filter(ad => {
+    if (currentFilter === "direto") return ad.category === "direto";
+    if (currentFilter === "adjacente") return ad.category === "adjacente";
+    if (currentFilter === "50plus") return ad.daysActive >= 50;
+    if (currentFilter === "video") return ad.mediaType === "video";
+    if (currentFilter === "image") return ad.mediaType === "image";
+    if (currentFilter === "pinned") return pins.has(ad.id);
+    return true;
+  });
+
+  if (currentSort === "days") {
+    list.sort((a, b) => b.daysActive - a.daysActive);
+  } else if (currentSort === "direct") {
+    list.sort((a, b) => (a.category === b.category ? b.daysActive - a.daysActive : (a.category === "direto" ? -1 : 1)));
+  } else if (currentSort === "recent") {
+    list.sort((a, b) => a.daysActive - b.daysActive);
+  }
+
+  document.getElementById("shown-label").textContent = `Mostrando ${list.length} de ${ADS.length} criativos reais`;
+
+  const grid = document.getElementById("cards-grid");
+  if (!list.length) {
+    grid.innerHTML = `<div class="pat-card" style="grid-column:1/-1;text-align:center;padding:28px;">Nenhum criativo neste filtro ainda. Toque em <strong>⭐ Favoritar</strong> nos cards que quiser levar para o teste 1-3-1.</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(ad => {
+    const isPinned = pins.has(ad.id);
+    const hotCls = ad.daysActive >= 50 ? "hot" : "";
+    const catCls = ad.category === "direto" ? "b-direct" : "b-adj";
+    const mediaHtml = ad.mediaType === "video"
+      ? `<video controls playsinline preload="none" poster="${ad.poster}" src="${ad.video}"></video><span class="media-tag">🎬 Vídeo · ${esc(ad.duration)}</span>`
+      : `<img src="${ad.poster}" alt="${esc(ad.offer)}" loading="lazy" onclick="openLightbox('${ad.poster}')"/><span class="media-tag">🖼️ ${esc(ad.duration)} · Toque p/ ampliar</span>`;
+
+    return `
+      <article class="ad-card ${isPinned ? "pinned" : ""}">
+        <div class="ad-top">
+          <div class="ad-badges">
+            <span class="badge b-days ${hotCls}">🔥 ${ad.daysActive}d ativo · desde ${esc(ad.startDate)}</span>
+            <span class="badge ${catCls}">${esc(ad.categoryLabel)}</span>
+            <span class="badge b-fmt">${ad.mediaType === "video" ? "Vídeo" : "Estático"}</span>
+          </div>
+          <h2 class="ad-title">${esc(ad.offer)}</h2>
+          <div class="ad-adv">Anunciante: <strong>${esc(ad.advertiser)}</strong> · ${esc(ad.scaleNote)}</div>
+        </div>
+
+        <div class="media-box">${mediaHtml}</div>
+
+        <div class="ad-body">
+          <div class="info-block">
+            <div class="info-lbl">🎯 Gancho de abertura (0–3s)</div>
+            <p class="info-val"><strong>${esc(ad.hook)}</strong></p>
+          </div>
+
+          <div class="info-block">
+            <div class="info-lbl">🎞️ Formato & Visual observado</div>
+            <p class="info-val"><strong>${esc(ad.format)}.</strong> ${esc(ad.visual)}</p>
+          </div>
+
+          <div class="info-block">
+            <div class="info-lbl">💰 Promessa & Preço</div>
+            <p class="info-val">${esc(ad.pricePromise)}</p>
+          </div>
+
+          <div class="model-box">
+            <div class="info-lbl">✅ O que modelar na Casa Calma (sem copiar)</div>
+            <p class="info-val">${esc(ad.model)}</p>
+          </div>
+
+          ${ad.warn ? `<div class="warn-box">⚠️ ${esc(ad.warn)}</div>` : ""}
+
+          <details class="copy-det">
+            <summary>📝 Ver texto principal do anúncio</summary>
+            <div class="raw-copy">${esc(ad.rawCopy)}</div>
+          </details>
+
+          <div class="ad-actions">
+            <a class="btn-meta" href="${ad.adUrl}" target="_blank" rel="noopener">🔎 Abrir na Meta Ad Library (ID ${ad.id}) ↗</a>
+            <div class="btn-row">
+              <button class="btn-sec btn-pin ${isPinned ? "active" : ""}" data-pin="${ad.id}">${isPinned ? "⭐ Favoritado" : "☆ Favoritar ref."}</button>
+              ${ad.lpUrl ? `<a class="btn-sec" href="${ad.lpUrl}" target="_blank" rel="noopener">🌐 Abrir LP ↗</a>` : `<span class="btn-sec" style="opacity:.55;cursor:default;">LP indisponível</span>`}
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  grid.querySelectorAll("[data-pin]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.pin;
+      const p = loadPins();
+      if (p.has(id)) p.delete(id); else p.add(id);
+      savePins(p);
+      render();
+    };
+  });
+}
+
+document.querySelectorAll("#filter-pills .pill").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#filter-pills .pill").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active");
+    currentFilter = btn.dataset.filter;
+    render();
+  };
+});
+
+document.getElementById("sort-select").onchange = (e) => {
+  currentSort = e.target.value;
+  render();
+};
+
+document.getElementById("copy-refs").onclick = (e) => {
+  const pins = loadPins();
+  const chosen = pins.size ? ADS.filter(a => pins.has(a.id)) : ADS.filter(a => a.category === "direto").slice(0, 5);
+  const header = pins.size
+    ? `REFERÊNCIAS CONCORRENTES FAVORITADAS · CASA CALMA (${chosen.length})`
+    : `TOP 5 REFERÊNCIAS DIRETAS · CASA CALMA (nenhum favorito marcado ainda)`;
+  const txt = [
+    header,
+    `Painel: https://squad-mathias-revisao.vercel.app/casa-calma/concorrentes-criativos/`,
+    ``,
+    ...chosen.map(a => `- [${a.daysActive}d | ${a.advertiser}] ${a.format} — Gancho: ${a.hook} | Ad Library: ${a.adUrl}`)
+  ].join("\n");
+  const btn = e.currentTarget;
+  const ok = () => {
+    const orig = btn.textContent;
+    btn.textContent = "✅ Referências copiadas! Cole no chat pro Mathias";
+    btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 2600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(ok).catch(() => alert(txt));
+  } else {
+    alert(txt);
+  }
+};
+
+render();
+</script>
+</body>
+</html>
