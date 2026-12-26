@@ -1,0 +1,122 @@
+<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex, nofollow"><title>Central de revisão</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:20px;max-width:1100px;background:#f4f3ee;color:#193c36;font:16px/1.5 system-ui}h1,h2,p{margin:0 0 12px}h1,h2{font:normal 36px Georgia;letter-spacing:-1px}h2{font-size:28px}small{color:#536863}button,input,select,textarea,a{font:inherit;color:inherit;border:1px solid #ced8d3;background:white;border-radius:12px;padding:11px;max-width:100%;min-height:46px}button,a,select{cursor:pointer}button:active{transform:scale(.98)}button:first-of-type,a{background:#174d41;color:white;text-decoration:none}section,form{background:white;border-radius:22px;padding:22px}form{margin:18vh auto;max-width:390px}input,textarea,video,audio{width:100%;margin:8px 0}video{max-height:44vh;background:#122421;border-radius:14px}header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}header{justify-content:space-between}main{display:grid;grid-template-columns:34% 1fr;gap:20px}aside{max-height:75vh;overflow:auto}aside button{display:block;text-align:left;width:100%;margin-bottom:6px}aside button:first-of-type{background:white;color:inherit}aside button[aria-current=true]{background:#d5e8dc;border-color:#387368;color:#173e33}section,aside{min-width:0;overflow-wrap:anywhere}article{border-top:1px solid #ddd;padding:12px 0;white-space:pre-wrap}output{color:#853913}a{display:inline-block} @media(max-width:700px){body{padding:14px}main{display:block}aside{max-height:175px;margin-bottom:14px}section{padding:16px}h1{font-size:29px}}
+button:disabled{opacity:.55;cursor:default}
+body.batch aside{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:none;align-content:start}
+.batch aside strong{grid-column:1/-1;font-size:14px}
+.batch aside button{padding:6px;margin:0;text-align:center;font-size:14px}
+.batch aside button[aria-current=true]{box-shadow:inset 0 0 0 2px #174d41}
+.batch h1{font-size:24px}
+.batch section{margin-top:10px}
+.batch #meta{display:block;line-height:1.4}
+</style>
+<header><h1>Central de revisão</h1><a href="/casa-calma/">Central</a></header>
+<nav><select aria-label=Oferta id=offer></select><select aria-label=Área id=area></select><select aria-label=Estado id=statusFilter></select><small id=count></small></nav>
+<button id=report>Copiar pareceres do lote</button> <small id=notice role=status></small><p>Salvos só neste navegador. Cole os pareceres no chat para compartilhar.</p><textarea id=manual readonly hidden></textarea><main><aside></aside><section></section></main>
+<script>
+const $=s=>document.querySelector(s), panel=$('section'),list=$('aside')
+const base='/lote/casa-calma/estudo9',batch=true
+const storageKey='central:'+base+':pareceres'
+const readNotes=()=>{try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch{return []}}
+const record=p=>readNotes().find(x=>x.id===p.id&&x.v===p.version)
+function save(p,h){
+ try{
+ const next=[{...h,id:p.id,v:p.version},...readNotes().filter(x=>x.id!==p.id||x.v!==p.version)]
+ localStorage.setItem(storageKey,JSON.stringify(next));historyRows=next
+ return true
+ }catch{$('output').value='Armazenamento indisponível. O comentário não foi salvo.';return false}
+}
+$('#report').onclick=async()=>{
+ const value=['Casa Calma · Lote estudo9',...latest.map(p=>{
+ const h=record(p)
+ return p.code+' · V'+p.version+' · '+(h?.state||'Pendente')+(h?.seconds!=null?' · '+h.seconds.toFixed(1)+' s':'')+(h?.note?' | '+h.note:'')
+ })].join('\n')
+ const box=$('#manual')
+ try{await navigator.clipboard.writeText(value);box.hidden=true;$('#notice').textContent='Pareceres copiados.'}
+ catch{box.hidden=false;box.value=value;box.select();$('#notice').textContent='Selecione e copie o texto abaixo.'}
+}
+if(batch){
+ document.body.classList.add('batch')
+ document.title=$('h1').textContent='Casa Calma · Estudo 9'
+ offer.hidden=area.hidden=statusFilter.hidden=true
+}
+let pieces,historyRows,latest
+const rows=p=>historyRows.filter(h=>h.id===p.id&&h.v===p.version)
+const state=p=>rows(p)[0]?.state||'Pendente'
+const options=(el,arr)=>el.replaceChildren(...arr.map(x=>new Option(x,x)))
+async function load(){
+pieces=[{"file": "casa-calma/estudo9/previas/CC-01A.mp4", "id": "cc-01a", "title": "CC-01A \u00b7 Estudo sem \u00e1udio", "code": "CC-01A", "version": 1, "sha256": "c6b438e0e880eefa475ded93bd7db1df9aed22bc901888fad42482a6ff009ec7", "bytes": 2455079}, {"file": "casa-calma/estudo9/previas/CC-01B.mp4", "id": "cc-01b", "title": "CC-01B \u00b7 Estudo sem \u00e1udio", "code": "CC-01B", "version": 1, "sha256": "d2ff1d62e43bcb235fa48be81d88765056ce7ede95223902a72cc0a343bf6253", "bytes": 2525499}, {"file": "casa-calma/estudo9/previas/CC-01C.mp4", "id": "cc-01c", "title": "CC-01C \u00b7 Estudo sem \u00e1udio", "code": "CC-01C", "version": 1, "sha256": "458f78ed40c1d91e1cf140adcb2d7fd37a2f42834eb64c02d6f27c87895d9433", "bytes": 2520504}, {"file": "casa-calma/estudo9/previas/CC-02A.mp4", "id": "cc-02a", "title": "CC-02A \u00b7 Estudo sem \u00e1udio", "code": "CC-02A", "version": 1, "sha256": "5d68cf9c47c467f953363e238c7d9985b33c36f179150420d536952c02435b4d", "bytes": 2698136}, {"file": "casa-calma/estudo9/previas/CC-02B.mp4", "id": "cc-02b", "title": "CC-02B \u00b7 Estudo sem \u00e1udio", "code": "CC-02B", "version": 1, "sha256": "1fef2e85a070a59ecfe84f8c0ddfb791a1474d2ad94dd733854d23a67d7df365", "bytes": 2763448}, {"file": "casa-calma/estudo9/previas/CC-02C.mp4", "id": "cc-02c", "title": "CC-02C \u00b7 Estudo sem \u00e1udio", "code": "CC-02C", "version": 1, "sha256": "9950f990ceb7a74a89936e7a99e8660e4f58dd392fc42c087ea871732c00e5ba", "bytes": 2751248}, {"file": "casa-calma/estudo9/previas/CC-03A.mp4", "id": "cc-03a", "title": "CC-03A \u00b7 Estudo sem \u00e1udio", "code": "CC-03A", "version": 1, "sha256": "ff344e1baf9fbca89ca8fcbdb2aa11a70b571d9e3a3b9e0d8471775e7df743f5", "bytes": 2373950}, {"file": "casa-calma/estudo9/previas/CC-03B.mp4", "id": "cc-03b", "title": "CC-03B \u00b7 Estudo sem \u00e1udio", "code": "CC-03B", "version": 1, "sha256": "35a62258c136d227f1a684f9db63925c25098d60d6a84710a560b03a65940e56", "bytes": 2434377}, {"file": "casa-calma/estudo9/previas/CC-03C.mp4", "id": "cc-03c", "title": "CC-03C \u00b7 Estudo sem \u00e1udio", "code": "CC-03C", "version": 1, "sha256": "0fdd082d4791fa068de154e4532d36ff0e2269aef4917bf45253855b35d6b2c6", "bytes": 2439301}]
+historyRows=readNotes()
+latest=[...new Map([...pieces].reverse().map(p=>[p.id,p])).values()]
+}
+function filter(id){
+if(batch)latest.sort((a,b)=>a.id.localeCompare(b.id))
+const items=latest.filter(p=>(!offer.selectedIndex||p.offer===offer.value)&&(!area.selectedIndex||p.area===area.value)&&(!statusFilter.selectedIndex||state(p)===statusFilter.value))
+count.textContent=batch?items.filter(x=>state(x)!=='Pendente').length+' de '+items.length+' avaliadas · Prévias sem áudio':items.length+' na fila'
+list.replaceChildren()
+const current=items.find(p=>p.id===id)||items[0]
+for(const p of items){
+ if(batch&&p.id.endsWith('a')){
+  const heading=document.createElement('strong')
+  heading.textContent='Referência '+p.id.slice(3,5)
+  list.append(heading)
+ }
+ const b=document.createElement('button')
+ b.textContent=batch?'Variante '+p.id.slice(-1).toUpperCase():p.title
+ const sub=document.createElement('div')
+ sub.textContent=batch?state(p):p.area+' · '+state(p);sub.style.fontSize='14px';b.append(sub)
+ b.setAttribute('aria-current',p===current)
+ b.onclick=()=>{filter(p.id);panel.scrollIntoView({block:'nearest'})}
+ list.append(b)
+}
+if(!batch&&id&&!items.some(p=>p.id===id)&&!pieces.some(p=>p.id===id)){panel.textContent='Peça não encontrada.';return}
+if(current){history.replaceState(null,'',batch?base+'/#'+current.id:'/peca/'+current.id);show(current)}
+else panel.textContent='Nenhuma peça com estes filtros.'
+}
+function show(p){
+const versions=pieces.filter(x=>x.id===p.id)
+panel.innerHTML='<small id=meta></small><h2></h2><div id=player></div><label>Comentário<textarea maxlength=2000 rows=3 placeholder="O que precisa mudar?"></textarea></label><footer></footer><output role=status></output>'
+$('#meta').textContent='Versão '+p.version+' · '+state(p)
+$('h2').textContent=p.title
+const field=panel.querySelector('textarea')
+field.value=record(p)?.note||''
+field.oninput=()=>save(p,{...record(p),note:field.value})
+if(batch){
+ const idx=latest.findIndex(x=>x.id===p.id)
+ const nav=document.createElement('nav')
+ for(const [label,delta] of [['Anterior',-1],['Próxima',1]]){
+  const btn=document.createElement('button'),dest=latest[idx+delta]
+  btn.textContent=label;btn.disabled=!dest
+  btn.onclick=()=>{filter(dest.id);panel.scrollIntoView({block:'start'})}
+  nav.append(btn)
+ }
+ $('h2').after(nav)
+}
+if(/\.mp[34]$/.test(p.file)){
+ const media=document.createElement(p.file.endsWith('4')?'video':'audio')
+ media.controls=true;media.setAttribute('controlslist','nodownload noremoteplayback');media.oncontextmenu=e=>e.preventDefault();media.onerror=()=>$('output').value='Vídeo indisponível. Recarregue a página para conferir o acesso.';media.playsInline=true;media.preload='metadata';media.src='/'+p.file
+ $('#player').append(media)
+ if(media.tagName==='VIDEO')$('#player').insertAdjacentHTML('beforeend','<label><input style="width:auto;vertical-align:middle" type=checkbox> Registrar posição do vídeo</label>')
+}
+for(const [label,s] of [['Aprovar','Aprovada'],['Pedir correção','Em correção'],['Reprovar','Reprovada']]){
+const b=document.createElement('button');b.textContent=label;
+b.onclick=()=>{
+ const noteValue=field.value
+ if(s!=='Aprovada'&&!noteValue.trim())return $('output').value='Informe o motivo.'
+ if(save(p,{state:s,note:noteValue,seconds:$('input').checked?$('video').currentTime:null,stamp:new Date().toISOString()}))filter(p.id)
+}
+$('footer').append(b)
+}
+const h=record(p)
+if(h?.seconds!=null)$('output').value='Posição salva · '+h.seconds.toFixed(1)+' s'
+}
+
+window.onpageshow=e=>{if(e.persisted)location.reload()}
+load().then(()=>{
+options(offer,['Todas as ofertas',...new Set(pieces.map(p=>p.offer))])
+options(area,['Todas as áreas',...new Set(pieces.map(p=>p.area))])
+options(statusFilter,['Todos os estados','Pendente','Em correção','Aprovada','Reprovada'])
+for(const el of [offer,area,statusFilter])el.onchange=()=>filter()
+filter(batch?location.hash.slice(1):location.pathname.split('/')[2])
+})
+</script>
