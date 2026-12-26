@@ -94,6 +94,7 @@
   }
   .filters-inner { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
   .pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+  @media (min-width: 720px) { .pills { flex-wrap: wrap; overflow-x: visible; } }
   .pills::-webkit-scrollbar { display: none; }
   .pill {
     border: 1px solid var(--border); background: var(--surface); color: var(--ink);
@@ -117,14 +118,14 @@
     .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
-  .ad-card {
+  .ref-card {
     background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px;
     overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
   }
-  .ad-card.pinned { border-color: #1B8755; box-shadow: 0 10px 28px rgba(27,135,85,0.14); }
+  .ref-card.pinned { border-color: #1B8755; box-shadow: 0 10px 28px rgba(27,135,85,0.14); }
 
-  .ad-top { padding: 13px 14px 10px; border-bottom: 1px solid var(--border); }
-  .ad-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .ref-top { padding: 13px 14px 10px; border-bottom: 1px solid var(--border); }
+  .ref-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
   .badge {
     font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
   }
@@ -135,8 +136,8 @@
   .b-fmt { background: #EEF2FF; color: #3730A3; }
   .b-warn { background: var(--warn-bg); color: var(--warn-ink); }
 
-  .ad-title { margin: 0 0 2px; font-family: Georgia, serif; font-size: 16.5px; color: var(--forest); line-height: 1.22; }
-  .ad-adv { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .ref-title { margin: 0 0 2px; font-family: Georgia, serif; font-size: 16.5px; color: var(--forest); line-height: 1.22; }
+  .ref-adv { font-size: 12px; color: var(--muted); font-weight: 600; }
 
   .media-box {
     background: #141917; position: relative; display: flex; align-items: center; justify-content: center;
@@ -155,7 +156,7 @@
     pointer-events: none;
   }
 
-  .ad-body { padding: 13px 14px 14px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .ref-body { padding: 13px 14px 14px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
   .info-block { background: #FAF6F0; border: 1px solid rgba(38,32,28,0.07); border-radius: 12px; padding: 9px 11px; }
   .info-lbl {
     font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
@@ -173,7 +174,7 @@
     padding: 7px 10px; font-size: 12px; color: var(--warn-ink);
   }
 
-  .ad-actions { margin-top: auto; display: flex; flex-direction: column; gap: 7px; padding-top: 4px; }
+  .ref-actions { margin-top: auto; display: flex; flex-direction: column; gap: 7px; padding-top: 4px; }
   .btn-meta {
     display: block; width: 100%; text-align: center; text-decoration: none;
     background: var(--forest); color: #FFFDF9; border-radius: 11px;
@@ -747,20 +748,20 @@ function render() {
       : `<img src="${ad.poster}" alt="${esc(ad.offer)}" loading="lazy" onclick="openLightbox('${ad.poster}')"/><span class="media-tag">🖼️ ${esc(ad.duration)} · Toque p/ ampliar</span>`;
 
     return `
-      <article class="ad-card ${isPinned ? "pinned" : ""}">
-        <div class="ad-top">
-          <div class="ad-badges">
+      <article class="ref-card ${isPinned ? "pinned" : ""}">
+        <div class="ref-top">
+          <div class="ref-badges">
             <span class="badge b-days ${hotCls}">🔥 ${ad.daysActive}d ativo · desde ${esc(ad.startDate)}</span>
             <span class="badge ${catCls}">${esc(ad.categoryLabel)}</span>
             <span class="badge b-fmt">${ad.mediaType === "video" ? "Vídeo" : "Estático"}</span>
           </div>
-          <h2 class="ad-title">${esc(ad.offer)}</h2>
-          <div class="ad-adv">Anunciante: <strong>${esc(ad.advertiser)}</strong> · ${esc(ad.scaleNote)}</div>
+          <h2 class="ref-title">${esc(ad.offer)}</h2>
+          <div class="ref-adv">Anunciante: <strong>${esc(ad.advertiser)}</strong> · ${esc(ad.scaleNote)}</div>
         </div>
 
         <div class="media-box">${mediaHtml}</div>
 
-        <div class="ad-body">
+        <div class="ref-body">
           <div class="info-block">
             <div class="info-lbl">🎯 Gancho de abertura (0–3s)</div>
             <p class="info-val"><strong>${esc(ad.hook)}</strong></p>
@@ -788,7 +789,7 @@ function render() {
             <div class="raw-copy">${esc(ad.rawCopy)}</div>
           </details>
 
-          <div class="ad-actions">
+          <div class="ref-actions">
             ${ad.mediaType === "video" ? `<a class="btn-meta" style="background:#A85932;" href="${ad.video}" target="_blank" rel="noopener">▶ Abrir vídeo direto (.mp4 · ${esc(ad.duration)}) ↗</a>` : `<a class="btn-meta" style="background:#A85932;" href="${ad.poster}" target="_blank" rel="noopener">🖼️ Abrir imagem em tamanho real ↗</a>`}
             <a class="btn-meta" href="${ad.adUrl}" target="_blank" rel="noopener">🔎 Abrir anúncio na Meta Ad Library (ID ${ad.id}) ↗</a>
             <div class="btn-row">
