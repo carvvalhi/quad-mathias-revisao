@@ -190,7 +190,8 @@
     color: var(--ink);
     white-space: nowrap;
   }
-  .status-badge[data-state="V3 · Para revisar agora"] { background: var(--new-bg); color: var(--new-ink); }
+  .status-badge[data-state="V3 · Para revisar agora"],
+  .status-badge[data-state="V2 · Para revisar agora"] { background: var(--new-bg); color: var(--new-ink); }
   .status-badge[data-state="Aprovado"] { background: var(--ok-bg); color: var(--ok-ink); }
   .status-badge[data-state="Ajustar"] { background: var(--warn-bg); color: var(--warn-ink); }
   .status-badge[data-state="Reprovado"],
@@ -454,22 +455,89 @@
       <span class="pill-head">Casa Calma · Estudo 9 v2</span>
     </div>
     <h1>Pilotos Estudo 9 v2 · Casa Calma</h1>
-    <p><strong>Novidade no topo:</strong> <strong>R01-A v3</strong> pronto para revisão lado a lado com a Ref 01 (TopCorpus). Os pareceres ficam salvos neste navegador até você clicar em <strong>Copiar pareceres</strong> e colar no chat.</p>
+    <p><strong>Novidades no topo:</strong> <strong>R02-A v2</strong> (Ref 02) e <strong>R01-A v3</strong> (Ref 01) prontos para revisão lado a lado com suas referências originais. Os pareceres ficam salvos neste navegador até você clicar em <strong>Copiar pareceres</strong> e colar no chat.</p>
   </div>
 </header>
 
 <main>
   <section class="summary-bar" aria-label="Resumo do lote">
     <div class="summary-info">
-      <strong id="progressCount">R01-A v3 aguardando avaliação</strong>
-      <span>Para revisar: R01-A v3 · Histórico: R03-A v2 (Aprovado) · R02-A (Reprovado)</span>
+      <strong id="progressCount">2 peças aguardando avaliação (R02-A v2 e R01-A v3)</strong>
+      <span>Para revisar: R02-A v2 e R01-A v3 · Histórico: R03-A v2 (Aprovado · 27/12)</span>
     </div>
     <nav class="quick-nav" aria-label="Atalhos das peças">
-      <a class="is-primary" href="#r01-a">R01-A v3 (novo)</a>
+      <a class="is-primary" href="#r02-a-v2">R02-A v2 (novo)</a>
+      <a class="is-primary" href="#r01-a">R01-A v3 (revisar)</a>
       <a href="#r03-a-v2">R03-A v2 (aprovado)</a>
-      <a href="#r02-a">R02-A (reprovado)</a>
     </nav>
   </section>
+
+  <!-- PILOTO R02-A v2 (EM DESTAQUE NO TOPO) -->
+  <article class="piece-card is-featured" id="r02-a-v2" data-piece-id="R02-A-v2" data-piece-title="Massagem Ilustrada · V2 (67% Caderno Muse + 33% Flow)">
+    <div class="piece-head">
+      <div class="piece-title-group">
+        <h2>R02-A v2 · Massagem Ilustrada</h2>
+        <div class="piece-specs">
+          <span class="spec-chip">Pacote Essencial R$ 12,90</span>
+          <span class="spec-chip">31,75 s</span>
+          <span class="spec-chip">1080×1920 · 24 fps</span>
+          <span class="spec-chip">67% Caderno Muse + 33% Flow</span>
+          <span class="spec-chip">-14,03 LUFS · 0 créditos</span>
+        </div>
+      </div>
+      <span class="status-badge" data-badge-for="R02-A-v2" data-state="V2 · Para revisar agora">V2 · Para revisar agora</span>
+    </div>
+
+    <p class="piece-notes"><strong>O que mudou na V2:</strong> 31,75 s dinâmico em 1080×1920, abertura com hook da Ref 02 + banner superior + 3 viradas reais do caderno espiral impresso no Muse (67%) mescladas com 5 cenas reais do Google Flow (33%), narração limpa (-14,03 LUFS, 0 créditos) e <strong>R$ 12,90</strong>. Prévia web 1080×1920 otimizada com faststart e áudio preservado (master intacto).</p>
+
+    <div class="ref-meta-row">
+      <a class="adlib-link" href="https://www.facebook.com/ads/library/?id=1490658939626533" target="_blank" rel="noopener noreferrer">Ad Library · Ref 02 (1490658939626533) · 60–61 dias ativos ↗</a>
+    </div>
+
+    <div class="compare-grid">
+      <div class="media-col">
+        <div class="media-label">
+          <span>Referência Original</span>
+          <span class="media-sub">Ref 02</span>
+        </div>
+        <div class="video-shell">
+          <video id="vid-ref-02" controls playsinline preload="metadata" controlslist="nodownload" poster="/casa-calma/concorrentes-criativos/assets/ilustrada-1490658939626533.jpg">
+            <source src="/casa-calma/concorrentes-criativos/assets/ilustrada-1490658939626533.mp4" type="video/mp4"/>
+          </video>
+        </div>
+        <button type="button" class="play-btn" data-toggle-video="vid-ref-02" data-label-play="▶ Tocar referência" data-label-pause="❚❚ Pausar referência">▶ Tocar referência</button>
+      </div>
+
+      <div class="media-col">
+        <div class="media-label">
+          <span>Piloto R02-A v2</span>
+          <span class="media-sub">Casa Calma · V2</span>
+        </div>
+        <div class="video-shell">
+          <video id="vid-pilot-r02av2" controls playsinline preload="metadata" controlslist="nodownload" poster="/casa-calma/estudo9-v2/assets/R02-A-v2.jpg">
+            <source src="/casa-calma/estudo9-v2/assets/R02-A-v2.mp4" type="video/mp4"/>
+          </video>
+        </div>
+        <button type="button" class="play-btn is-pilot" data-toggle-video="vid-pilot-r02av2" data-label-play="▶ Tocar piloto V2" data-label-pause="❚❚ Pausar piloto V2">▶ Tocar piloto V2</button>
+      </div>
+    </div>
+
+    <div class="review-box">
+      <div class="decision-row" role="group" aria-label="Parecer R02-A v2">
+        <button type="button" class="dec-btn" data-piece="R02-A-v2" data-choice="Aprovado" aria-pressed="false">Aprovado</button>
+        <button type="button" class="dec-btn" data-piece="R02-A-v2" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
+        <button type="button" class="dec-btn" data-piece="R02-A-v2" data-choice="Reprovar" aria-pressed="false">Reprovar</button>
+      </div>
+      <label class="note-label">
+        Nota / ajustes (R02-A v2)
+        <textarea data-note="R02-A-v2" maxlength="2000" placeholder="Anote o que aprovou ou o que precisa ajustar no R02-A v2..."></textarea>
+      </label>
+      <div class="note-tools">
+        <span data-time-label="R02-A-v2">Sem tempo marcado</span>
+        <button type="button" class="time-btn" data-mark-time="R02-A-v2" data-video="vid-pilot-r02av2">Marcar tempo atual do piloto</button>
+      </div>
+    </div>
+  </article>
 
   <!-- PILOTO R01-A v3 (EM DESTAQUE NO TOPO) -->
   <article class="piece-card is-featured" id="r01-a" data-piece-id="R01-A-v3" data-piece-title="TopCorpus · V3 (47,9% Clara UGC + 5 B-rolls GSAP + 5 Pexels 4K)">
@@ -608,72 +676,6 @@
     </div>
   </article>
 
-  <!-- PILOTO R02-A (REPROVADO · EM PAUSA) -->
-  <article class="piece-card is-history" id="r02-a" data-piece-id="R02-A" data-piece-title="Massagem Ilustrada · Pacote Essencial R$ 12,90">
-    <div class="piece-head">
-      <div class="piece-title-group">
-        <h2>R02-A · Massagem Ilustrada</h2>
-        <div class="piece-specs">
-          <span class="spec-chip">Pacote Essencial R$ 12,90</span>
-          <span class="spec-chip">46,80 s</span>
-          <span class="spec-chip">HyperFrames + GSAP 1080×1920</span>
-          <span class="spec-chip">ElevenLabs</span>
-        </div>
-      </div>
-      <span class="status-badge" data-badge-for="R02-A" data-state="Reprovado">Reprovado</span>
-    </div>
-
-    <p class="piece-notes"><strong>Status oficial:</strong> reprovado · em pausa. Mantido abaixo lado a lado com a Ref 02 para histórico completo da rodada.</p>
-
-    <div class="ref-meta-row">
-      <a class="adlib-link" href="https://www.facebook.com/ads/library/?id=1490658939626533" target="_blank" rel="noopener noreferrer">Ad Library · Ref 02 (1490658939626533) · 60–61 dias ativos ↗</a>
-    </div>
-
-    <div class="compare-grid">
-      <div class="media-col">
-        <div class="media-label">
-          <span>Referência Original</span>
-          <span class="media-sub">Ref 02</span>
-        </div>
-        <div class="video-shell">
-          <video id="vid-ref-02" controls playsinline preload="metadata" controlslist="nodownload" poster="/casa-calma/concorrentes-criativos/assets/ilustrada-1490658939626533.jpg">
-            <source src="/casa-calma/concorrentes-criativos/assets/ilustrada-1490658939626533.mp4" type="video/mp4"/>
-          </video>
-        </div>
-        <button type="button" class="play-btn" data-toggle-video="vid-ref-02" data-label-play="▶ Tocar referência" data-label-pause="❚❚ Pausar referência">▶ Tocar referência</button>
-      </div>
-
-      <div class="media-col">
-        <div class="media-label">
-          <span>Piloto R02-A</span>
-          <span class="media-sub">Casa Calma · Reprovado</span>
-        </div>
-        <div class="video-shell">
-          <video id="vid-pilot-r02a" controls playsinline preload="metadata" controlslist="nodownload" poster="/casa-calma/estudo9-v2/assets/R02-A.jpg">
-            <source src="/casa-calma/estudo9-v2/assets/R02-A.mp4" type="video/mp4"/>
-          </video>
-        </div>
-        <button type="button" class="play-btn is-pilot" data-toggle-video="vid-pilot-r02a" data-label-play="▶ Tocar piloto" data-label-pause="❚❚ Pausar piloto">▶ Tocar piloto</button>
-      </div>
-    </div>
-
-    <div class="review-box">
-      <div class="decision-row" role="group" aria-label="Parecer R02-A">
-        <button type="button" class="dec-btn" data-piece="R02-A" data-choice="Aprovado" aria-pressed="false">Aprovado</button>
-        <button type="button" class="dec-btn" data-piece="R02-A" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
-        <button type="button" class="dec-btn" data-piece="R02-A" data-choice="Reprovar" aria-pressed="true">Reprovar</button>
-      </div>
-      <label class="note-label">
-        Nota / ajustes (R02-A)
-        <textarea data-note="R02-A" maxlength="2000" placeholder="Observação opcional sobre o R02-A..."></textarea>
-      </label>
-      <div class="note-tools">
-        <span data-time-label="R02-A">Sem tempo marcado</span>
-        <button type="button" class="time-btn" data-mark-time="R02-A" data-video="vid-pilot-r02a">Marcar tempo atual do piloto</button>
-      </div>
-    </div>
-  </article>
-
   <section id="manualWrap" hidden>
     <strong>Copie o texto abaixo e cole no chat:</strong>
     <textarea id="manualBox" readonly></textarea>
@@ -683,7 +685,7 @@
 <div class="sticky-dock">
   <div class="dock-inner">
     <div class="dock-status">
-      <strong id="dockTitle">R01-A v3 aguardando avaliação</strong>
+      <strong id="dockTitle">2 peças aguardando avaliação (R02-A v2 e R01-A v3)</strong>
       <span id="copyFeedback" role="status">Pareceres salvos localmente neste aparelho.</span>
     </div>
     <button type="button" class="copy-btn" id="copyBtn">Copiar pareceres</button>
@@ -695,8 +697,8 @@
   const STORAGE_KEY = 'central:/lote/casa-calma/estudo9-v2:pareceres';
   const PIECES = [
     { id: 'R01-A-v3', reportCode: 'R01-A v3', defaultDecision: 'Pendente', emptyBadge: 'V3 · Para revisar agora', activeReview: true },
-    { id: 'R03-A-v2', reportCode: 'R03-A v2', defaultDecision: 'Aprovado', emptyBadge: 'Aprovado', activeReview: false },
-    { id: 'R02-A', reportCode: 'R02-A', defaultDecision: 'Reprovar', emptyBadge: 'Reprovado', activeReview: false }
+    { id: 'R02-A-v2', reportCode: 'R02-A v2', defaultDecision: 'Pendente', emptyBadge: 'V2 · Para revisar agora', activeReview: true },
+    { id: 'R03-A-v2', reportCode: 'R03-A v2', defaultDecision: 'Aprovado', emptyBadge: 'Aprovado', activeReview: false }
   ];
 
   const loadState = () => {
@@ -761,10 +763,15 @@
       }
     }
 
-    const r01Dec = getDecision(PIECES[0]);
-    const summary = r01Dec === 'Pendente'
-      ? 'R01-A v3 aguardando avaliação'
-      : `R01-A v3: ${badgeLabel(PIECES[0], r01Dec)} · pronto para copiar`;
+    const pendingPieces = PIECES.filter(p => p.activeReview && getDecision(p) === 'Pendente');
+    let summary;
+    if (pendingPieces.length === 2) {
+      summary = '2 peças aguardando avaliação (R02-A v2 e R01-A v3)';
+    } else if (pendingPieces.length === 1) {
+      summary = `1 peça pendente (${pendingPieces[0].reportCode}) · pronto para copiar`;
+    } else {
+      summary = 'R02-A v2 e R01-A v3 avaliados · pronto para copiar';
+    }
     document.getElementById('progressCount').textContent = summary;
     document.getElementById('dockTitle').textContent = summary;
   };
