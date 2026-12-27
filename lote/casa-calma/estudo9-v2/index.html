@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<meta name="robots" content="noindex, nofollow"/>
+<meta name="robots" content="noindex, nofollow, noarchive"/>
 <title>Casa Calma · Pilotos Estudo 9 v2 · Central de Revisão</title>
 <style>
   :root {
@@ -23,6 +23,8 @@
     --warn-border: #E5B97B;
     --bad-bg: #FCE7E6;
     --bad-ink: #9E2A22;
+    --new-bg: #1A3E34;
+    --new-ink: #FFFDF9;
     --radius: 20px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -124,6 +126,10 @@
     display: inline-flex;
     align-items: center;
   }
+  .quick-nav a.is-primary {
+    background: var(--forest);
+    color: #FFFDF9;
+  }
   .piece-card {
     background: var(--surface);
     border: 1.5px solid var(--border);
@@ -131,10 +137,21 @@
     padding: 18px;
     box-shadow: 0 12px 28px rgba(26, 62, 52, 0.07);
   }
-  .piece-card.is-wip {
+  .piece-card.is-featured {
+    border: 2px solid var(--forest);
+    box-shadow: 0 14px 32px rgba(26, 62, 52, 0.13);
+  }
+  .piece-card.is-history {
     background: var(--surface-soft);
-    border-style: dashed;
-    box-shadow: none;
+    box-shadow: 0 6px 18px rgba(26, 62, 52, 0.04);
+  }
+  .history-divider {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--muted);
+    padding: 6px 4px 0;
   }
   .piece-head {
     display: flex;
@@ -173,10 +190,11 @@
     color: var(--ink);
     white-space: nowrap;
   }
+  .status-badge[data-state="V2 · Para revisar agora"] { background: var(--new-bg); color: var(--new-ink); }
   .status-badge[data-state="Aprovado"] { background: var(--ok-bg); color: var(--ok-ink); }
   .status-badge[data-state="Ajustar"] { background: var(--warn-bg); color: var(--warn-ink); }
+  .status-badge[data-state="Reprovado"],
   .status-badge[data-state="Reprovar"] { background: var(--bad-bg); color: var(--bad-ink); }
-  .status-badge[data-state="Em produção"] { background: #E9E5DD; color: #5C5248; }
 
   .piece-notes {
     font-size: 14px;
@@ -282,31 +300,6 @@
     background: var(--terra);
     color: #FFFDF9;
     border-color: var(--terra);
-  }
-
-  .wip-placeholder {
-    aspect-ratio: 9 / 16;
-    max-height: 62vh;
-    width: 100%;
-    border-radius: 14px;
-    border: 1.5px dashed rgba(26, 62, 52, 0.28);
-    background: linear-gradient(160deg, #EFE9DD 0%, #E7DFD1 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 16px;
-    color: var(--muted);
-    gap: 8px;
-  }
-  .wip-placeholder strong {
-    color: var(--forest);
-    font-size: 14px;
-  }
-  .wip-placeholder span {
-    font-size: 12.5px;
-    max-width: 24ch;
   }
 
   .review-box {
@@ -461,106 +454,40 @@
       <span class="pill-head">Casa Calma · Estudo 9 v2</span>
     </div>
     <h1>Pilotos Estudo 9 v2 · Casa Calma</h1>
-    <p>Revisão mobile-first com referência concorrente original lado a lado. Os pareceres ficam salvos neste navegador até você clicar em <strong>Copiar pareceres</strong> e colar no chat.</p>
+    <p><strong>Novidade no topo:</strong> refação <strong>R03-A v2</strong> pronta para revisão lado a lado com a Ref 03. Os pareceres ficam salvos neste navegador até você clicar em <strong>Copiar pareceres</strong> e colar no chat.</p>
   </div>
 </header>
 
 <main>
   <section class="summary-bar" aria-label="Resumo do lote">
     <div class="summary-info">
-      <strong id="progressCount">0 de 3 pilotos avaliados</strong>
-      <span>3 pilotos prontos com áudio (R01-A, R02-A, R03-A) · referências originais lado a lado</span>
+      <strong id="progressCount">R03-A v2 aguardando avaliação</strong>
+      <span>Novo: R03-A v2 · Histórico da rodada: R01-A (Aprovado) · R02-A (Reprovado)</span>
     </div>
     <nav class="quick-nav" aria-label="Atalhos das peças">
-      <a href="#r01-a">R01-A</a>
-      <a href="#r02-a">R02-A</a>
-      <a href="#r03-a">R03-A</a>
+      <a class="is-primary" href="#r03-a-v2">R03-A v2 (novo)</a>
+      <a href="#r01-a">R01-A (aprovado)</a>
+      <a href="#r02-a">R02-A (reprovado)</a>
     </nav>
   </section>
 
-  <!-- PILOTO R02-A -->
-  <article class="piece-card" id="r02-a" data-piece-id="R02-A" data-piece-title="Massagem Ilustrada · Pacote Essencial R$ 12,90">
+  <!-- PILOTO R03-A v2 (EM DESTAQUE NO TOPO) -->
+  <article class="piece-card is-featured" id="r03-a-v2" data-piece-id="R03-A-v2" data-piece-title="Toque e Calma · V2 (Short #1 caneta, palco 79%, fusão M01-002)">
     <div class="piece-head">
       <div class="piece-title-group">
-        <h2>R02-A · Massagem Ilustrada</h2>
+        <h2>R03-A v2 · Toque e Calma</h2>
         <div class="piece-specs">
-          <span class="spec-chip">Pacote Essencial R$ 12,90</span>
-          <span class="spec-chip">46,80 s</span>
-          <span class="spec-chip">HyperFrames + GSAP 1080×1920</span>
-          <span class="spec-chip">ElevenLabs</span>
-        </div>
-      </div>
-      <span class="status-badge" data-badge-for="R02-A" data-state="Pendente">Pendente</span>
-    </div>
-
-    <p class="piece-notes"><strong>Resumo da entrega:</strong> modelagem completa da Ref 02 com locução ElevenLabs, ritmo e transições GSAP, apresentação do Baralho do Toque e fechamento direto no Pacote Essencial por R$ 12,90. Prévia web otimizada com áudio preservado (master 1080×1920 intacto).</p>
-
-    <div class="ref-meta-row">
-      <a class="adlib-link" href="https://www.facebook.com/ads/library/?id=1490658939626533" target="_blank" rel="noopener noreferrer">Ad Library · Ref 02 (1490658939626533) · 60–61 dias ativos ↗</a>
-    </div>
-
-    <div class="compare-grid">
-      <div class="media-col">
-        <div class="media-label">
-          <span>Referência Original</span>
-          <span class="media-sub">Ref 02</span>
-        </div>
-        <div class="video-shell">
-          <video id="vid-ref-02" controls playsinline preload="metadata" controlslist="nodownload" poster="/casa-calma/concorrentes-criativos/assets/ilustrada-1490658939626533.jpg">
-            <source src="/casa-calma/concorrentes-criativos/assets/ilustrada-1490658939626533.mp4" type="video/mp4"/>
-          </video>
-        </div>
-        <button type="button" class="play-btn" data-toggle-video="vid-ref-02" data-label-play="▶ Tocar referência" data-label-pause="❚❚ Pausar referência">▶ Tocar referência</button>
-      </div>
-
-      <div class="media-col">
-        <div class="media-label">
-          <span>Piloto R02-A</span>
-          <span class="media-sub">Casa Calma v2</span>
-        </div>
-        <div class="video-shell">
-          <video id="vid-pilot-r02a" controls playsinline preload="metadata" controlslist="nodownload" poster="/casa-calma/estudo9-v2/assets/R02-A.jpg">
-            <source src="/casa-calma/estudo9-v2/assets/R02-A.mp4" type="video/mp4"/>
-          </video>
-        </div>
-        <button type="button" class="play-btn is-pilot" data-toggle-video="vid-pilot-r02a" data-label-play="▶ Tocar piloto" data-label-pause="❚❚ Pausar piloto">▶ Tocar piloto</button>
-      </div>
-    </div>
-
-    <div class="review-box">
-      <div class="decision-row" role="group" aria-label="Parecer R02-A">
-        <button type="button" class="dec-btn" data-piece="R02-A" data-choice="Aprovado" aria-pressed="false">Aprovado</button>
-        <button type="button" class="dec-btn" data-piece="R02-A" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
-        <button type="button" class="dec-btn" data-piece="R02-A" data-choice="Reprovar" aria-pressed="false">Reprovar</button>
-      </div>
-      <label class="note-label">
-        Nota / ajustes (R02-A)
-        <textarea data-note="R02-A" maxlength="2000" placeholder="Anote o que aprovou ou o que precisa ajustar no R02-A..."></textarea>
-      </label>
-      <div class="note-tools">
-        <span data-time-label="R02-A">Sem tempo marcado</span>
-        <button type="button" class="time-btn" data-mark-time="R02-A" data-video="vid-pilot-r02a">Marcar tempo atual do piloto</button>
-      </div>
-    </div>
-  </article>
-
-  <!-- PILOTO R03-A -->
-  <article class="piece-card" id="r03-a" data-piece-id="R03-A" data-piece-title="Toque e Calma · 100 cartas · sem preço">
-    <div class="piece-head">
-      <div class="piece-title-group">
-        <h2>R03-A · Toque e Calma</h2>
-        <div class="piece-specs">
-          <span class="spec-chip">100 cartas · sem preço</span>
+          <span class="spec-chip">Short #1 guiado por caneta</span>
+          <span class="spec-chip">Palco 79% · fusão M01-002</span>
           <span class="spec-chip">26,25 s</span>
-          <span class="spec-chip">HyperFrames + GSAP 1080×1920</span>
-          <span class="spec-chip">ElevenLabs + Trilha CC0</span>
-          <span class="spec-chip">B-roll viral limpo (29,1M views)</span>
+          <span class="spec-chip">1080×1920 · 24 fps</span>
+          <span class="spec-chip">-14,12 LUFS</span>
         </div>
       </div>
-      <span class="status-badge" data-badge-for="R03-A" data-state="Pendente">Pendente</span>
+      <span class="status-badge" data-badge-for="R03-A-v2" data-state="V2 · Para revisar agora">V2 · Para revisar agora</span>
     </div>
 
-    <p class="piece-notes"><strong>Resumo da entrega:</strong> modelagem ágil de 26,25 s com b-roll viral limpo de abertura, locução ElevenLabs com trilha CC0 suave e demonstração das 100 cartas sem preço no anúncio. Prévia web otimizada com áudio preservado (master 1080×1920 intacto).</p>
+    <p class="piece-notes"><strong>O que mudou na V2:</strong> refação completa com abertura Short #1 guiado por caneta, palco ampliado para 79% da tela e fusão visual da carta M01-002, mantendo o ritmo de 26,25 s e áudio normalizado (-14,12 LUFS). Prévia web otimizada com áudio preservado (master 1080×1920 intacto).</p>
 
     <div class="ref-meta-row">
       <a class="adlib-link" href="https://www.facebook.com/ads/library/?id=1684571170115711" target="_blank" rel="noopener noreferrer">Ad Library · Ref 03 (1684571170115711) ↗</a>
@@ -583,37 +510,39 @@
 
       <div class="media-col">
         <div class="media-label">
-          <span>Piloto R03-A</span>
-          <span class="media-sub">Casa Calma v2</span>
+          <span>Piloto R03-A v2</span>
+          <span class="media-sub">Casa Calma · V2</span>
         </div>
         <div class="video-shell">
-          <video id="vid-pilot-r03a" controls playsinline preload="metadata" controlslist="nodownload" poster="/casa-calma/estudo9-v2/assets/R03-A.jpg">
-            <source src="/casa-calma/estudo9-v2/assets/R03-A.mp4" type="video/mp4"/>
+          <video id="vid-pilot-r03av2" controls playsinline preload="metadata" controlslist="nodownload" poster="/casa-calma/estudo9-v2/assets/R03-A-v2.jpg">
+            <source src="/casa-calma/estudo9-v2/assets/R03-A-v2.mp4" type="video/mp4"/>
           </video>
         </div>
-        <button type="button" class="play-btn is-pilot" data-toggle-video="vid-pilot-r03a" data-label-play="▶ Tocar piloto" data-label-pause="❚❚ Pausar piloto">▶ Tocar piloto</button>
+        <button type="button" class="play-btn is-pilot" data-toggle-video="vid-pilot-r03av2" data-label-play="▶ Tocar piloto V2" data-label-pause="❚❚ Pausar piloto V2">▶ Tocar piloto V2</button>
       </div>
     </div>
 
     <div class="review-box">
-      <div class="decision-row" role="group" aria-label="Parecer R03-A">
-        <button type="button" class="dec-btn" data-piece="R03-A" data-choice="Aprovado" aria-pressed="false">Aprovado</button>
-        <button type="button" class="dec-btn" data-piece="R03-A" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
-        <button type="button" class="dec-btn" data-piece="R03-A" data-choice="Reprovar" aria-pressed="false">Reprovar</button>
+      <div class="decision-row" role="group" aria-label="Parecer R03-A v2">
+        <button type="button" class="dec-btn" data-piece="R03-A-v2" data-choice="Aprovado" aria-pressed="false">Aprovado</button>
+        <button type="button" class="dec-btn" data-piece="R03-A-v2" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
+        <button type="button" class="dec-btn" data-piece="R03-A-v2" data-choice="Reprovar" aria-pressed="false">Reprovar</button>
       </div>
       <label class="note-label">
-        Nota / ajustes (R03-A)
-        <textarea data-note="R03-A" maxlength="2000" placeholder="Anote o que aprovou ou o que precisa ajustar no R03-A..."></textarea>
+        Nota / ajustes (R03-A v2)
+        <textarea data-note="R03-A-v2" maxlength="2000" placeholder="Anote o que aprovou ou o que precisa ajustar no R03-A v2..."></textarea>
       </label>
       <div class="note-tools">
-        <span data-time-label="R03-A">Sem tempo marcado</span>
-        <button type="button" class="time-btn" data-mark-time="R03-A" data-video="vid-pilot-r03a">Marcar tempo atual do piloto</button>
+        <span data-time-label="R03-A-v2">Sem tempo marcado</span>
+        <button type="button" class="time-btn" data-mark-time="R03-A-v2" data-video="vid-pilot-r03av2">Marcar tempo atual do piloto</button>
       </div>
     </div>
   </article>
 
-  <!-- PILOTO R01-A -->
-  <article class="piece-card" id="r01-a" data-piece-id="R01-A" data-piece-title="TopCorpus · Pacote Completo R$ 27,00">
+  <div class="history-divider">Histórico desta rodada</div>
+
+  <!-- PILOTO R01-A (APROVADO E ARQUIVADO) -->
+  <article class="piece-card is-history" id="r01-a" data-piece-id="R01-A" data-piece-title="TopCorpus · Pacote Completo R$ 27,00">
     <div class="piece-head">
       <div class="piece-title-group">
         <h2>R01-A · TopCorpus</h2>
@@ -625,10 +554,10 @@
           <span class="spec-chip">Lip-sync real · zero trilha</span>
         </div>
       </div>
-      <span class="status-badge" data-badge-for="R01-A" data-state="Pendente">Pendente</span>
+      <span class="status-badge" data-badge-for="R01-A" data-state="Aprovado">Aprovado</span>
     </div>
 
-    <p class="piece-notes"><strong>Resumo da entrega:</strong> modelagem completa da Ref 01 com UGC lip-sync real no Flow Pro Veo 3.1 Lite e acabamento HyperFrames/GSAP, áudio normalizado (-14,09 LUFS) sem trilha, legendas amarelas com destaque de <em>Saiba Mais</em> e <em>R$ 27,00</em> em branco. Prévia web otimizada com áudio preservado (master 1080×1920 intacto).</p>
+    <p class="piece-notes"><strong>Status oficial:</strong> já aprovado e arquivado por José. Mantido abaixo lado a lado com a Ref 01 para histórico completo da rodada.</p>
 
     <div class="ref-meta-row">
       <a class="adlib-link" href="https://www.facebook.com/ads/library/?id=1414640084162545" target="_blank" rel="noopener noreferrer">Ad Library · Ref 01 (1414640084162545) · 64–65 dias ativos ↗</a>
@@ -651,7 +580,7 @@
       <div class="media-col">
         <div class="media-label">
           <span>Piloto R01-A</span>
-          <span class="media-sub">Casa Calma v2</span>
+          <span class="media-sub">Casa Calma · Aprovado</span>
         </div>
         <div class="video-shell">
           <video id="vid-pilot-r01a" controls playsinline preload="metadata" controlslist="nodownload" poster="/casa-calma/estudo9-v2/assets/R01-A.jpg">
@@ -664,17 +593,83 @@
 
     <div class="review-box">
       <div class="decision-row" role="group" aria-label="Parecer R01-A">
-        <button type="button" class="dec-btn" data-piece="R01-A" data-choice="Aprovado" aria-pressed="false">Aprovado</button>
+        <button type="button" class="dec-btn" data-piece="R01-A" data-choice="Aprovado" aria-pressed="true">Aprovado</button>
         <button type="button" class="dec-btn" data-piece="R01-A" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
         <button type="button" class="dec-btn" data-piece="R01-A" data-choice="Reprovar" aria-pressed="false">Reprovar</button>
       </div>
       <label class="note-label">
         Nota / ajustes (R01-A)
-        <textarea data-note="R01-A" maxlength="2000" placeholder="Anote o que aprovou ou o que precisa ajustar no R01-A..."></textarea>
+        <textarea data-note="R01-A" maxlength="2000" placeholder="Observação opcional sobre o R01-A..."></textarea>
       </label>
       <div class="note-tools">
         <span data-time-label="R01-A">Sem tempo marcado</span>
         <button type="button" class="time-btn" data-mark-time="R01-A" data-video="vid-pilot-r01a">Marcar tempo atual do piloto</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- PILOTO R02-A (REPROVADO · EM PAUSA) -->
+  <article class="piece-card is-history" id="r02-a" data-piece-id="R02-A" data-piece-title="Massagem Ilustrada · Pacote Essencial R$ 12,90">
+    <div class="piece-head">
+      <div class="piece-title-group">
+        <h2>R02-A · Massagem Ilustrada</h2>
+        <div class="piece-specs">
+          <span class="spec-chip">Pacote Essencial R$ 12,90</span>
+          <span class="spec-chip">46,80 s</span>
+          <span class="spec-chip">HyperFrames + GSAP 1080×1920</span>
+          <span class="spec-chip">ElevenLabs</span>
+        </div>
+      </div>
+      <span class="status-badge" data-badge-for="R02-A" data-state="Reprovado">Reprovado</span>
+    </div>
+
+    <p class="piece-notes"><strong>Status oficial:</strong> reprovado · em pausa. Mantido abaixo lado a lado com a Ref 02 para histórico completo da rodada.</p>
+
+    <div class="ref-meta-row">
+      <a class="adlib-link" href="https://www.facebook.com/ads/library/?id=1490658939626533" target="_blank" rel="noopener noreferrer">Ad Library · Ref 02 (1490658939626533) · 60–61 dias ativos ↗</a>
+    </div>
+
+    <div class="compare-grid">
+      <div class="media-col">
+        <div class="media-label">
+          <span>Referência Original</span>
+          <span class="media-sub">Ref 02</span>
+        </div>
+        <div class="video-shell">
+          <video id="vid-ref-02" controls playsinline preload="metadata" controlslist="nodownload" poster="/casa-calma/concorrentes-criativos/assets/ilustrada-1490658939626533.jpg">
+            <source src="/casa-calma/concorrentes-criativos/assets/ilustrada-1490658939626533.mp4" type="video/mp4"/>
+          </video>
+        </div>
+        <button type="button" class="play-btn" data-toggle-video="vid-ref-02" data-label-play="▶ Tocar referência" data-label-pause="❚❚ Pausar referência">▶ Tocar referência</button>
+      </div>
+
+      <div class="media-col">
+        <div class="media-label">
+          <span>Piloto R02-A</span>
+          <span class="media-sub">Casa Calma · Reprovado</span>
+        </div>
+        <div class="video-shell">
+          <video id="vid-pilot-r02a" controls playsinline preload="metadata" controlslist="nodownload" poster="/casa-calma/estudo9-v2/assets/R02-A.jpg">
+            <source src="/casa-calma/estudo9-v2/assets/R02-A.mp4" type="video/mp4"/>
+          </video>
+        </div>
+        <button type="button" class="play-btn is-pilot" data-toggle-video="vid-pilot-r02a" data-label-play="▶ Tocar piloto" data-label-pause="❚❚ Pausar piloto">▶ Tocar piloto</button>
+      </div>
+    </div>
+
+    <div class="review-box">
+      <div class="decision-row" role="group" aria-label="Parecer R02-A">
+        <button type="button" class="dec-btn" data-piece="R02-A" data-choice="Aprovado" aria-pressed="false">Aprovado</button>
+        <button type="button" class="dec-btn" data-piece="R02-A" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
+        <button type="button" class="dec-btn" data-piece="R02-A" data-choice="Reprovar" aria-pressed="true">Reprovar</button>
+      </div>
+      <label class="note-label">
+        Nota / ajustes (R02-A)
+        <textarea data-note="R02-A" maxlength="2000" placeholder="Observação opcional sobre o R02-A..."></textarea>
+      </label>
+      <div class="note-tools">
+        <span data-time-label="R02-A">Sem tempo marcado</span>
+        <button type="button" class="time-btn" data-mark-time="R02-A" data-video="vid-pilot-r02a">Marcar tempo atual do piloto</button>
       </div>
     </div>
   </article>
@@ -688,7 +683,7 @@
 <div class="sticky-dock">
   <div class="dock-inner">
     <div class="dock-status">
-      <strong id="dockTitle">0 de 3 avaliados</strong>
+      <strong id="dockTitle">R03-A v2 aguardando avaliação</strong>
       <span id="copyFeedback" role="status">Pareceres salvos localmente neste aparelho.</span>
     </div>
     <button type="button" class="copy-btn" id="copyBtn">Copiar pareceres</button>
@@ -699,9 +694,9 @@
 (() => {
   const STORAGE_KEY = 'central:/lote/casa-calma/estudo9-v2:pareceres';
   const PIECES = [
-    { id: 'R01-A', label: 'R01-A · TopCorpus (Pacote Completo R$ 27,00 · 36,50 s)' },
-    { id: 'R02-A', label: 'R02-A · Massagem Ilustrada (Pacote Essencial R$ 12,90 · 46,80 s)' },
-    { id: 'R03-A', label: 'R03-A · Toque e Calma (100 cartas · sem preço · 26,25 s)' }
+    { id: 'R03-A-v2', reportCode: 'R03-A v2', defaultDecision: 'Pendente', emptyBadge: 'V2 · Para revisar agora' },
+    { id: 'R01-A', reportCode: 'R01-A', defaultDecision: 'Aprovado', emptyBadge: 'Aprovado' },
+    { id: 'R02-A', reportCode: 'R02-A', defaultDecision: 'Reprovar', emptyBadge: 'Reprovado' }
   ];
 
   const loadState = () => {
@@ -726,17 +721,27 @@
     return m > 0 ? `${m}m${r}s` : `${s.toFixed(1)}s`;
   };
 
+  const getDecision = (piece) => {
+    const saved = state[piece.id]?.decision;
+    return saved || piece.defaultDecision;
+  };
+
+  const badgeLabel = (piece, dec) => {
+    if (dec === 'Pendente') return piece.emptyBadge;
+    if (dec === 'Reprovar') return 'Reprovado';
+    return dec;
+  };
+
   const renderUI = () => {
-    let done = 0;
     for (const p of PIECES) {
       const entry = state[p.id] || {};
-      const choice = entry.decision || 'Pendente';
-      if (choice !== 'Pendente') done++;
+      const choice = getDecision(p);
+      const label = badgeLabel(p, choice);
 
       const badge = document.querySelector(`[data-badge-for="${p.id}"]`);
       if (badge) {
-        badge.textContent = choice;
-        badge.dataset.state = choice;
+        badge.textContent = label;
+        badge.dataset.state = label;
       }
 
       document.querySelectorAll(`.dec-btn[data-piece="${p.id}"]`).forEach(btn => {
@@ -756,7 +761,10 @@
       }
     }
 
-    const summary = `${done} de ${PIECES.length} pilotos avaliados`;
+    const r03Dec = getDecision(PIECES[0]);
+    const summary = r03Dec === 'Pendente'
+      ? 'R03-A v2 aguardando avaliação'
+      : `R03-A v2: ${badgeLabel(PIECES[0], r03Dec)} · pronto para copiar`;
     document.getElementById('progressCount').textContent = summary;
     document.getElementById('dockTitle').textContent = summary;
   };
@@ -765,10 +773,12 @@
     btn.addEventListener('click', () => {
       const id = btn.dataset.piece;
       const choice = btn.dataset.choice;
+      const piece = PIECES.find(x => x.id === id);
       const prev = state[id] || {};
+      const current = getDecision(piece);
       state[id] = {
         ...prev,
-        decision: prev.decision === choice ? 'Pendente' : choice,
+        decision: current === choice ? 'Pendente' : choice,
         updatedAt: new Date().toISOString()
       };
       saveState();
@@ -795,7 +805,6 @@
     });
   });
 
-  // Players: pausa mútua e botão claro de play/pause no celular
   const allVideos = Array.from(document.querySelectorAll('video'));
   const syncButton = (vid) => {
     const btn = document.querySelector(`[data-toggle-video="${vid.id}"]`);
@@ -826,16 +835,15 @@
     });
   });
 
-  // Copiar pareceres
   document.getElementById('copyBtn').addEventListener('click', async () => {
     const lines = [
       'Casa Calma · Pilotos Estudo 9 v2',
       ...PIECES.map(p => {
         const e = state[p.id] || {};
-        const dec = e.decision || 'Pendente';
+        const dec = badgeLabel(p, getDecision(p));
         const time = e.seconds != null ? ` · @${formatTime(e.seconds)}` : '';
         const note = e.note && e.note.trim() ? ` | ${e.note.trim()}` : '';
-        return `- ${p.id}: ${dec}${time}${note}`;
+        return `- ${p.reportCode}: ${dec}${time}${note}`;
       })
     ];
     const text = lines.join('\n');
