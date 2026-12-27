@@ -233,10 +233,9 @@
     font-weight: 800;
     color: var(--forest);
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
   }
   .media-sub {
     font-size: 11.5px;
@@ -469,13 +468,13 @@
 <main>
   <section class="summary-bar" aria-label="Resumo do lote">
     <div class="summary-info">
-      <strong id="progressCount">0 de 2 pilotos avaliados</strong>
-      <span>2 pilotos prontos com áudio (R02-A, R03-A) · 1 em produção (R01-A)</span>
+      <strong id="progressCount">0 de 3 pilotos avaliados</strong>
+      <span>3 pilotos prontos com áudio (R01-A, R02-A, R03-A) · referências originais lado a lado</span>
     </div>
     <nav class="quick-nav" aria-label="Atalhos das peças">
+      <a href="#r01-a">R01-A</a>
       <a href="#r02-a">R02-A</a>
       <a href="#r03-a">R03-A</a>
-      <a href="#r01-a">R01-A (em produção)</a>
     </nav>
   </section>
 
@@ -613,23 +612,26 @@
     </div>
   </article>
 
-  <!-- PILOTO R01-A (EM PRODUÇÃO) -->
-  <article class="piece-card is-wip" id="r01-a">
+  <!-- PILOTO R01-A -->
+  <article class="piece-card" id="r01-a" data-piece-id="R01-A" data-piece-title="TopCorpus · Pacote Completo R$ 27,00">
     <div class="piece-head">
       <div class="piece-title-group">
         <h2>R01-A · TopCorpus</h2>
         <div class="piece-specs">
           <span class="spec-chip">Pacote Completo R$ 27,00</span>
-          <span class="spec-chip">UGC lip-sync real · Flow Pro</span>
+          <span class="spec-chip">36,50 s</span>
+          <span class="spec-chip">1080×1920 · 24 fps</span>
+          <span class="spec-chip">Flow Pro Veo 3.1 Lite + HyperFrames/GSAP</span>
+          <span class="spec-chip">Lip-sync real · zero trilha</span>
         </div>
       </div>
-      <span class="status-badge" data-state="Em produção">Em produção (Flow Pro — Passo 0)</span>
+      <span class="status-badge" data-badge-for="R01-A" data-state="Pendente">Pendente</span>
     </div>
 
-    <p class="piece-notes"><strong>Status:</strong> cenas UGC com lip-sync real em andamento no Gerador Visual (Passo 0). A referência original Ref 01 já está disponível abaixo; assim que o MP4 do piloto for fechado e aprovado no QA, ele entra neste mesmo link.</p>
+    <p class="piece-notes"><strong>Resumo da entrega:</strong> modelagem completa da Ref 01 com UGC lip-sync real no Flow Pro Veo 3.1 Lite e acabamento HyperFrames/GSAP, áudio normalizado (-14,09 LUFS) sem trilha, legendas amarelas com destaque de <em>Saiba Mais</em> e <em>R$ 27,00</em> em branco. Prévia web otimizada com áudio preservado (master 1080×1920 intacto).</p>
 
     <div class="ref-meta-row">
-      <a class="adlib-link" href="https://www.facebook.com/ads/library/?id=1414640084162545" target="_blank" rel="noopener noreferrer">Ad Library · Ref 01 (1414640084162545) ↗</a>
+      <a class="adlib-link" href="https://www.facebook.com/ads/library/?id=1414640084162545" target="_blank" rel="noopener noreferrer">Ad Library · Ref 01 (1414640084162545) · 64–65 dias ativos ↗</a>
     </div>
 
     <div class="compare-grid">
@@ -649,12 +651,30 @@
       <div class="media-col">
         <div class="media-label">
           <span>Piloto R01-A</span>
-          <span class="media-sub">Aguardando MP4</span>
+          <span class="media-sub">Casa Calma v2</span>
         </div>
-        <div class="wip-placeholder">
-          <strong>Em produção (Flow Pro — Passo 0)</strong>
-          <span>Pronto para receber <code>R01-A.mp4</code> assim que finalizado no Gerador Visual e editado.</span>
+        <div class="video-shell">
+          <video id="vid-pilot-r01a" controls playsinline preload="metadata" controlslist="nodownload" poster="/casa-calma/estudo9-v2/assets/R01-A.jpg">
+            <source src="/casa-calma/estudo9-v2/assets/R01-A.mp4" type="video/mp4"/>
+          </video>
         </div>
+        <button type="button" class="play-btn is-pilot" data-toggle-video="vid-pilot-r01a" data-label-play="▶ Tocar piloto" data-label-pause="❚❚ Pausar piloto">▶ Tocar piloto</button>
+      </div>
+    </div>
+
+    <div class="review-box">
+      <div class="decision-row" role="group" aria-label="Parecer R01-A">
+        <button type="button" class="dec-btn" data-piece="R01-A" data-choice="Aprovado" aria-pressed="false">Aprovado</button>
+        <button type="button" class="dec-btn" data-piece="R01-A" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
+        <button type="button" class="dec-btn" data-piece="R01-A" data-choice="Reprovar" aria-pressed="false">Reprovar</button>
+      </div>
+      <label class="note-label">
+        Nota / ajustes (R01-A)
+        <textarea data-note="R01-A" maxlength="2000" placeholder="Anote o que aprovou ou o que precisa ajustar no R01-A..."></textarea>
+      </label>
+      <div class="note-tools">
+        <span data-time-label="R01-A">Sem tempo marcado</span>
+        <button type="button" class="time-btn" data-mark-time="R01-A" data-video="vid-pilot-r01a">Marcar tempo atual do piloto</button>
       </div>
     </div>
   </article>
@@ -668,7 +688,7 @@
 <div class="sticky-dock">
   <div class="dock-inner">
     <div class="dock-status">
-      <strong id="dockTitle">0 de 2 avaliados</strong>
+      <strong id="dockTitle">0 de 3 avaliados</strong>
       <span id="copyFeedback" role="status">Pareceres salvos localmente neste aparelho.</span>
     </div>
     <button type="button" class="copy-btn" id="copyBtn">Copiar pareceres</button>
@@ -679,6 +699,7 @@
 (() => {
   const STORAGE_KEY = 'central:/lote/casa-calma/estudo9-v2:pareceres';
   const PIECES = [
+    { id: 'R01-A', label: 'R01-A · TopCorpus (Pacote Completo R$ 27,00 · 36,50 s)' },
     { id: 'R02-A', label: 'R02-A · Massagem Ilustrada (Pacote Essencial R$ 12,90 · 46,80 s)' },
     { id: 'R03-A', label: 'R03-A · Toque e Calma (100 cartas · sem preço · 26,25 s)' }
   ];
@@ -815,8 +836,7 @@
         const time = e.seconds != null ? ` · @${formatTime(e.seconds)}` : '';
         const note = e.note && e.note.trim() ? ` | ${e.note.trim()}` : '';
         return `- ${p.id}: ${dec}${time}${note}`;
-      }),
-      '- R01-A: Em produção (Flow Pro — Passo 0)'
+      })
     ];
     const text = lines.join('\n');
     const feedback = document.getElementById('copyFeedback');
