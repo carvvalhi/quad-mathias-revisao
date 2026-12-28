@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="robots" content="noindex, nofollow, noarchive"/>
+<title>Casa Calma · Pré-Aprovação Pré-Crédito (3 Anúncios · 28/12)</title>
+<style>
+  :root {
+    --green: #1D6B55;
+    --forest: #16382E;
+    --cream: #FFFBF4;
+    --cream-2: #F6EFE2;
+    --gold: #FFCF65;
+    --terra: #C27147;
+    --ink: #1F2622;
+    --muted: #58635D;
+    --border: rgba(22, 56, 46, 0.14);
+    --surface: #FFFFFF;
+    --ok-bg: #E3F4EA;
+    --ok-fg: #146339;
+    --warn-bg: #FFF4DC;
+    --warn-fg: #8A5300;
+    --bad-bg: #FDECEB;
+    --bad-fg: #A3281E;
+    --radius: 18px;
+    --shadow: 0 8px 24px rgba(22, 56, 46, 0.07);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    padding-bottom: 108px;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: -0.01em;
+    color: var(--forest);
+    margin: 0;
+  }
+
+  a { color: inherit; }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(155deg, var(--forest) 0%, #1D4E3F 62%, var(--green) 100%);
+    color: var(--cream);
+    padding: 18px 16px 26px;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cream);
+    background: rgba(255, 251, 244, 0.13);
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 251, 244, 0.22);
+  }
+
+  .badge-zero {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    background: var(--gold);
+    color: var(--forest);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  .hero h1 {
+    color: var(--cream);
+    font-size: clamp(24px, 5vw, 32px);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .hero p {
+    margin: 0 0 14px;
+    font-size: 14.5px;
+    color: rgba(255, 251, 244, 0.92);
+    max-width: 720px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .meta-pill {
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255, 251, 244, 0.14);
+    border: 1px solid rgba(255, 251, 244, 0.2);
+    color: var(--cream);
+    padding: 5px 10px;
+    border-radius: 10px;
+  }
+
+  /* Quick nav */
+  .quick-nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 251, 244, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+  }
+
+  .quick-nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .quick-nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav-pill {
+    flex: 0 0 auto;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--forest);
+    background: var(--cream-2);
+    border: 1px solid var(--border);
+    padding: 7px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .nav-pill:hover, .nav-pill:focus-visible {
+    background: var(--forest);
+    color: var(--cream);
+    outline: none;
+  }
+
+  /* Main layout */
+  main {
+    max-width: 960px;
+    margin: 18px auto 0;
+    padding: 0 14px;
+  }
+
+  .section {
+    margin-bottom: 28px;
+    scroll-margin-top: 64px;
+  }
+
+  .section-head {
+    margin-bottom: 14px;
+  }
+
+  .section-kicker {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--terra);
+    margin-bottom: 4px;
+  }
+
+  .section-head h2 {
+    font-size: clamp(20px, 4.2vw, 25px);
+    margin-bottom: 4px;
+  }
+
+  .section-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .card-title-group h3 {
+    font-size: 19px;
+    margin-bottom: 3px;
+  }
+
+  .card-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .tag-first { background: var(--gold); color: var(--forest); }
+  .tag-green { background: var(--ok-bg); color: var(--ok-fg); }
+  .tag-warn { background: var(--warn-bg); color: var(--warn-fg); }
+  .tag-terra { background: #F8E8DF; color: #8A4421; }
+
+  .scene-summary {
+    background: var(--cream-2);
+    border-left: 3.5px solid var(--green);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+
+  /* Frame switcher */
+  .view-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: var(--cream-2);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+
+  .view-tab {
+    border: 0;
+    background: transparent;
+    color: var(--forest);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 9px;
+    cursor: pointer;
+    min-height: 36px;
+  }
+
+  .view-tab.active {
+    background: var(--forest);
+    color: var(--cream);
+  }
+
+  .frames-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .frames-grid[data-mode="prova"] .frame-base,
+  .frames-grid[data-mode="base"] .frame-prova {
+    display: none;
+  }
+
+  .frames-grid[data-mode="prova"],
+  .frames-grid[data-mode="base"] {
+    grid-template-columns: minmax(0, 360px);
+    justify-content: center;
+  }
+
+  .frame-box {
+    margin: 0;
+    background: var(--cream-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .frame-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+
+  .frame-box img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    background: #E7DFD1;
+  }
+
+  .frame-cap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--forest);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .zoom-hint {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* Approval buttons */
+  .decision-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .dec-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 11px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    min-height: 44px;
+    transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .dec-btn:active { transform: scale(0.98); }
+
+  .dec-btn[data-val="Aprovado"].active {
+    background: var(--ok-bg);
+    border-color: var(--ok-fg);
+    color: var(--ok-fg);
+  }
+
+  .dec-btn[data-val="Ajustar"].active {
+    background: var(--warn-bg);
+    border-color: var(--warn-fg);
+    color: var(--warn-fg);
+  }
+
+  .dec-btn[data-val="Reprovado"].active {
+    background: var(--bad-bg);
+    border-color: var(--bad-fg);
+    color: var(--bad-fg);
+  }
+
+  .note-input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--cream);
+    resize: vertical;
+    min-height: 44px;
+  }
+
+  .note-input:focus {
+    outline: 2px solid var(--green);
+    outline-offset: 1px;
+    background: var(--surface);
+  }
+
+  /* Voices & Audio cards */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 720px) {
+    .two-col { grid-template-columns: 1fr 1fr; }
+  }
+
+  .choice-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .choice-card.selected {
+    border-color: var(--green);
+    background: #F4FBF7;
+  }
+
+  .choice-card.warn-card {
+    border-color: rgba(194, 113, 71, 0.45);
+  }
+
+  .choice-card.warn-card.selected {
+    border-color: var(--terra);
+    background: #FFF9F5;
+  }
+
+  .quote-box {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--muted);
+    background: var(--cream-2);
+    padding: 9px 11px;
+    border-radius: 10px;
+    margin: 0;
+  }
+
+  audio {
+    width: 100%;
+    height: 44px;
+    border-radius: 10px;
+  }
+
+  .pick-btn {
+    border: 1.5px solid var(--forest);
+    background: var(--surface);
+    color: var(--forest);
+    font-size: 14px;
+    font-weight: 800;
+    padding: 11px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    min-height: 44px;
+    margin-top: auto;
+  }
+
+  .choice-card.selected .pick-btn {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--cream);
+  }
+
+  .choice-card.warn-card.selected .pick-btn {
+    background: var(--terra);
+    border-color: var(--terra);
+    color: var(--cream);
+  }
+
+  .music-item {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+
+  .music-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .music-item-head h3 { font-size: 17px; }
+
+  .alert-box {
+    background: var(--warn-bg);
+    border: 1px solid rgba(138, 83, 0, 0.25);
+    color: #5E3A00;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    margin-bottom: 12px;
+  }
+
+  .sfx-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  @media (min-width: 600px) {
+    .sfx-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .sfx-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .sfx-card strong {
+    display: block;
+    font-size: 14px;
+    color: var(--forest);
+    margin-bottom: 2px;
+  }
+
+  .sfx-card span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  /* Budget & table */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  @media (min-width: 720px) {
+    .kpi-row { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .kpi {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .kpi-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .kpi-val {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--forest);
+    margin: 3px 0 2px;
+  }
+
+  .kpi-note {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    margin-bottom: 14px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 520px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    background: var(--cream-2);
+    color: var(--forest);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  tr:last-child td { border-bottom: 0; }
+
+  .rule-box {
+    background: var(--forest);
+    color: var(--cream);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .rule-box h3 {
+    color: var(--gold);
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+
+  .rule-box ol {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+  }
+
+  .rule-box li { margin-bottom: 6px; }
+  .rule-box li:last-child { margin-bottom: 0; }
+
+  .broll-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .broll-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-top: 10px;
+    cursor: zoom-in;
+  }
+
+  .gate-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  @media (min-width: 600px) {
+    .gate-buttons { grid-template-columns: 1fr 1fr; }
+  }
+
+  .gate-btn {
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--forest);
+    font-size: 14.5px;
+    font-weight: 800;
+    padding: 13px 14px;
+    border-radius: 14px;
+    cursor: pointer;
+    min-height: 48px;
+  }
+
+  .gate-btn[data-val="Sim, gerar Vídeo 1 primeiro"].active {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--cream);
+  }
+
+  .gate-btn[data-val="Segurar geração até ajustar"].active {
+    background: var(--terra);
+    border-color: var(--terra);
+    color: var(--cream);
+  }
+
+  /* Sticky bottom bar */
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background: rgba(22, 56, 46, 0.97);
+    color: var(--cream);
+    border-top: 1px solid rgba(255, 207, 101, 0.35);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.16);
+  }
+
+  .bottom-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .status-line {
+    font-size: 12.5px;
+    color: rgba(255, 251, 244, 0.92);
+    flex: 1 1 200px;
+  }
+
+  .status-line strong { color: var(--gold); }
+
+  .bar-actions {
+    display: flex;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+
+  .btn-copy {
+    border: 0;
+    background: var(--gold);
+    color: var(--forest);
+    font-size: 14.5px;
+    font-weight: 800;
+    padding: 11px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+
+  .btn-copy.copied {
+    background: #7EE0A5;
+    color: #0D3822;
+  }
+
+  .btn-reset {
+    border: 1px solid rgba(255, 251, 244, 0.35);
+    background: transparent;
+    color: var(--cream);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(14, 24, 20, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox-inner {
+    max-width: 92vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .lightbox img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    color: var(--cream);
+    font-size: 13px;
+  }
+
+  .lightbox-close {
+    border: 0;
+    background: var(--gold);
+    color: var(--forest);
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top-row">
+      <a class="back-link" href="/">← Central de Revisão</a>
+      <span class="badge-zero">Portão Pré-Crédito · 0 créditos gastos</span>
+    </div>
+    <h1>Casa Calma · 3 Anúncios (Estudo 28/12)</h1>
+    <p><strong>Baralho do Toque · R$ 27</strong> (100 cartas digitais + 16 roteiros + Mini-App com cronômetro + 3 guias de bônus). Confira os 3 quadros iniciais, ouça as 2 vozes e as músicas e aprove o orçamento antes de gastarmos créditos de vídeo ou locução.</p>
+    <div class="hero-meta">
+      <span class="meta-pill">3 quadros iniciais + provas com carta real</span>
+      <span class="meta-pill">2 vozes PT-BR (eleven_v4)</span>
+      <span class="meta-pill">3 músicas Mixkit + alternativa V2</span>
+      <span class="meta-pill">4 micro-SFX CC0</span>
+    </div>
+  </div>
+</header>
+
+<nav class="quick-nav" aria-label="Seções da pré-aprovação">
+  <div class="quick-nav-inner">
+    <a class="nav-pill" href="#quadros">1. Quadros (3)</a>
+    <a class="nav-pill" href="#vozes">2. Vozes (2)</a>
+    <a class="nav-pill" href="#musicas">3. Músicas e SFX</a>
+    <a class="nav-pill" href="#orcamento">4. Custo e Ordem</a>
+  </div>
+</nav>
+
+<main>
+  <!-- BLOCO 1: QUADROS INICIAIS -->
+  <section class="section" id="quadros">
+    <div class="section-head">
+      <span class="section-kicker">Bloco 1 de 4</span>
+      <h2>Quadros iniciais dos 3 anúncios</h2>
+      <p>Cada quadro foi gerado com carta lisa 2:3 (sem texto inventado) e acompanha a prova com a carta real encaixada. Toque em qualquer imagem para ampliar.</p>
+    </div>
+
+    <!-- Vídeo 1 -->
+    <article class="card" data-quadro="v1">
+      <div class="card-top">
+        <div class="card-title-group">
+          <h3>Vídeo 1 · Mãe no sofá</h3>
+          <p class="card-sub">casa-calma-c4-mae-no-sofa-v1 · ~36s · Carta real: Ombros Tensos</p>
+        </div>
+        <span class="tag tag-first">Produzir 1º após OK</span>
+      </div>
+      <p class="scene-summary"><strong>Abertura (0–5 s · Avatar falando):</strong> Filha (~45 anos) no sofá creme em luz de fim de tarde, abrindo o leque de cartas perto da câmera com <em>Ombros Tensos</em> na frente: “Cem cartas de massagem para você cuidar de alguém da sua família.”</p>
+      <div class="view-tabs" role="tablist" aria-label="Modo de visualização Vídeo 1">
+        <button type="button" class="view-tab active" data-mode="lado">Lado a lado</button>
+        <button type="button" class="view-tab" data-mode="prova">Só carta real</button>
+        <button type="button" class="view-tab" data-mode="base">Só quadro base</button>
+      </div>
+      <div class="frames-grid" data-mode="lado">
+        <figure class="frame-box frame-base">
+          <button type="button" class="frame-btn" data-zoom="./assets/img/quadro-v1-base.webp" data-caption="Vídeo 1 · Quadro base (carta lisa 2:3)">
+            <img src="./assets/img/quadro-v1-base.webp" alt="Vídeo 1 Mãe no sofá — quadro base com carta lisa" loading="eager"/>
+          </button>
+          <figcaption class="frame-cap"><span>Quadro base (carta lisa 2:3)</span><span class="zoom-hint">Ampliar</span></figcaption>
+        </figure>
+        <figure class="frame-box frame-prova">
+          <button type="button" class="frame-btn" data-zoom="./assets/img/quadro-v1-prova.webp" data-caption="Vídeo 1 · Prova com carta real (Ombros Tensos)">
+            <img src="./assets/img/quadro-v1-prova.webp" alt="Vídeo 1 Mãe no sofá — prova com carta real Ombros Tensos" loading="eager"/>
+          </button>
+          <figcaption class="frame-cap"><span>Prova com carta real</span><span class="zoom-hint">Ampliar</span></figcaption>
+        </figure>
+      </div>
+      <div class="decision-row" role="group" aria-label="Parecer Vídeo 1">
+        <button type="button" class="dec-btn" data-key="q_v1" data-val="Aprovado">Aprovado</button>
+        <button type="button" class="dec-btn" data-key="q_v1" data-val="Ajustar">Ajustar</button>
+        <button type="button" class="dec-btn" data-key="q_v1" data-val="Reprovado">Reprovado</button>
+      </div>
+      <label class="sr-only" for="nota-v1">Nota do Vídeo 1</label>
+      <textarea id="nota-v1" class="note-input" rows="1" data-note="n_v1" placeholder="Nota opcional sobre o quadro do Vídeo 1..."></textarea>
+    </article>
+
+    <!-- Vídeo 2 -->
+    <article class="card" data-quadro="v2">
+      <div class="card-top">
+        <div class="card-title-group">
+          <h3>Vídeo 2 · Pés cansados</h3>
+          <p class="card-sub">casa-calma-c10-pes-cansados-v1 · ~35s · Carta real: Pés Cansados</p>
+        </div>
+        <span class="tag tag-green">Demonstração com setas terracota</span>
+      </div>
+      <p class="scene-summary"><strong>Abertura (0–5 s · Narração em off):</strong> Plano fechado quase de cima, pé de mulher (~60 anos) sobre toalha branca e manta bege sob luz quente de abajur, carta <em>Pés Cansados</em> à esquerda e setas terracota acompanhando os 3 passos.</p>
+      <div class="view-tabs" role="tablist" aria-label="Modo de visualização Vídeo 2">
+        <button type="button" class="view-tab active" data-mode="lado">Lado a lado</button>
+        <button type="button" class="view-tab" data-mode="prova">Só carta real</button>
+        <button type="button" class="view-tab" data-mode="base">Só quadro base</button>
+      </div>
+      <div class="frames-grid" data-mode="lado">
+        <figure class="frame-box frame-base">
+          <button type="button" class="frame-btn" data-zoom="./assets/img/quadro-v2-base.webp" data-caption="Vídeo 2 · Quadro base (carta lisa 2:3)">
+            <img src="./assets/img/quadro-v2-base.webp" alt="Vídeo 2 Pés cansados — quadro base com carta lisa" loading="lazy"/>
+          </button>
+          <figcaption class="frame-cap"><span>Quadro base (carta lisa 2:3)</span><span class="zoom-hint">Ampliar</span></figcaption>
+        </figure>
+        <figure class="frame-box frame-prova">
+          <button type="button" class="frame-btn" data-zoom="./assets/img/quadro-v2-prova.webp" data-caption="Vídeo 2 · Prova com carta real (Pés Cansados)">
+            <img src="./assets/img/quadro-v2-prova.webp" alt="Vídeo 2 Pés cansados — prova com carta real Pés Cansados" loading="lazy"/>
+          </button>
+          <figcaption class="frame-cap"><span>Prova com carta real</span><span class="zoom-hint">Ampliar</span></figcaption>
+        </figure>
+      </div>
+      <div class="decision-row" role="group" aria-label="Parecer Vídeo 2">
+        <button type="button" class="dec-btn" data-key="q_v2" data-val="Aprovado">Aprovado</button>
+        <button type="button" class="dec-btn" data-key="q_v2" data-val="Ajustar">Ajustar</button>
+        <button type="button" class="dec-btn" data-key="q_v2" data-val="Reprovado">Reprovado</button>
+      </div>
+      <label class="sr-only" for="nota-v2">Nota do Vídeo 2</label>
+      <textarea id="nota-v2" class="note-input" rows="1" data-note="n_v2" placeholder="Nota opcional sobre o quadro do Vídeo 2..."></textarea>
+    </article>
+
+    <!-- Vídeo 3 -->
+    <article class="card" data-quadro="v3">
+      <div class="card-top">
+        <div class="card-title-group">
+          <h3>Vídeo 3 · Manda pra ele</h3>
+          <p class="card-sub">casa-calma-c5-manda-pra-ele-v1 · ~30s · Carta real: Ombros Tensos</p>
+        </div>
+        <span class="tag tag-terra">Humor leve de casal · boca fechada</span>
+      </div>
+      <p class="scene-summary"><strong>Abertura (0–4 s · Narração em off):</strong> Homem (~55 anos) distraído no sofá à noite sob abajur; mão dela coloca a carta <em>Ombros Tensos</em> na frente dele e ele ergue a sobrancelha divertido, com boca fechada e roupa de casa (zero clima sensual).</p>
+      <div class="view-tabs" role="tablist" aria-label="Modo de visualização Vídeo 3">
+        <button type="button" class="view-tab active" data-mode="lado">Lado a lado</button>
+        <button type="button" class="view-tab" data-mode="prova">Só carta real</button>
+        <button type="button" class="view-tab" data-mode="base">Só quadro base</button>
+      </div>
+      <div class="frames-grid" data-mode="lado">
+        <figure class="frame-box frame-base">
+          <button type="button" class="frame-btn" data-zoom="./assets/img/quadro-v3-base.webp" data-caption="Vídeo 3 · Quadro base (carta lisa 2:3)">
+            <img src="./assets/img/quadro-v3-base.webp" alt="Vídeo 3 Manda pra ele — quadro base com carta lisa" loading="lazy"/>
+          </button>
+          <figcaption class="frame-cap"><span>Quadro base (carta lisa 2:3)</span><span class="zoom-hint">Ampliar</span></figcaption>
+        </figure>
+        <figure class="frame-box frame-prova">
+          <button type="button" class="frame-btn" data-zoom="./assets/img/quadro-v3-prova.webp" data-caption="Vídeo 3 · Prova com carta real (Ombros Tensos)">
+            <img src="./assets/img/quadro-v3-prova.webp" alt="Vídeo 3 Manda pra ele — prova com carta real Ombros Tensos" loading="lazy"/>
+          </button>
+          <figcaption class="frame-cap"><span>Prova com carta real</span><span class="zoom-hint">Ampliar</span></figcaption>
+        </figure>
+      </div>
+      <div class="decision-row" role="group" aria-label="Parecer Vídeo 3">
+        <button type="button" class="dec-btn" data-key="q_v3" data-val="Aprovado">Aprovado</button>
+        <button type="button" class="dec-btn" data-key="q_v3" data-val="Ajustar">Ajustar</button>
+        <button type="button" class="dec-btn" data-key="q_v3" data-val="Reprovado">Reprovado</button>
+      </div>
+      <label class="sr-only" for="nota-v3">Nota do Vídeo 3</label>
+      <textarea id="nota-v3" class="note-input" rows="1" data-note="n_v3" placeholder="Nota opcional sobre o quadro do Vídeo 3..."></textarea>
+    </article>
+  </section>
+
+  <!-- BLOCO 2: ESCOLHA DA VOZ -->
+  <section class="section" id="vozes">
+    <div class="section-head">
+      <span class="section-kicker">Bloco 2 de 4</span>
+      <h2>Escolha da voz (modelo eleven_v4)</h2>
+      <p>A mesma voz escolhida será usada nos 3 vídeos. Previews oficiais gratuitos em português do Brasil (0 créditos gastos). Se quiser ouvir a 1ª frase do Vídeo 1 nas duas antes de decidir, custa ~33 créditos por voz.</p>
+    </div>
+
+    <div class="two-col">
+      <article class="choice-card" data-choice-group="voz" data-choice-val="Opção A · Raquel (55 anos, interior de SP)">
+        <div class="card-top" style="margin-bottom:0;">
+          <div class="card-title-group">
+            <h3>Opção A · Raquel</h3>
+            <p class="card-sub">55 anos · interior de SP · 11,8 s</p>
+          </div>
+          <span class="tag tag-green">Equilibrada e natural</span>
+        </div>
+        <p class="card-sub" style="color:var(--ink);">Firme e próxima sem soar comercial; identificação direta com o público feminino 45–60+.</p>
+        <p class="quote-box">“Voz feminina, 55 anos, do interior de São Paulo, é equilibrada e marcante. Excelente para aulas, vídeos e narrações.”</p>
+        <audio controls preload="metadata" src="./assets/audio/voz-01-raquel-55anos-ptbr-preview.mp3"></audio>
+        <button type="button" class="pick-btn" data-pick-group="voz" data-pick-val="Opção A · Raquel (55 anos, interior de SP)">Escolher Opção A · Raquel</button>
+      </article>
+
+      <article class="choice-card" data-choice-group="voz" data-choice-val="Opção B · Ju Órus (madura e calorosa)">
+        <div class="card-top" style="margin-bottom:0;">
+          <div class="card-title-group">
+            <h3>Opção B · Ju Órus</h3>
+            <p class="card-sub">Madura · calorosa e acolhedora · 9,9 s</p>
+          </div>
+          <span class="tag tag-terra">Tom acolhedor</span>
+        </div>
+        <p class="card-sub" style="color:var(--ink);">Cadência suave com respiros naturais e clima de conversa tranquila em casa.</p>
+        <p class="quote-box">“Feche os olhos, respire fundo e deixe o dia ficar para trás. Agora, é só você, a minha voz e um momento de paz.”</p>
+        <audio controls preload="metadata" src="./assets/audio/voz-02-ju-orus-calorosa-ptbr-preview.mp3"></audio>
+        <button type="button" class="pick-btn" data-pick-group="voz" data-pick-val="Opção B · Ju Órus (madura e calorosa)">Escolher Opção B · Ju Órus</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- BLOCO 3: MÚSICAS E MICRO-SFX -->
+  <section class="section" id="musicas">
+    <div class="section-head">
+      <span class="section-kicker">Bloco 3 de 4</span>
+      <h2>Músicas Mixkit e micro-SFX gratuitos</h2>
+      <p>Todas as faixas Mixkit foram conferidas com licença comercial gratuita para anúncios online. Na montagem, a música entra ~15 LU abaixo da voz.</p>
+    </div>
+
+    <article class="music-item">
+      <div class="music-item-head">
+        <h3>Vídeo 1 · Happy Home (Mixkit 801)</h3>
+        <span class="tag tag-green">Violão acústico · 1:50 · 100% aderente</span>
+      </div>
+      <p class="card-sub" style="margin-bottom:8px;">Michael Ramir C. · Variação de volume super estável (LRA 1,9 LU), ideal para ficar calma atrás da voz.</p>
+      <audio controls preload="metadata" src="./assets/audio/happy-home-mixkit-801.mp3"></audio>
+    </article>
+
+    <article class="music-item" style="border-color: rgba(194, 113, 71, 0.45);">
+      <div class="music-item-head">
+        <h3>Vídeo 2 · Escolha da trilha (Pés cansados)</h3>
+        <span class="tag tag-warn">Decisão necessária no V2</span>
+      </div>
+      <div class="alert-box">
+        <strong>Ponto de atenção na faixa pedida:</strong> a <em>Sweet September (282)</em> está classificada no Mixkit como <strong>Lo-fi</strong> (batida suave e dinâmica bem maior, LRA 8,1 LU), não sendo apenas violão ou piano. Baixamos a alternativa limpa <strong>Beautiful Dream (493 · Violão + Piano)</strong> para você ouvir as duas e escolher.
+      </div>
+      <div class="two-col">
+        <div class="choice-card" data-choice-group="musica_v2" data-choice-val="Beautiful Dream (493 · Violão + Piano — Recomendada)">
+          <div class="card-top" style="margin-bottom:0;">
+            <div class="card-title-group">
+              <h3>Beautiful Dream (493)</h3>
+              <p class="card-sub">Diego Nava · Violão + Piano · 1:37 · LRA 2,5 LU</p>
+            </div>
+            <span class="tag tag-green">Alternativa limpa</span>
+          </div>
+          <audio controls preload="metadata" src="./assets/audio/alternativa-v2-beautiful-dream-mixkit-493.mp3"></audio>
+          <button type="button" class="pick-btn" data-pick-group="musica_v2" data-pick-val="Beautiful Dream (493 · Violão + Piano — Recomendada)">Usar Beautiful Dream (493)</button>
+        </div>
+
+        <div class="choice-card warn-card" data-choice-group="musica_v2" data-choice-val="Sweet September (282 · Lo-fi)">
+          <div class="card-top" style="margin-bottom:0;">
+            <div class="card-title-group">
+              <h3>Sweet September (282)</h3>
+              <p class="card-sub">Arulo · Tag Lo-fi · 1:39 · LRA 8,1 LU</p>
+            </div>
+            <span class="tag tag-warn">Lo-fi / dinâmica maior</span>
+          </div>
+          <audio controls preload="metadata" src="./assets/audio/sweet-september-mixkit-282.mp3"></audio>
+          <button type="button" class="pick-btn" data-pick-group="musica_v2" data-pick-val="Sweet September (282 · Lo-fi)">Manter Sweet September (282)</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="music-item">
+      <div class="music-item-head">
+        <h3>Vídeo 3 · Smile (Mixkit 1076)</h3>
+        <span class="tag tag-green">Violão acústico · 1:37 · 100% aderente</span>
+      </div>
+      <p class="card-sub" style="margin-bottom:8px;">Michael Ramir C. · Leve e bem-humorada (LRA 3,7 LU), combina com o clima caseiro do casal.</p>
+      <audio controls preload="metadata" src="./assets/audio/smile-mixkit-1076.mp3"></audio>
+    </article>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="card-top" style="margin-bottom:4px;">
+        <div class="card-title-group">
+          <h3>4 Micro-SFX discretos (CC0 · 0 créditos)</h3>
+          <p class="card-sub">Licença livre de domínio público (CC0 1.0) conferida na origem; entram bem baixinhos só para dar tato às cenas.</p>
+        </div>
+      </div>
+      <div class="sfx-grid">
+        <div class="sfx-card">
+          <strong>1. Carta virando</strong>
+          <span>0,94 s · Abertura de leque / puxar carta</span>
+          <audio controls preload="metadata" src="./assets/audio/01-carta-virando-flipcard-cc0.mp3"></audio>
+        </div>
+        <div class="sfx-card">
+          <strong>2. Pote abrindo</strong>
+          <span>1,87 s · Pote de creme comum de casa</span>
+          <audio controls preload="metadata" src="./assets/audio/02-pote-abrindo-jar-pop-cc0.mp3"></audio>
+        </div>
+        <div class="sfx-card">
+          <strong>3. Mão deslizando</strong>
+          <span>4,50 s · Recorte suave de ~1 s na massagem</span>
+          <audio controls preload="metadata" src="./assets/audio/03-mao-deslizando-skin-rub-cc0.mp3"></audio>
+        </div>
+        <div class="sfx-card">
+          <strong>4. Aviso de mensagem</strong>
+          <span>0,32 s · Chegada no WhatsApp / celular</span>
+          <audio controls preload="metadata" src="./assets/audio/04-aviso-mensagem-chime-cc0.mp3"></audio>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCO 4: ORÇAMENTO E ORDEM DE PRODUÇÃO -->
+  <section class="section" id="orcamento">
+    <div class="section-head">
+      <span class="section-kicker">Bloco 4 de 4</span>
+      <h2>Custo previsto e ordem de produção</h2>
+      <p>Nenhum vídeo foi gerado e nenhum crédito foi gasto até agora. Os números abaixo foram cotados ao vivo nas contas em 28/12.</p>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-label">Gasto até agora</div>
+        <div class="kpi-val">0 cr</div>
+        <div class="kpi-note">Quadros e previews grátis</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">ElevenLabs (eleven_v4)</div>
+        <div class="kpi-val">635,5 cr</div>
+        <div class="kpi-note">de 10.610 disponíveis (sobram ~9.974)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Google Flow hoje</div>
+        <div class="kpi-val">53 cr</div>
+        <div class="kpi-note">Reposição em 30/12 às 14:38</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Vídeo 1 (cabe hoje)</div>
+        <div class="kpi-val">30–40 cr</div>
+        <div class="kpi-note">Enxuto 70 cr · Full Flow 100 cr</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Peça / Cenário</th>
+            <th>Locução (eleven_v4)</th>
+            <th>Vídeo Flow (Veo 3.1 Lite)</th>
+            <th>Disponibilidade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Vídeo 1 · Mãe no sofá</strong></td>
+            <td>220,0 cr (440 chars)</td>
+            <td>30 cr (com Muse) ou 40 cr (Flow)</td>
+            <td><strong>Cabe 100% no saldo de hoje</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Vídeo 2 · Pés cansados</strong></td>
+            <td>229,5 cr (459 chars)</td>
+            <td>10 cr (híbrido Pexels) ou 30 cr (Flow)</td>
+            <td>Híbrido cabe hoje com V1 (40 cr)</td>
+          </tr>
+          <tr>
+            <td><strong>Vídeo 3 · Manda pra ele</strong></td>
+            <td>186,0 cr (372 chars)</td>
+            <td>30 cr (3 planos)</td>
+            <td>Após reposição 30/12 às 14:38</td>
+          </tr>
+          <tr>
+            <td><strong>Total dos 3 vídeos</strong></td>
+            <td><strong>635,5 cr</strong> (1 take limpo)</td>
+            <td><strong>70 cr</strong> (enxuto) · <strong>100 cr</strong> (full Flow)</td>
+            <td>Sem precisar comprar recarga extra</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rule-box">
+      <h3>Regra de execução travada após seu OK</h3>
+      <ol>
+        <li>Produzimos <strong>somente o Vídeo 1 primeiro</strong> (Mãe no sofá · 30 a 40 créditos Flow + 220 créditos ElevenLabs).</li>
+        <li><strong>Avisamos no Google Flow antes de baixar</strong> qualquer clipe, para você revisar ou ajustar direto lá se quiser.</li>
+        <li>Montamos o Vídeo 1 completo e só avançamos para os Vídeos 2 e 3 depois da sua aprovação final nele.</li>
+      </ol>
+    </div>
+
+    <div class="broll-card">
+      <div class="card-top" style="margin-bottom:4px;">
+        <div class="card-title-group">
+          <h3>B-rolls gratuitos já separados (0 créditos)</h3>
+          <p class="card-sub">9 clipes reais do Pexels + Banco de Cenas (pote de creme, sala fim de tarde, sala à noite com abajur e apoios reais de pés). Toque para ampliar.</p>
+        </div>
+        <span class="tag tag-green">9 clipes prontos</span>
+      </div>
+      <img src="./assets/img/folha-brolls-gratis.jpg" alt="Folha de contato dos 9 b-rolls gratuitos já separados" loading="lazy" data-zoom="./assets/img/folha-brolls-gratis.jpg" data-caption="Folha de contato · 9 b-rolls gratuitos (Pexels + Banco de Cenas)"/>
+    </div>
+
+    <div class="card">
+      <div class="card-top" style="margin-bottom:10px;">
+        <div class="card-title-group">
+          <h3>Liberação para gerar o Vídeo 1</h3>
+          <p class="card-sub">Marque sua decisão final e clique em “Copiar pareceres” na barra abaixo para colar no chat.</p>
+        </div>
+      </div>
+      <div class="gate-buttons" role="group" aria-label="Autorização do Vídeo 1">
+        <button type="button" class="gate-btn" data-key="gate_v1" data-val="Sim, gerar Vídeo 1 primeiro">Sim, autorizo gerar Vídeo 1 primeiro</button>
+        <button type="button" class="gate-btn" data-key="gate_v1" data-val="Segurar geração até ajustar">Segurar geração até ajustar</button>
+      </div>
+      <label class="sr-only" for="nota-geral">Observação geral</label>
+      <textarea id="nota-geral" class="note-input" rows="2" data-note="n_geral" placeholder="Observações gerais (ex.: testar 1 frase nas duas vozes, preferir cenário enxuto ou full Flow, ajustes de cena)..."></textarea>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-bar" role="region" aria-label="Resumo e cópia dos pareceres">
+  <div class="bottom-inner">
+    <div class="status-line" id="status-line">
+      Quadros: <strong>0/3</strong> · Voz: <strong>não escolhida</strong> · V2: <strong>não escolhida</strong>
+    </div>
+    <div class="bar-actions">
+      <button type="button" class="btn-reset" id="btn-reset">Limpar</button>
+      <button type="button" class="btn-copy" id="btn-copy">Copiar pareceres</button>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <div class="lightbox-inner">
+    <img id="lightbox-img" src="" alt=""/>
+    <div class="lightbox-bar">
+      <span id="lightbox-cap"></span>
+      <button type="button" class="lightbox-close" id="lightbox-close">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const STORAGE_KEY = "cc_anuncios_2812_v1";
+  const defaultState = {
+    q_v1: "", q_v2: "", q_v3: "",
+    n_v1: "", n_v2: "", n_v3: "",
+    voz: "",
+    musica_v2: "",
+    gate_v1: "",
+    n_geral: ""
+  };
+
+  let state = Object.assign({}, defaultState);
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    if (saved && typeof saved === "object") state = Object.assign(state, saved);
+  } catch (e) {}
+
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    render();
+  }
+
+  function render() {
+    // Decision & gate buttons
+    document.querySelectorAll(".dec-btn, .gate-btn").forEach(function (btn) {
+      const k = btn.getAttribute("data-key");
+      const v = btn.getAttribute("data-val");
+      btn.classList.toggle("active", state[k] === v);
+    });
+
+    // Choice cards (voz, musica_v2)
+    document.querySelectorAll(".choice-card").forEach(function (card) {
+      const g = card.getAttribute("data-choice-group");
+      const v = card.getAttribute("data-choice-val");
+      const selected = state[g] === v;
+      card.classList.toggle("selected", selected);
+      const btn = card.querySelector(".pick-btn");
+      if (btn) {
+        if (selected) {
+          btn.textContent = "Selecionado ✓";
+        } else if (g === "voz") {
+          btn.textContent = v.indexOf("Raquel") >= 0 ? "Escolher Opção A · Raquel" : "Escolher Opção B · Ju Órus";
+        } else if (g === "musica_v2") {
+          btn.textContent = v.indexOf("Beautiful") >= 0 ? "Usar Beautiful Dream (493)" : "Manter Sweet September (282)";
+        }
+      }
+    });
+
+    // Notes
+    document.querySelectorAll("[data-note]").forEach(function (el) {
+      const k = el.getAttribute("data-note");
+      if (el.value !== (state[k] || "")) el.value = state[k] || "";
+    });
+
+    // Bottom status summary
+    const qDone = [state.q_v1, state.q_v2, state.q_v3].filter(Boolean).length;
+    const vozShort = state.voz ? (state.voz.indexOf("Raquel") >= 0 ? "Raquel" : "Ju Órus") : "pendente";
+    const musShort = state.musica_v2 ? (state.musica_v2.indexOf("Beautiful") >= 0 ? "Beautiful Dream 493" : "Sweet September 282") : "pendente";
+    const statusEl = document.getElementById("status-line");
+    if (statusEl) {
+      statusEl.innerHTML =
+        "Quadros: <strong>" + qDone + "/3</strong> · Voz: <strong>" + vozShort + "</strong> · Música V2: <strong>" + musShort + "</strong>";
+    }
+  }
+
+  // Click handlers for decision & gate buttons
+  document.querySelectorAll(".dec-btn, .gate-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const k = btn.getAttribute("data-key");
+      const v = btn.getAttribute("data-val");
+      state[k] = state[k] === v ? "" : v;
+      save();
+    });
+  });
+
+  // Click handlers for choice pickers
+  document.querySelectorAll(".pick-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const g = btn.getAttribute("data-pick-group");
+      const v = btn.getAttribute("data-pick-val");
+      state[g] = state[g] === v ? "" : v;
+      save();
+    });
+  });
+
+  // Note inputs
+  document.querySelectorAll("[data-note]").forEach(function (el) {
+    el.addEventListener("input", function () {
+      state[el.getAttribute("data-note")] = el.value;
+      save();
+    });
+  });
+
+  // View mode tabs per card
+  document.querySelectorAll(".card[data-quadro]").forEach(function (card) {
+    const grid = card.querySelector(".frames-grid");
+    const tabs = card.querySelectorAll(".view-tab");
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        const mode = tab.getAttribute("data-mode");
+        grid.setAttribute("data-mode", mode);
+        tabs.forEach(function (t) { t.classList.toggle("active", t === tab); });
+      });
+    });
+  });
+
+  // Exclusive audio playback (pause other players when one plays)
+  const audios = Array.prototype.slice.call(document.querySelectorAll("audio"));
+  audios.forEach(function (a) {
+    a.addEventListener("play", function () {
+      audios.forEach(function (other) {
+        if (other !== a && !other.paused) other.pause();
+      });
+    });
+  });
+
+  // Lightbox
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightbox-img");
+  const lbCap = document.getElementById("lightbox-cap");
+  function openZoom(src, cap) {
+    lbImg.src = src;
+    lbImg.alt = cap || "";
+    lbCap.textContent = cap || "";
+    lb.classList.add("open");
+  }
+  function closeZoom() {
+    lb.classList.remove("open");
+    lbImg.src = "";
+  }
+  document.querySelectorAll("[data-zoom]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      openZoom(el.getAttribute("data-zoom"), el.getAttribute("data-caption"));
+    });
+  });
+  document.getElementById("lightbox-close").addEventListener("click", closeZoom);
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeZoom(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeZoom(); });
+
+  // Build compiled text
+  function buildSummary() {
+    const lines = [
+      "PARECER PRÉ-CRÉDITO · CASA CALMA · 3 ANÚNCIOS (ESTUDO 28/12)",
+      "",
+      "1) QUADROS INICIAIS",
+      "- Vídeo 1 (Mãe no sofá): " + (state.q_v1 || "Sem marcação") + (state.n_v1.trim() ? " | Nota: " + state.n_v1.trim() : ""),
+      "- Vídeo 2 (Pés cansados): " + (state.q_v2 || "Sem marcação") + (state.n_v2.trim() ? " | Nota: " + state.n_v2.trim() : ""),
+      "- Vídeo 3 (Manda pra ele): " + (state.q_v3 || "Sem marcação") + (state.n_v3.trim() ? " | Nota: " + state.n_v3.trim() : ""),
+      "",
+      "2) VOZ ESCOLHIDA (eleven_v4 · mesma voz nos 3 vídeos)",
+      "- " + (state.voz || "Não escolhida"),
+      "",
+      "3) MÚSICAS (Mixkit)",
+      "- Vídeo 1: Happy Home (801)",
+      "- Vídeo 2: " + (state.musica_v2 || "Não escolhida"),
+      "- Vídeo 3: Smile (1076)",
+      "",
+      "4) LIBERAÇÃO PARA PRODUZIR VÍDEO 1 PRIMEIRO (com aviso no Flow antes de baixar)",
+      "- " + (state.gate_v1 || "Não marcada")
+    ];
+    if (state.n_geral.trim()) {
+      lines.push("", "5) OBSERVAÇÕES GERAIS", "- " + state.n_geral.trim());
+    }
+    return lines.join("\n");
+  }
+
+  // Copy button with fallback
+  const btnCopy = document.getElementById("btn-copy");
+  btnCopy.addEventListener("click", function () {
+    const text = buildSummary();
+    function done() {
+      btnCopy.textContent = "Copiado! Cole no chat";
+      btnCopy.classList.add("copied");
+      setTimeout(function () {
+        btnCopy.textContent = "Copiar pareceres";
+        btnCopy.classList.remove("copied");
+      }, 2400);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+    function fallbackCopy() {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+
+  // Reset button
+  document.getElementById("btn-reset").addEventListener("click", function () {
+    state = Object.assign({}, defaultState);
+    save();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
