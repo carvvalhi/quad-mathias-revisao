@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="robots" content="noindex, nofollow, noarchive"/>
-<title>Casa Calma · Orgânico IG · Piloto Estético 30:70 · Central de Revisão</title>
+<title>Casa Calma · Orgânico IG · Série 30 Reels (30:70) · Central de Revisão</title>
 <style>
   :root {
     --bg: #F5EFE6;
@@ -33,14 +33,14 @@
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     line-height: 1.5;
-    padding-bottom: 94px;
+    padding-bottom: 98px;
   }
   header {
     background: linear-gradient(145deg, #16362D 0%, #235244 100%);
     color: #F5EFE6;
     padding: 20px 16px 28px;
   }
-  .wrap { max-width: 900px; margin: 0 auto; }
+  .wrap { max-width: 940px; margin: 0 auto; }
   .topbar {
     display: flex;
     align-items: center;
@@ -86,14 +86,14 @@
     margin: 0;
     opacity: .92;
     font-size: 14px;
-    max-width: 68ch;
+    max-width: 70ch;
   }
   main {
-    max-width: 900px;
+    max-width: 940px;
     margin: -14px auto 0;
     padding: 0 12px;
     display: grid;
-    gap: 16px;
+    gap: 14px;
   }
   .summary-bar {
     background: var(--surface);
@@ -101,29 +101,136 @@
     border-radius: 18px;
     padding: 14px 16px;
     box-shadow: 0 10px 24px rgba(26, 62, 52, 0.08);
+    display: grid;
+    gap: 10px;
+  }
+  .summary-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
   }
   .summary-info { font-size: 13.5px; color: var(--muted); }
   .summary-info strong { color: var(--forest); display: block; font-size: 15px; }
   .meta-pill {
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--forest);
     background: #E8EFEA;
     padding: 6px 11px;
     border-radius: 10px;
+    white-space: nowrap;
   }
+  .quick-nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .quick-nav a {
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--forest);
+    background: #ECE4D6;
+    padding: 7px 11px;
+    border-radius: 10px;
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .quick-nav a.is-new {
+    background: var(--forest);
+    color: #FFFDF9;
+  }
+  .quick-nav a.is-approved {
+    background: var(--ok-bg);
+    color: var(--ok-ink);
+  }
+
+  .block-tabs-wrap {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .block-tabs {
+    display: flex;
+    gap: 7px;
+    min-width: max-content;
+  }
+  .block-tab {
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--ink);
+    border-radius: 11px;
+    padding: 8px 12px;
+    min-height: 40px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .block-tab .tab-count {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(46, 38, 33, 0.08);
+    color: var(--muted);
+  }
+  .block-tab[aria-selected="true"] {
+    background: var(--forest);
+    color: #FFFDF9;
+    border-color: var(--forest);
+  }
+  .block-tab[aria-selected="true"] .tab-count {
+    background: rgba(255, 255, 255, 0.2);
+    color: #FFFDF9;
+  }
+  .block-tab.is-upcoming { opacity: .78; }
+
+  .section-divider {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--muted);
+    padding: 6px 4px 0;
+  }
+  .empty-block-card {
+    background: var(--surface);
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .empty-block-card h2 {
+    margin: 0 0 6px;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    color: var(--forest);
+  }
+  .empty-block-card p { margin: 0; font-size: 14px; }
 
   .piece-card {
     background: var(--surface);
     border: 2px solid var(--forest);
     border-radius: var(--radius);
     padding: 18px;
-    box-shadow: 0 14px 32px rgba(26, 62, 52, 0.11);
+    box-shadow: 0 12px 28px rgba(26, 62, 52, 0.09);
+  }
+  .piece-card.is-pilot-approved {
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    box-shadow: 0 6px 18px rgba(26, 62, 52, 0.05);
   }
   .piece-head {
     display: flex;
@@ -131,7 +238,7 @@
     justify-content: space-between;
     gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .piece-title-group h2 {
     margin: 0 0 4px;
@@ -153,7 +260,8 @@
     color: #FFFDF9;
     white-space: nowrap;
   }
-  .status-badge[data-state="Aprovado"] { background: var(--ok-bg); color: var(--ok-ink); }
+  .status-badge[data-state="Aprovado"],
+  .status-badge[data-state="Piloto Aprovado"] { background: var(--ok-bg); color: var(--ok-ink); }
   .status-badge[data-state="Ajustar"] { background: var(--warn-bg); color: var(--warn-ink); }
   .status-badge[data-state="Reprovado"] { background: var(--bad-bg); color: var(--bad-ink); }
 
@@ -176,20 +284,26 @@
     color: var(--forest);
     border: 1px solid rgba(26, 62, 52, 0.16);
   }
+  .spec-chip.is-master {
+    background: #F4ECE1;
+    color: var(--muted);
+    border: 1px solid rgba(46, 38, 33, 0.12);
+    font-weight: 600;
+  }
 
   .stage-grid {
     display: grid;
-    grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
     gap: 20px;
     align-items: start;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
   .player-col {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
     width: 100%;
-    max-width: 340px;
+    max-width: 330px;
     margin: 0 auto;
   }
   .video-shell {
@@ -199,9 +313,9 @@
     overflow: hidden;
     aspect-ratio: 9 / 16;
     width: 100%;
-    max-height: 70vh;
+    max-height: 68vh;
     border: 1.5px solid rgba(26, 62, 52, 0.18);
-    box-shadow: 0 12px 26px rgba(20, 34, 30, 0.18);
+    box-shadow: 0 12px 26px rgba(20, 34, 30, 0.16);
   }
   .video-shell video {
     width: 100%;
@@ -212,7 +326,7 @@
   }
   .play-btn {
     width: 100%;
-    min-height: 46px;
+    min-height: 45px;
     border-radius: 12px;
     border: none;
     background: var(--forest);
@@ -234,18 +348,22 @@
 
   .info-col {
     display: grid;
-    gap: 12px;
+    gap: 11px;
     min-width: 0;
   }
   .info-box {
     background: var(--surface-soft);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 14px;
+    padding: 13px 14px;
+  }
+  .piece-card.is-pilot-approved .info-box,
+  .piece-card.is-pilot-approved details.tech-details {
+    background: var(--surface);
   }
   .info-box h3 {
     margin: 0 0 6px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: .04em;
@@ -257,7 +375,7 @@
   }
   .caption-text {
     margin: 0;
-    font-size: 14px;
+    font-size: 13.8px;
     color: var(--ink);
     white-space: pre-wrap;
   }
@@ -276,10 +394,10 @@
   .sources-list {
     margin: 0;
     padding-left: 18px;
-    font-size: 13.5px;
+    font-size: 13.2px;
     color: var(--muted);
   }
-  .sources-list li { margin-bottom: 3px; }
+  .sources-list li { margin-bottom: 2px; }
 
   .ratio-bar {
     display: flex;
@@ -287,10 +405,10 @@
     border-radius: 999px;
     overflow: hidden;
     background: #E8E0D2;
-    margin: 8px 0 6px;
+    margin: 7px 0 6px;
   }
-  .ratio-anim { background: var(--terra); width: 33.9%; }
-  .ratio-real { background: var(--sage); width: 66.1%; }
+  .ratio-anim { background: var(--terra); }
+  .ratio-real { background: var(--sage); }
   .ratio-legend {
     display: flex;
     justify-content: space-between;
@@ -312,11 +430,11 @@
     background: var(--surface-soft);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 12px 14px;
+    padding: 11px 14px;
   }
   details.tech-details summary {
     cursor: pointer;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 800;
     color: var(--forest);
     list-style: none;
@@ -338,12 +456,12 @@
 
   .review-box {
     border-top: 1px solid var(--border);
-    padding-top: 16px;
+    padding-top: 14px;
     display: grid;
     gap: 10px;
   }
   .review-heading {
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 800;
     color: var(--forest);
     margin: 0;
@@ -354,12 +472,12 @@
     gap: 8px;
   }
   .dec-btn {
-    min-height: 46px;
+    min-height: 45px;
     border-radius: 12px;
     border: 1.5px solid var(--border);
     background: #FFFDF9;
     color: var(--ink);
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 800;
     cursor: pointer;
     padding: 10px 8px;
@@ -390,7 +508,7 @@
   }
   .note-label textarea {
     width: 100%;
-    min-height: 76px;
+    min-height: 70px;
     border-radius: 12px;
     border: 1.5px solid var(--border);
     padding: 10px 12px;
@@ -433,7 +551,7 @@
     z-index: 20;
   }
   .dock-inner {
-    max-width: 900px;
+    max-width: 940px;
     margin: 0 auto;
     display: flex;
     align-items: center;
@@ -468,7 +586,7 @@
   }
   #manualWrap textarea {
     width: 100%;
-    min-height: 110px;
+    min-height: 120px;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12.5px;
     border-radius: 10px;
@@ -494,18 +612,25 @@
       </div>
       <span class="pill-head">Casa Calma · @claracasacalma</span>
     </div>
-    <h1 id="lotTitle">Orgânico IG · Piloto Estético 30:70</h1>
-    <p id="lotSubtitle">Piloto <strong>Reel 01 (Do-In)</strong> para validar a estética 30:70 (33,9% animações editoriais HyperFrames/GSAP + 66,1% Pexels reais, 0% IA) antes de produzir os outros 29 Reels da série orgânica.</p>
+    <h1>Orgânico IG · Série 30 Reels (30:70)</h1>
+    <p><strong>Bloco 1 completo no ar:</strong> novos <strong>Reels 02 a 05</strong> prontos no topo com áudio calmo (sem aceleração, 35,6s a 40,5s, 0% IA) + <strong>Reel 01 (Do-In)</strong> preservado como Piloto Aprovado. A mesma página recebe os Blocos 2 a 6 conforme ficarem prontos.</p>
   </div>
 </header>
 
 <main>
-  <section class="summary-bar" aria-label="Resumo do lote">
-    <div class="summary-info">
-      <strong id="progressCount">Reel 01 (v2) aguardando avaliação</strong>
-      <span>Marca: Casa Calma · por Clara Mendes · Conteúdo orgânico 100% White · Sem login obrigatório</span>
+  <section class="summary-bar" aria-label="Resumo da série">
+    <div class="summary-top">
+      <div class="summary-info">
+        <strong id="progressCount">Bloco 1 · 4 novos Reels aguardando avaliação</strong>
+        <span>Marca: Casa Calma · por Clara Mendes · 6 Blocos Temáticos (30 Reels) · Sem login obrigatório</span>
+      </div>
+      <span class="meta-pill">5 / 30 Reels publicados</span>
     </div>
-    <span class="meta-pill">1 piloto · Série 30 Reels</span>
+    <nav class="quick-nav" id="quickNav" aria-label="Atalhos dos Reels publicados"></nav>
+  </section>
+
+  <section class="block-tabs-wrap" aria-label="Filtro por Bloco Temático">
+    <div class="block-tabs" id="blockTabs" role="tablist"></div>
   </section>
 
   <div id="piecesContainer"></div>
@@ -519,7 +644,7 @@
 <div class="sticky-dock">
   <div class="dock-inner">
     <div class="dock-status">
-      <strong id="dockTitle">Reel 01 (v2) aguardando avaliação</strong>
+      <strong id="dockTitle">Bloco 1 · 4 novos Reels aguardando avaliação</strong>
       <span id="copyFeedback" role="status">Pareceres salvos localmente neste aparelho.</span>
     </div>
     <button type="button" class="copy-btn" id="copyBtn">Copiar pareceres</button>
@@ -530,24 +655,173 @@
 (() => {
   const LOT_DATA = {
     storageKey: 'central:/lote/casa-calma/organico-ig:pareceres',
-    reportHeader: 'Casa Calma · Orgânico IG · Piloto Estético 30:70',
+    reportHeader: 'Casa Calma · Orgânico IG · Série 30 Reels (30:70)',
+    blocks: [
+      { id: 'all', shortLabel: 'Todos', title: 'Todos os Blocos', range: '01–30', totalCount: 30 },
+      { id: 'bloco-01', shortLabel: 'Bloco 1 · Automassagem', title: 'Bloco 1 · Automassagem no Dia a Dia', range: '01–05', totalCount: 5, statusNote: '5/5 publicados (Reel 01 aprovado + Reels 02–05 para revisar)' },
+      { id: 'bloco-02', shortLabel: 'Bloco 2 · Bem-Estar', title: 'Bloco 2 · Bem-Estar e Alívio do Estresse', range: '06–10', totalCount: 5, statusNote: 'Em montagem 30:70 (13/13 clipes Pexels já aprovados).' },
+      { id: 'bloco-03', shortLabel: 'Bloco 3 · Mobilidade', title: 'Bloco 3 · Articulações, Rigidez e Mobilidade', range: '11–15', totalCount: 5, statusNote: 'Em curadoria Pexels (0% IA).' },
+      { id: 'bloco-04', shortLabel: 'Bloco 4 · Casal', title: 'Bloco 4 · Intimidade e Conexão do Casal', range: '16–20', totalCount: 5, statusNote: 'Na fila de produção.' },
+      { id: 'bloco-05', shortLabel: 'Bloco 5 · Sono', title: 'Bloco 5 · Sono e Desaceleração Noturna', range: '21–25', totalCount: 5, statusNote: 'Na fila de produção.' },
+      { id: 'bloco-06', shortLabel: 'Bloco 6 · Rotina', title: 'Bloco 6 · Rotina Moderna: Telas e Circulação', range: '26–30', totalCount: 5, statusNote: 'Na fila de produção.' }
+    ],
     pieces: [
       {
+        id: 'REEL-02-MANDIBULA-v1',
+        shortCode: 'Reel 02',
+        blockId: 'bloco-01',
+        reportCode: 'Reel 02 (Mandíbula)',
+        title: 'Reel 02 · O flagra silencioso da mandíbula',
+        subtitle: 'Bloco 1 · Automassagem no Dia a Dia · Bruxismo de vigília e posição real de descanso',
+        defaultDecision: 'Pendente',
+        emptyBadge: 'Novo · Para revisar',
+        isPilotApproved: false,
+        videoSrc: '/casa-calma/organico-ig/assets/reel-02-mandibula.mp4',
+        posterSrc: '/casa-calma/organico-ig/assets/reel-02-mandibula.jpg',
+        playerHint: 'Prévia web 720×1280 otimizada para 4G · Master 1080×1920 preservado para postagem',
+        specs: [
+          { label: '38,63 s · Áudio calmo', accent: true },
+          { label: '29,3% GSAP / 70,7% Pexels', accent: true },
+          { label: '0% IA', accent: true },
+          { label: 'ElevenLabs · voz lucia (0.80x)' },
+          { label: '-14,3 LUFS · -1,7 dBTP' },
+          { label: 'Master 1080×1920 preservado para postagem', master: true }
+        ],
+        ratio: { anim: 29.3, real: 70.7 },
+        caption: 'Bruxismo de vigília e mandíbula tensa: em repouso, os dentes precisam ficar desencostados com a língua suave no céu da boca. Veja a pausa de 2 minutos no masseter. #bruxismodevigilia #mandibula #automassagemfacial #bemestardiario',
+        sources: [
+          'Sociedade Brasileira de Disfunção Temporomandibular e Dor Orofacial (SBDOF)',
+          'G1',
+          'UOL VivaBem'
+        ],
+        details: [
+          'Áudio calmo sem aceleração (speed 0.80, atempo 1.00, pausas respiratórias limpas de ~0,52s entre telas; 38,63s totais).',
+          'Estrutura 30:70: Tela 2 (diagrama dentes livres + língua no céu da boca, selo SBDOF) e Tela 3a (masseter/têmporas) em GSAP + Pexels reais nas cenas de prática.',
+          'QA Técnico e Olho Humano aprovados: 0 erros no HyperFrames (7/7 camadas), margem do Q07 conferida e master 1080×1920 preservado em disco.'
+        ]
+      },
+      {
+        id: 'REEL-03-CAFE16H-v1',
+        shortCode: 'Reel 03',
+        blockId: 'bloco-01',
+        reportCode: 'Reel 03 (Café 16h · Trapézio)',
+        title: 'Reel 03 · O terceiro café das 16h',
+        subtitle: 'Bloco 1 · Automassagem no Dia a Dia · Pausa de 5 minutos na nuca e no trapézio',
+        defaultDecision: 'Pendente',
+        emptyBadge: 'Novo · Para revisar',
+        isPilotApproved: false,
+        videoSrc: '/casa-calma/organico-ig/assets/reel-03-cafe-16h.mp4',
+        posterSrc: '/casa-calma/organico-ig/assets/reel-03-cafe-16h.jpg',
+        playerHint: 'Prévia web 720×1280 otimizada para 4G · Master 1080×1920 preservado para postagem',
+        specs: [
+          { label: '36,04 s · Áudio calmo', accent: true },
+          { label: '34,6% GSAP / 65,4% Pexels', accent: true },
+          { label: '0% IA', accent: true },
+          { label: 'ElevenLabs · voz lucia (0.80x)' },
+          { label: '-14,3 LUFS · -1,7 dBTP' },
+          { label: 'Master 1080×1920 preservado para postagem', master: true }
+        ],
+        ratio: { anim: 34.6, real: 65.4 },
+        caption: 'Cansaço das 16h no trabalho ou home office: antes do terceiro café, experimente 5 minutos de automassagem na nuca e no trapézio sem sair da cadeira. #pausanotrabalho #ombrostensos #automassagem #rotinadebemestar',
+        sources: [
+          'UFJF',
+          'UOL VivaBem',
+          'Secretaria de Saúde do DF (SES-DF)'
+        ],
+        details: [
+          'Áudio calmo sem aceleração (speed 0.80, atempo 1.00, pausas limpas entre telas; 36,04s totais).',
+          'Estrutura 30:70: Tela 2 (contraste cafeína vs. nó no trapézio) e Tela 3a (card UFJF / SES-DF 5 min) em GSAP + Pexels reais na cadeira, nuca e ombro.',
+          'QA Técnico e Olho Humano aprovados: 0 erros no HyperFrames, crops 9:16 limpos sem centro vazio e master 1080×1920 preservado.'
+        ]
+      },
+      {
+        id: 'REEL-04-POLEGAR-v1',
+        shortCode: 'Reel 04',
+        blockId: 'bloco-01',
+        reportCode: 'Reel 04 (Polegar · Smartphone)',
+        title: 'Reel 04 · A maratona invisível do seu polegar',
+        subtitle: 'Bloco 1 · Automassagem no Dia a Dia · Smartphone thumb e pausa de 1 minuto nas mãos',
+        defaultDecision: 'Pendente',
+        emptyBadge: 'Novo · Para revisar',
+        isPilotApproved: false,
+        videoSrc: '/casa-calma/organico-ig/assets/reel-04-polegar.mp4',
+        posterSrc: '/casa-calma/organico-ig/assets/reel-04-polegar.jpg',
+        playerHint: 'Prévia web 720×1280 otimizada para 4G · Master 1080×1920 preservado para postagem',
+        specs: [
+          { label: '35,62 s · Áudio calmo', accent: true },
+          { label: '31,0% GSAP / 69,0% Pexels', accent: true },
+          { label: '0% IA', accent: true },
+          { label: 'ElevenLabs · voz lucia (0.80x)' },
+          { label: '-14,3 LUFS · -1,7 dBTP' },
+          { label: 'Master 1080×1920 preservado para postagem', master: true }
+        ],
+        ratio: { anim: 31.0, real: 69.0 },
+        caption: 'Mãos e polegares cansados do celular e do teclado (smartphone thumb): 1 minuto de automassagem suave na base do polegar alivia a fadiga cotidiana. #automassagemnasmaos #ergonomia #bemestardigital #autocuidado',
+        sources: [
+          'Harvard Health Publishing',
+          'Mayo Clinic'
+        ],
+        details: [
+          'Áudio calmo sem aceleração (speed 0.80, atempo 1.00, pausas limpas entre telas; 35,62s totais).',
+          'Estrutura 30:70: Tela 2 (diagrama minimalista da região tenar/base do polegar, selo Harvard Health / Mayo Clinic) + Pexels reais de feed real, teclado e automassagem na palma/punho.',
+          'QA Técnico e Olho Humano aprovados: 0 erros no HyperFrames, zero tela branca no celular e master 1080×1920 preservado.'
+        ]
+      },
+      {
+        id: 'REEL-05-ABDOMEN-v1',
+        shortCode: 'Reel 05',
+        blockId: 'bloco-01',
+        reportCode: 'Reel 05 (Abdominal Horário)',
+        title: 'Reel 05 · O sentido certo de passar a mão na barriga',
+        subtitle: 'Bloco 1 · Automassagem no Dia a Dia · Trajeto anatômico no sentido horário pós-banho',
+        defaultDecision: 'Pendente',
+        emptyBadge: 'Novo · Para revisar',
+        isPilotApproved: false,
+        videoSrc: '/casa-calma/organico-ig/assets/reel-05-abdomen.mp4',
+        posterSrc: '/casa-calma/organico-ig/assets/reel-05-abdomen.jpg',
+        playerHint: 'Prévia web 720×1280 otimizada para 4G · Master 1080×1920 preservado para postagem',
+        specs: [
+          { label: '40,53 s · Áudio calmo', accent: true },
+          { label: '34,9% GSAP / 65,1% Pexels', accent: true },
+          { label: '0% IA', accent: true },
+          { label: 'ElevenLabs · voz lucia (0.80x)' },
+          { label: '-14,0 LUFS · -1,5 dBTP' },
+          { label: 'Master 1080×1920 preservado para postagem', master: true }
+        ],
+        ratio: { anim: 34.9, real: 65.1 },
+        caption: 'Automassagem abdominal no sentido horário: por que a direção certa acompanha o intestino grosso e como fazer 2 minutos suaves depois do banho. #massagemabdominal #rotinanoturna #autocuidado #casacalma',
+        sources: [
+          'Lämås et al. (2009, International Journal of Nursing Studies, Universidade de Umeå / PubMed)',
+          'G1'
+        ],
+        details: [
+          'Áudio calmo sem aceleração (speed 0.80, atempo 1.00, pausas limpas entre telas; 40,53s totais).',
+          'Estrutura 30:70: Tela 2 (diagrama anatômico minimalista com seta contínua no sentido horário) e Tela 3a (card estudo sueco Lämås, 2009 · 60 adultos) em GSAP + Pexels reais 100% White.',
+          'QA Técnico e Olho Humano aprovados: 0 erros no HyperFrames, conformidade 100% White e master 1080×1920 preservado.'
+        ]
+      },
+      {
         id: 'REEL-01-DOIN-v2',
+        shortCode: 'Reel 01',
+        blockId: 'bloco-01',
         reportCode: 'Reel 01 (Do-In · v2)',
         title: 'Reel 01 · Do-In ("o caminho de casa")',
-        subtitle: 'Bloco 1 · Automassagem no Dia a Dia · Piloto estético 30:70 (0% IA)',
-        emptyBadge: 'V2 · Para revisar agora',
+        subtitle: 'Bloco 1 · Automassagem no Dia a Dia · Piloto estético 30:70 aprovado',
+        defaultDecision: 'Aprovar',
+        emptyBadge: 'Piloto Aprovado',
+        approvedBadge: 'Piloto Aprovado',
+        isPilotApproved: true,
         videoSrc: '/casa-calma/organico-ig/assets/reel-01-do-in.mp4',
         posterSrc: '/casa-calma/organico-ig/assets/reel-01-do-in.jpg',
+        playerHint: 'Master 1080×1920 preservado · Piloto estético aprovado',
         specs: [
-          { label: 'Revisão v2', accent: true },
-          { label: '25,8 s' },
-          { label: '1080×1920 · 30 fps' },
-          { label: '33,9% animações editoriais / 66,1% Pexels', accent: true },
+          { label: 'Piloto Aprovado', accent: true },
+          { label: '25,80 s' },
+          { label: '33,9% GSAP / 66,1% Pexels', accent: true },
           { label: '0% IA', accent: true },
           { label: 'ElevenLabs · voz lucia' },
-          { label: '-14,0 LUFS · -1,5 dBTP' }
+          { label: '-14,0 LUFS · -1,5 dBTP' },
+          { label: 'Master 1080×1920 preservado para postagem', master: true }
         ],
         ratio: { anim: 33.9, real: 66.1 },
         caption: 'Automassagem Do-In em 3 minutos: o "caminho de casa" para aliviar a tensão no expediente usando só as próprias mãos. Conteúdo de bem-estar cotidiano. #doin #automassagem #autocuidadoemcasa #casacalma',
@@ -557,13 +831,14 @@
           'Secretaria de Saúde do DF (SES-DF)'
         ],
         details: [
-          'Proporção real medida: 8,74s de animações editoriais HyperFrames/GSAP (Tela 2 Do-In + Tela 3a Diagrama Fiocruz) e 17,06s de 7 clipes Pexels reais harmonizados.',
-          'Locução ElevenLabs voz lucia (eleven_multilingual_v2, atempo 1,00) + trilha Serene View (Mixkit #443, -25 dB) + 3 micro-SFX orgânicos licenciados.',
-          'Ajustes v2 validados no QA visual: telas animadas cheias desde 0,18–0,65s (zero centro vazio), legendas ampliadas para 42px centralizadas na safe zone do Reels e corte exato para P07 em "Sem maca e sem fila".'
+          'Piloto estético 30:70 aprovado por José (base visual para os Reels 02–30, que agora adotam áudio calmo sem aceleração).',
+          'Proporção medida: 8,74s de animações editoriais HyperFrames/GSAP + 17,06s de 7 clipes Pexels reais harmonizados.'
         ]
       }
     ]
   };
+
+  let activeBlock = 'all';
 
   const loadState = () => {
     try { return JSON.parse(localStorage.getItem(LOT_DATA.storageKey) || '{}'); }
@@ -587,9 +862,17 @@
     return m > 0 ? `${m}m${r}s` : `${s.toFixed(1)}s`;
   };
 
+  const getDecision = (piece) => {
+    const saved = state[piece.id]?.decision;
+    return saved || piece.defaultDecision;
+  };
+
   const choiceToBadge = (piece, choice) => {
     if (!choice || choice === 'Pendente') return piece.emptyBadge;
-    if (choice === 'Aprovar') return 'Aprovado';
+    if (choice === 'Aprovar') {
+      if (!state[piece.id]?.decision && piece.approvedBadge) return piece.approvedBadge;
+      return 'Aprovado';
+    }
     if (choice === 'Reprovar') return 'Reprovado';
     return choice;
   };
@@ -600,21 +883,63 @@
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-  const container = document.getElementById('piecesContainer');
-  container.innerHTML = LOT_DATA.pieces.map((p, idx) => {
-    const vidId = `vid-${idx}`;
+  const renderQuickNav = () => {
+    const nav = document.getElementById('quickNav');
+    nav.innerHTML = LOT_DATA.pieces.map(p => {
+      const cls = p.isPilotApproved ? 'is-approved' : 'is-new';
+      const suffix = p.isPilotApproved ? ' (piloto aprovado)' : ' (novo)';
+      return `<a class="${cls}" href="#${esc(p.id.toLowerCase())}" data-jump-block="${esc(p.blockId)}">${esc(p.shortCode)}${suffix}</a>`;
+    }).join('');
+    nav.querySelectorAll('a[data-jump-block]').forEach(a => {
+      a.addEventListener('click', () => {
+        if (activeBlock !== 'all' && activeBlock !== a.dataset.jumpBlock) {
+          activeBlock = a.dataset.jumpBlock;
+          renderTabs();
+          renderPieces();
+        }
+      });
+    });
+  };
+
+  const renderTabs = () => {
+    const tabsEl = document.getElementById('blockTabs');
+    tabsEl.innerHTML = LOT_DATA.blocks.map(b => {
+      const readyCount = b.id === 'all'
+        ? LOT_DATA.pieces.length
+        : LOT_DATA.pieces.filter(p => p.blockId === b.id).length;
+      const upcomingClass = b.id !== 'all' && readyCount === 0 ? ' is-upcoming' : '';
+      return `
+        <button type="button" class="block-tab${upcomingClass}" role="tab" aria-selected="${activeBlock === b.id ? 'true' : 'false'}" data-block-tab="${esc(b.id)}">
+          <span>${esc(b.shortLabel)}</span>
+          <span class="tab-count">${readyCount}/${b.totalCount}</span>
+        </button>
+      `;
+    }).join('');
+
+    tabsEl.querySelectorAll('[data-block-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeBlock = btn.dataset.blockTab;
+        renderTabs();
+        renderPieces();
+      });
+    });
+  };
+
+  const pieceCardHTML = (p, idx) => {
+    const vidId = `vid-${p.id.toLowerCase()}-${idx}`;
+    const cardClass = p.isPilotApproved ? 'piece-card is-pilot-approved' : 'piece-card';
     return `
-      <article class="piece-card" id="${esc(p.id.toLowerCase())}" data-piece-id="${esc(p.id)}">
+      <article class="${cardClass}" id="${esc(p.id.toLowerCase())}" data-piece-id="${esc(p.id)}">
         <div class="piece-head">
           <div class="piece-title-group">
             <h2>${esc(p.title)}</h2>
             <p class="piece-sub">${esc(p.subtitle)}</p>
           </div>
-          <span class="status-badge" data-badge-for="${esc(p.id)}" data-state="${esc(p.emptyBadge)}">${esc(p.emptyBadge)}</span>
+          <span class="status-badge" data-badge-for="${esc(p.id)}" data-state="${esc(choiceToBadge(p, getDecision(p)))}">${esc(choiceToBadge(p, getDecision(p)))}</span>
         </div>
 
         <div class="piece-specs">
-          ${p.specs.map(s => `<span class="spec-chip${s.accent ? ' is-accent' : ''}">${esc(s.label)}</span>`).join('')}
+          ${p.specs.map(s => `<span class="spec-chip${s.accent ? ' is-accent' : ''}${s.master ? ' is-master' : ''}">${esc(s.label)}</span>`).join('')}
         </div>
 
         <div class="stage-grid">
@@ -624,21 +949,19 @@
                 <source src="${esc(p.videoSrc)}" type="video/mp4"/>
               </video>
             </div>
-            <button type="button" class="play-btn" data-toggle-video="${vidId}" data-label-play="▶ Tocar Reel 01 (com som)" data-label-pause="❚❚ Pausar Reel 01">▶ Tocar Reel 01 (com som)</button>
-            <p class="player-hint">Formato 9:16 real · 14,9 MB · áudio masterizado em -14,0 LUFS</p>
+            <button type="button" class="play-btn" data-toggle-video="${vidId}" data-label-play="▶ Tocar ${esc(p.shortCode)} (com som)" data-label-pause="❚❚ Pausar ${esc(p.shortCode)}">▶ Tocar ${esc(p.shortCode)} (com som)</button>
+            <p class="player-hint">${esc(p.playerHint)}</p>
           </div>
 
           <div class="info-col">
             <div class="info-box">
-              <h3>
-                <span>Proporção 30:70 medida (0% IA)</span>
-              </h3>
-              <div class="ratio-bar" aria-label="33,9% animações editoriais e 66,1% Pexels reais">
+              <h3><span>Proporção 30:70 medida (0% IA)</span></h3>
+              <div class="ratio-bar" aria-label="${p.ratio.anim}% animações editoriais e ${p.ratio.real}% Pexels reais">
                 <div class="ratio-anim" style="width:${p.ratio.anim}%"></div>
                 <div class="ratio-real" style="width:${p.ratio.real}%"></div>
               </div>
               <div class="ratio-legend">
-                <span><span class="dot" style="background:var(--terra)"></span><strong>${p.ratio.anim}%</strong> animações editoriais (HyperFrames/GSAP)</span>
+                <span><span class="dot" style="background:var(--terra)"></span><strong>${p.ratio.anim}%</strong> animações editoriais (GSAP)</span>
                 <span><span class="dot" style="background:var(--sage)"></span><strong>${p.ratio.real}%</strong> cenas Pexels reais</span>
               </div>
             </div>
@@ -659,7 +982,7 @@
             </div>
 
             <details class="tech-details">
-              <summary>Ficha técnica e ajustes v2 pós-QA</summary>
+              <summary>Ficha técnica e detalhes da montagem</summary>
               <ul class="tech-list">
                 ${p.details.map(item => `<li>${esc(item)}</li>`).join('')}
               </ul>
@@ -668,15 +991,15 @@
         </div>
 
         <div class="review-box">
-          <p class="review-heading">Parecer do piloto estético (libera ou ajusta o padrão para os outros 29 Reels)</p>
+          <p class="review-heading">${p.isPilotApproved ? 'Parecer registrado (Piloto Aprovado — pode adicionar nota se desejar)' : 'Parecer desta peça'}</p>
           <div class="decision-row" role="group" aria-label="Parecer ${esc(p.reportCode)}">
             <button type="button" class="dec-btn" data-piece="${esc(p.id)}" data-choice="Aprovar" aria-pressed="false">Aprovar</button>
             <button type="button" class="dec-btn" data-piece="${esc(p.id)}" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
             <button type="button" class="dec-btn" data-piece="${esc(p.id)}" data-choice="Reprovar" aria-pressed="false">Reprovar</button>
           </div>
           <label class="note-label">
-            Comentário / ajustes de estética (opcional)
-            <textarea data-note="${esc(p.id)}" maxlength="2000" placeholder="Ex.: Estética 30:70 aprovada para os próximos 29 Reels, ou ajuste pontual desejado..."></textarea>
+            Comentário / ajustes (opcional)
+            <textarea data-note="${esc(p.id)}" maxlength="2000" placeholder="Anote o que aprovou ou o que precisa ajustar neste Reel..."></textarea>
           </label>
           <div class="note-tools">
             <span data-time-label="${esc(p.id)}">Sem tempo marcado</span>
@@ -685,12 +1008,48 @@
         </div>
       </article>
     `;
-  }).join('');
+  };
 
-  const renderUI = () => {
+  const renderPieces = () => {
+    const container = document.getElementById('piecesContainer');
+    const visible = activeBlock === 'all'
+      ? LOT_DATA.pieces
+      : LOT_DATA.pieces.filter(p => p.blockId === activeBlock);
+
+    if (visible.length === 0) {
+      const blk = LOT_DATA.blocks.find(b => b.id === activeBlock);
+      container.innerHTML = `
+        <section class="empty-block-card">
+          <h2>${esc(blk ? blk.title : 'Bloco em produção')}</h2>
+          <p>${esc(blk && blk.statusNote ? blk.statusNote : 'Os 5 Reels deste bloco entram aqui assim que passarem no QA visual.')}</p>
+        </section>
+      `;
+      syncReviewUI();
+      return;
+    }
+
+    const activePieces = visible.filter(p => !p.isPilotApproved);
+    const pilotPieces = visible.filter(p => p.isPilotApproved);
+
+    let html = '';
+    if (activePieces.length > 0) {
+      html += `<div class="section-divider">Para revisar agora · Bloco 1 (Reels 02 a 05 · Áudio calmo)</div>`;
+      html += activePieces.map((p, i) => pieceCardHTML(p, i)).join('');
+    }
+    if (pilotPieces.length > 0) {
+      html += `<div class="section-divider">Piloto aprovado · Base estética 30:70</div>`;
+      html += pilotPieces.map((p, i) => pieceCardHTML(p, activePieces.length + i)).join('');
+    }
+
+    container.innerHTML = html;
+    bindPieceEvents();
+    syncReviewUI();
+  };
+
+  const syncReviewUI = () => {
     for (const p of LOT_DATA.pieces) {
       const entry = state[p.id] || {};
-      const choice = entry.decision || 'Pendente';
+      const choice = getDecision(p);
       const label = choiceToBadge(p, choice);
 
       const badge = document.querySelector(`[data-badge-for="${p.id}"]`);
@@ -716,99 +1075,105 @@
       }
     }
 
-    const first = LOT_DATA.pieces[0];
-    const dec = (state[first.id] || {}).decision || 'Pendente';
-    const summary = dec === 'Pendente'
-      ? 'Reel 01 (v2) aguardando avaliação'
-      : `Reel 01 (v2): ${choiceToBadge(first, dec)} · pronto para copiar`;
+    const reviewables = LOT_DATA.pieces.filter(p => !p.isPilotApproved);
+    const doneCount = reviewables.filter(p => getDecision(p) !== 'Pendente').length;
+    const summary = doneCount === 0
+      ? `Bloco 1 · ${reviewables.length} novos Reels aguardando avaliação`
+      : doneCount === reviewables.length
+        ? `Bloco 1 · ${doneCount}/${reviewables.length} novos avaliados · pronto para copiar`
+        : `Bloco 1 · ${doneCount} de ${reviewables.length} novos avaliados`;
     document.getElementById('progressCount').textContent = summary;
     document.getElementById('dockTitle').textContent = summary;
   };
 
-  document.querySelectorAll('.dec-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.piece;
-      const choice = btn.dataset.choice;
-      const prev = state[id] || {};
-      state[id] = {
-        ...prev,
-        decision: prev.decision === choice ? 'Pendente' : choice,
-        updatedAt: new Date().toISOString()
-      };
-      saveState();
-      renderUI();
+  const bindPieceEvents = () => {
+    document.querySelectorAll('.dec-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.piece;
+        const choice = btn.dataset.choice;
+        const piece = LOT_DATA.pieces.find(x => x.id === id);
+        const prev = state[id] || {};
+        const current = getDecision(piece);
+        state[id] = {
+          ...prev,
+          decision: current === choice ? 'Pendente' : choice,
+          updatedAt: new Date().toISOString()
+        };
+        saveState();
+        syncReviewUI();
+      });
     });
-  });
 
-  document.querySelectorAll('textarea[data-note]').forEach(ta => {
-    ta.addEventListener('input', () => {
-      const id = ta.dataset.note;
-      state[id] = { ...(state[id] || {}), note: ta.value, updatedAt: new Date().toISOString() };
-      saveState();
+    document.querySelectorAll('textarea[data-note]').forEach(ta => {
+      ta.addEventListener('input', () => {
+        const id = ta.dataset.note;
+        state[id] = { ...(state[id] || {}), note: ta.value, updatedAt: new Date().toISOString() };
+        saveState();
+      });
     });
-  });
 
-  document.querySelectorAll('[data-mark-time]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.markTime;
-      const vid = document.getElementById(btn.dataset.video);
-      if (!vid) return;
-      state[id] = { ...(state[id] || {}), seconds: Number(vid.currentTime.toFixed(1)), updatedAt: new Date().toISOString() };
-      saveState();
-      renderUI();
+    document.querySelectorAll('[data-mark-time]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.markTime;
+        const vid = document.getElementById(btn.dataset.video);
+        if (!vid) return;
+        state[id] = { ...(state[id] || {}), seconds: Number(vid.currentTime.toFixed(1)), updatedAt: new Date().toISOString() };
+        saveState();
+        syncReviewUI();
+      });
     });
-  });
 
-  document.querySelectorAll('[data-copy-caption]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const piece = LOT_DATA.pieces.find(x => x.id === btn.dataset.copyCaption);
-      if (!piece) return;
-      try {
-        await navigator.clipboard.writeText(piece.caption);
-        btn.textContent = 'Legenda copiada';
-        setTimeout(() => { btn.textContent = 'Copiar legenda'; }, 2000);
-      } catch {
-        btn.textContent = 'Selecione o texto';
-      }
+    document.querySelectorAll('[data-copy-caption]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const piece = LOT_DATA.pieces.find(x => x.id === btn.dataset.copyCaption);
+        if (!piece) return;
+        try {
+          await navigator.clipboard.writeText(piece.caption);
+          btn.textContent = 'Legenda copiada';
+          setTimeout(() => { btn.textContent = 'Copiar legenda'; }, 2000);
+        } catch {
+          btn.textContent = 'Selecione o texto';
+        }
+      });
     });
-  });
 
-  const allVideos = Array.from(document.querySelectorAll('video'));
-  const syncButton = (vid) => {
-    const btn = document.querySelector(`[data-toggle-video="${vid.id}"]`);
-    if (!btn) return;
-    const playing = !vid.paused && !vid.ended;
-    btn.textContent = playing ? btn.dataset.labelPause : btn.dataset.labelPlay;
-    btn.classList.toggle('is-playing', playing);
+    const allVideos = Array.from(document.querySelectorAll('video'));
+    const syncButton = (vid) => {
+      const btn = document.querySelector(`[data-toggle-video="${vid.id}"]`);
+      if (!btn) return;
+      const playing = !vid.paused && !vid.ended;
+      btn.textContent = playing ? btn.dataset.labelPause : btn.dataset.labelPlay;
+      btn.classList.toggle('is-playing', playing);
+    };
+
+    allVideos.forEach(vid => {
+      vid.addEventListener('play', () => {
+        allVideos.forEach(other => { if (other !== vid && !other.paused) other.pause(); });
+        syncButton(vid);
+      });
+      vid.addEventListener('pause', () => syncButton(vid));
+      vid.addEventListener('ended', () => syncButton(vid));
+    });
+
+    document.querySelectorAll('[data-toggle-video]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const vid = document.getElementById(btn.dataset.toggleVideo);
+        if (!vid) return;
+        if (vid.paused || vid.ended) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      });
+    });
   };
-
-  allVideos.forEach(vid => {
-    vid.addEventListener('play', () => {
-      allVideos.forEach(other => { if (other !== vid && !other.paused) other.pause(); });
-      syncButton(vid);
-    });
-    vid.addEventListener('pause', () => syncButton(vid));
-    vid.addEventListener('ended', () => syncButton(vid));
-  });
-
-  document.querySelectorAll('[data-toggle-video]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const vid = document.getElementById(btn.dataset.toggleVideo);
-      if (!vid) return;
-      if (vid.paused || vid.ended) {
-        vid.play().catch(() => {});
-      } else {
-        vid.pause();
-      }
-    });
-  });
 
   document.getElementById('copyBtn').addEventListener('click', async () => {
     const lines = [
       LOT_DATA.reportHeader,
       ...LOT_DATA.pieces.map(p => {
         const e = state[p.id] || {};
-        const dec = choiceToBadge(p, e.decision || 'Pendente');
+        const dec = choiceToBadge(p, getDecision(p));
         const time = e.seconds != null ? ` · @${formatTime(e.seconds)}` : '';
         const note = e.note && e.note.trim() ? ` | ${e.note.trim()}` : '';
         return `- ${p.reportCode}: ${dec}${time}${note}`;
@@ -833,7 +1198,9 @@
     }
   });
 
-  renderUI();
+  renderQuickNav();
+  renderTabs();
+  renderPieces();
 })();
 </script>
 </body>
