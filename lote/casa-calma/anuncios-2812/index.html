@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="robots" content="noindex, nofollow, noarchive"/>
-<title>Casa Calma · Vídeo 1 Pronto (Mãe no sofá · 28/12)</title>
+<title>Casa Calma · Anúncios 28/12 (V2 e V3 Prontos · V1 Aprovado)</title>
 <style>
   :root {
     --green: #1D6B55;
@@ -108,7 +108,7 @@
     margin: 0 0 12px;
     font-size: 14px;
     color: rgba(255, 251, 244, 0.92);
-    max-width: 720px;
+    max-width: 740px;
   }
 
   .hero-meta {
@@ -167,6 +167,12 @@
     color: var(--cream);
   }
 
+  .nav-pill.approved {
+    background: var(--ok-bg);
+    border-color: rgba(20, 99, 57, 0.25);
+    color: var(--ok-fg);
+  }
+
   /* Main layout */
   main {
     max-width: 960px;
@@ -175,7 +181,7 @@
   }
 
   .section {
-    margin-bottom: 28px;
+    margin-bottom: 26px;
     scroll-margin-top: 64px;
   }
 
@@ -219,6 +225,11 @@
     box-shadow: 0 12px 30px rgba(29, 107, 85, 0.12);
   }
 
+  .card-approved {
+    border: 2px solid #2C8A57;
+    background: #F9FDFB;
+  }
+
   .card-top {
     display: flex;
     align-items: flex-start;
@@ -254,8 +265,29 @@
   .tag-warn { background: var(--warn-bg); color: var(--warn-fg); }
   .tag-terra { background: #F8E8DF; color: #8A4421; }
 
-  /* Featured V1 layout */
-  .v1-layout {
+  .scene-summary {
+    background: var(--cream-2);
+    border-left: 3.5px solid var(--green);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+
+  .approved-banner {
+    background: var(--ok-bg);
+    border: 1px solid rgba(20, 99, 57, 0.25);
+    color: var(--ok-fg);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  /* Video layout */
+  .v-layout {
     display: grid;
     grid-template-columns: 1fr;
     gap: 16px;
@@ -263,7 +295,7 @@
   }
 
   @media (min-width: 780px) {
-    .v1-layout {
+    .v-layout {
       grid-template-columns: minmax(280px, 340px) 1fr;
       gap: 20px;
     }
@@ -277,14 +309,14 @@
     border-radius: 18px;
     overflow: hidden;
     border: 2px solid var(--forest);
-    box-shadow: 0 14px 32px rgba(22, 56, 46, 0.22);
+    box-shadow: 0 14px 32px rgba(22, 56, 46, 0.2);
   }
 
   .video-shell video {
     display: block;
     width: 100%;
     aspect-ratio: 9 / 16;
-    max-height: 76dvh;
+    max-height: 74dvh;
     background: #101A16;
     object-fit: contain;
   }
@@ -385,6 +417,7 @@
     font-size: 12px;
     font-weight: 700;
     color: var(--green);
+    white-space: nowrap;
   }
 
   .collapse-body {
@@ -475,116 +508,6 @@
     outline: 2px solid var(--green);
     outline-offset: 1px;
     background: var(--surface);
-  }
-
-  /* Waiting cards V2 / V3 */
-  .waiting-banner {
-    background: var(--warn-bg);
-    border: 1px solid rgba(138, 83, 0, 0.25);
-    color: #5E3A00;
-    border-radius: 12px;
-    padding: 10px 12px;
-    font-size: 13.5px;
-    margin-bottom: 14px;
-  }
-
-  .scene-summary {
-    background: var(--cream-2);
-    border-left: 3.5px solid var(--green);
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 13.5px;
-    margin: 0 0 12px;
-    color: var(--ink);
-  }
-
-  .view-tabs {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    background: var(--cream-2);
-    padding: 4px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-  }
-
-  .view-tab {
-    border: 0;
-    background: transparent;
-    color: var(--forest);
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 7px 11px;
-    border-radius: 9px;
-    cursor: pointer;
-    min-height: 36px;
-  }
-
-  .view-tab.active {
-    background: var(--forest);
-    color: var(--cream);
-  }
-
-  .frames-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-
-  .frames-grid[data-mode="prova"] .frame-base,
-  .frames-grid[data-mode="base"] .frame-prova {
-    display: none;
-  }
-
-  .frames-grid[data-mode="prova"],
-  .frames-grid[data-mode="base"] {
-    grid-template-columns: minmax(0, 320px);
-    justify-content: center;
-  }
-
-  .frame-box {
-    margin: 0;
-    background: var(--cream-2);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-  }
-
-  .frame-btn {
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    cursor: zoom-in;
-  }
-
-  .frame-box img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 9 / 16;
-    object-fit: cover;
-    background: #E7DFD1;
-  }
-
-  .frame-cap {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    padding: 8px 10px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--forest);
-    border-top: 1px solid var(--border);
-    background: var(--surface);
-  }
-
-  .zoom-hint {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--muted);
   }
 
   /* Ref grid */
@@ -760,206 +683,248 @@
   <div class="wrap">
     <div class="top-row">
       <a class="back-link" href="/">← Central de Revisão</a>
-      <span class="badge-ready">Vídeo 1 · Versão 3 (Hook sync + Idosa 65+ + Logo)</span>
+      <span class="badge-ready">V2 e V3 prontos · V1 aprovado</span>
     </div>
-    <h1>Casa Calma · Anúncios (28/12)</h1>
-    <p><strong>Baralho do Toque · R$ 27</strong> (100 cartas digitais + 16 roteiros + Mini-App + 3 guias de bônus). A <strong>Versão 3 do Vídeo 1 (Mãe no sofá)</strong> aplica os 3 ajustes pedidos: hook sincronizado (±0,08 s), elenco 100% idosa 65+ (Pexels 4K) e logo oficial Casa Calma no cantinho.</p>
+    <h1>Casa Calma · 3 Anúncios (28/12)</h1>
+    <p><strong>Baralho do Toque · R$ 27</strong> (100 cartas digitais + 16 roteiros + Mini-App + 3 guias de bônus). Assista ao <strong>Vídeo 2 (Pés cansados)</strong> e ao <strong>Vídeo 3 (Manda pra ele)</strong> logo abaixo com som ligado; o <strong>Vídeo 1</strong> segue arquivado como aprovado.</p>
     <div class="hero-meta">
-      <span class="meta-pill">1080×1920 · 24 fps · 31,84 s · 19,4 MB</span>
-      <span class="meta-pill">Hook sincronizado (±0,08 s)</span>
-      <span class="meta-pill">Elenco 100% idosa 65+ (Pexels 4K)</span>
-      <span class="meta-pill">Logo Casa Calma no cantinho</span>
+      <span class="meta-pill">V2 · 35,9 s · 21,8 MB · 0 Flow</span>
+      <span class="meta-pill">V3 · 27,8 s · 14,5 MB · 0 Flow</span>
+      <span class="meta-pill">100% Pexels real + GSAP + Ju Órus</span>
+      <span class="meta-pill">V1 · Aprovado e arquivado</span>
     </div>
   </div>
 </header>
 
 <nav class="quick-nav" aria-label="Navegação rápida">
   <div class="quick-nav-inner">
-    <a class="nav-pill primary" href="#video-1">1. Vídeo 1 (Assistir)</a>
-    <a class="nav-pill" href="#em-espera">2. V2 e V3 (Em espera)</a>
-    <a class="nav-pill" href="#referencias">3. Referências já aprovadas</a>
+    <a class="nav-pill primary" href="#video-2">1. Vídeo 2 (Pés cansados)</a>
+    <a class="nav-pill primary" href="#video-3">2. Vídeo 3 (Manda pra ele)</a>
+    <a class="nav-pill approved" href="#video-1">3. Vídeo 1 (Aprovado)</a>
+    <a class="nav-pill" href="#referencias">4. Voz e trilhas</a>
   </div>
 </nav>
 
 <main>
-  <!-- BLOCO 1: VÍDEO 1 FINAL EM DESTAQUE IMEDIATO -->
-  <section class="section" id="video-1">
+  <!-- BLOCO 1: VÍDEO 2 EM DESTAQUE NO TOPO -->
+  <section class="section" id="video-2">
     <div class="section-head">
-      <span class="section-kicker">Revisão Final · Portão de Aprovação</span>
-      <h2>Vídeo 1 · Mãe no sofá (Montagem Final)</h2>
-      <p>Assista com áudio ligado no celular, confira os ajustes da Versão 3 abaixo e marque seu parecer.</p>
+      <span class="section-kicker">Revisão Final · Peça 2 de 3</span>
+      <h2>Vídeo 2 · Pés cansados</h2>
+      <p>100% filmagens reais Pexels 4K nos pés + setas terracota em GSAP + voz Ju Órus + trilha Beautiful Dream (493).</p>
     </div>
 
     <article class="card card-featured">
       <div class="card-top">
         <div class="card-title-group">
+          <h3>Vídeo 2 · Pés cansados · 35,9 s · 100% Pexels 4K + GSAP + Ju Órus · 0 Flow</h3>
+          <p class="card-sub">1080×1920 · 24 fps · 35,92 s · 21,8 MB · -13,96 LUFS · faststart</p>
+        </div>
+        <span class="tag tag-gold">Pronto para aprovação</span>
+      </div>
+
+      <p class="scene-summary"><strong>O que entrou no V2:</strong> abertura na toalha/manta com a carta <em>Pés Cansados</em> no 1º quadro, leque das 5 cartas + R$ 27, 3 passos reais nos pés em Pexels 4K com setas terracota, close dos tempos, creme real de casa, 4 cartas por palavra, entrega digital e selo oficial Casa Calma no cantinho.</p>
+
+      <div class="v-layout">
+        <div class="video-shell">
+          <video controls playsinline preload="metadata" poster="./assets/img/quadro-v2-prova.webp">
+            <source src="./assets/video/v2-pes-cansados-final.mp4?v=1" type="video/mp4"/>
+            Seu navegador não conseguiu carregar o player de vídeo.
+          </video>
+          <div class="video-caption">
+            <span>V2 · 9:16 Full HD · 21,8 MB</span>
+            <a href="./assets/video/v2-pes-cansados-final.mp4?v=1" target="_blank" rel="noopener">Abrir MP4 direto</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="check-box">
+            <h4>Pontos de conferência do Vídeo 2</h4>
+            <ul class="check-list">
+              <li><strong>3 passos reais nos pés (Pexels 4K):</strong> deslize tornozelo-dedos (60 s), alongar dedos (180 s) e círculos na sola (60 s) acompanhados pelas setas terracota limpas.</li>
+              <li><strong>Zero colagem em vídeo humano:</strong> todas as cartas, tempos e fechamentos entram em b-rolls GSAP próprios, com selo discreto <em>Casa Calma · Baralho do Toque</em> no cantinho.</li>
+              <li><strong>Creme real + fechamento digital:</strong> cena real de creme nas mãos (“Serve o creme de casa”), 4 cartas por palavra e entrega imediata no WhatsApp e e-mail.</li>
+              <li class="audio-point"><strong>Escuta humana do áudio:</strong> validar ritmo da locução (Ju Órus), volume da trilha (<em>Beautiful Dream 493</em>) e legibilidade das legendas no celular.</li>
+            </ul>
+          </div>
+
+          <details class="collapse-box">
+            <summary>
+              <span>Folha QA de 16 quadros · Vídeo 2 (inspeção quadro a quadro)</span>
+              <span class="summary-hint">Abrir / ampliar</span>
+            </summary>
+            <div class="collapse-body">
+              <p class="card-sub" style="margin-top:10px;">Toque na folha abaixo para abrir em tela cheia.</p>
+              <button type="button" class="qa-sheet-btn" data-zoom="./assets/img/folha-v2-16q.png?v=1" data-caption="Vídeo 2 · Pés cansados — Folha QA 16 quadros">
+                <img src="./assets/img/folha-v2-16q.png?v=1" alt="Folha QA de 16 quadros do Vídeo 2 Pés cansados" loading="lazy"/>
+              </button>
+            </div>
+          </details>
+
+          <p class="decision-label">Seu parecer sobre o Vídeo 2 (Pés cansados):</p>
+          <div class="decision-row" role="group" aria-label="Parecer Vídeo 2">
+            <button type="button" class="dec-btn" data-key="v2_final" data-val="Aprovado">Aprovado</button>
+            <button type="button" class="dec-btn" data-key="v2_final" data-val="Ajustar">Ajustar</button>
+            <button type="button" class="dec-btn" data-key="v2_final" data-val="Reprovado">Reprovado</button>
+          </div>
+
+          <label class="sr-only" for="nota-v2-final">Observações do Vídeo 2</label>
+          <textarea id="nota-v2-final" class="note-input" rows="2" data-note="n_v2_final" placeholder="Observação ou ajuste opcional para o Vídeo 2..."></textarea>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- BLOCO 2: VÍDEO 3 EM DESTAQUE -->
+  <section class="section" id="video-3">
+    <div class="section-head">
+      <span class="section-kicker">Revisão Final · Peça 3 de 3</span>
+      <h2>Vídeo 3 · Manda pra ele</h2>
+      <p>Opção B (0 Flow): casal 50–60 anos no sofá à noite, mãos masculinas reais nos ombros vestidos, GSAP e trilha Smile (1076).</p>
+    </div>
+
+    <article class="card card-featured">
+      <div class="card-top">
+        <div class="card-title-group">
+          <h3>Vídeo 3 · Manda pra ele · 27,8 s · Opção B (0 Flow) · 100% Pexels + GSAP + Ju Órus</h3>
+          <p class="card-sub">1080×1920 · 24 fps · 27,84 s · 14,5 MB · -13,95 LUFS · faststart</p>
+        </div>
+        <span class="tag tag-gold">Pronto para aprovação</span>
+      </div>
+
+      <p class="scene-summary"><strong>O que entrou no V3:</strong> sala à noite + casal 50–60 anos no sofá com a carta <em>Ombros Tensos</em> em destaque e selo “Manda pra ele”, leque R$ 27, mãos masculinas reais nos ombros vestidos (“1 olha · 2 põe a mão · 3 segue”), close dos tempos, 5 cartas no ritmo, alívio + casal abraçado (“Hoje você. Amanhã, ele.”) e celular com a carta no WhatsApp.</p>
+
+      <div class="v-layout">
+        <div class="video-shell">
+          <video controls playsinline preload="metadata" poster="./assets/img/quadro-v3-prova.webp">
+            <source src="./assets/video/v3-manda-pra-ele-final.mp4?v=1" type="video/mp4"/>
+            Seu navegador não conseguiu carregar o player de vídeo.
+          </video>
+          <div class="video-caption">
+            <span>V3 · 9:16 Full HD · 14,5 MB</span>
+            <a href="./assets/video/v3-manda-pra-ele-final.mp4?v=1" target="_blank" rel="noopener">Abrir MP4 direto</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="check-box">
+            <h4>Pontos de conferência do Vídeo 3</h4>
+            <ul class="check-list">
+              <li><strong>Abertura natural (Opção B · 0 Flow):</strong> sala à noite + casal maduro (50–60 anos) no sofá com a carta real em destaque livre no canto esquerdo e selo “Manda pra ele”.</li>
+              <li><strong>Massagem real no ombro vestido:</strong> mãos masculinas reais nos ombros vestidos à noite (zero costas nuas, clima caseiro leve) + passos <em>1 olha · 2 põe a mão · 3 segue</em>.</li>
+              <li><strong>Fechamento WhatsApp + selo Casa Calma:</strong> 5 cartas no ritmo da fala, alívio de olhos fechados, “Hoje você. Amanhã, ele.”, carta chegando no WhatsApp e logo discreta no cantinho.</li>
+              <li class="audio-point"><strong>Escuta humana do áudio:</strong> validar tom leve da locução (Ju Órus), volume da trilha (<em>Smile 1076</em>) e ritmo dos cortes até o fechamento.</li>
+            </ul>
+          </div>
+
+          <details class="collapse-box">
+            <summary>
+              <span>Folha QA de 16 quadros · Vídeo 3 (inspeção quadro a quadro)</span>
+              <span class="summary-hint">Abrir / ampliar</span>
+            </summary>
+            <div class="collapse-body">
+              <p class="card-sub" style="margin-top:10px;">Toque na folha abaixo para abrir em tela cheia.</p>
+              <button type="button" class="qa-sheet-btn" data-zoom="./assets/img/folha-v3-16q.png?v=1" data-caption="Vídeo 3 · Manda pra ele — Folha QA 16 quadros">
+                <img src="./assets/img/folha-v3-16q.png?v=1" alt="Folha QA de 16 quadros do Vídeo 3 Manda pra ele" loading="lazy"/>
+              </button>
+            </div>
+          </details>
+
+          <p class="decision-label">Seu parecer sobre o Vídeo 3 (Manda pra ele):</p>
+          <div class="decision-row" role="group" aria-label="Parecer Vídeo 3">
+            <button type="button" class="dec-btn" data-key="v3_final" data-val="Aprovado">Aprovado</button>
+            <button type="button" class="dec-btn" data-key="v3_final" data-val="Ajustar">Ajustar</button>
+            <button type="button" class="dec-btn" data-key="v3_final" data-val="Reprovado">Reprovado</button>
+          </div>
+
+          <label class="sr-only" for="nota-v3-final">Observações do Vídeo 3</label>
+          <textarea id="nota-v3-final" class="note-input" rows="2" data-note="n_v3_final" placeholder="Observação ou ajuste opcional para o Vídeo 3..."></textarea>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- BLOCO 3: VÍDEO 1 APROVADO E ARQUIVADO (CONSULTA) -->
+  <section class="section" id="video-1">
+    <div class="section-head">
+      <span class="section-kicker">Peça 1 de 3 · Concluída</span>
+      <h2>Vídeo 1 · Mãe no sofá (Versão 3)</h2>
+      <p>Já aprovado por você e arquivado em definitivo; player mantido abaixo para consulta rápida.</p>
+    </div>
+
+    <article class="card card-approved">
+      <div class="card-top">
+        <div class="card-title-group">
           <h3>Mãe no sofá · Versão 3 (v1-mae-no-sofa-final.mp4)</h3>
           <p class="card-sub">1080×1920 · 24 fps · 31,84 s · 19,4 MB · -14,04 LUFS · faststart</p>
         </div>
-        <span class="tag tag-gold">Versão 3 · Hook sync + Idosa 65+ + Logo</span>
+        <span class="tag tag-green">APROVADO · Arquivado</span>
       </div>
 
-      <p class="scene-summary"><strong>Versão 3 · Hook sincronizado (±0,08 s) + elenco 100% idosa 65+ (Pexels 4K) + logo Casa Calma no cantinho</strong> (mantendo zero colagem por código e b-rolls GSAP limpos).</p>
+      <div class="approved-banner">
+        APROVADO · Arquivado como master oficial (Hook sincronizado ±0,08 s + elenco 100% idosa 65+ em Pexels 4K + logo Casa Calma no cantinho).
+      </div>
 
-      <div class="v1-layout">
-        <!-- Player nativo HTML5 9:16 -->
+      <div class="v-layout">
         <div class="video-shell">
           <video controls playsinline preload="metadata" poster="./assets/img/quadro-v1-prova.webp">
             <source src="./assets/video/v1-mae-no-sofa-final.mp4?v=3" type="video/mp4"/>
             Seu navegador não conseguiu carregar o player de vídeo.
           </video>
           <div class="video-caption">
-            <span>Versão 3 · 9:16 Full HD · 19,4 MB</span>
+            <span>V1 · Aprovado · 19,4 MB</span>
             <a href="./assets/video/v1-mae-no-sofa-final.mp4?v=3" target="_blank" rel="noopener">Abrir MP4 direto</a>
           </div>
         </div>
 
-        <!-- Pontos de conferência + Parecer -->
         <div>
-          <div class="check-box">
-            <h4>Pontos de conferência da Versão 3</h4>
-            <ul class="check-list">
-              <li><strong>Hook sincronizado (±0,08 s):</strong> abertura pura P1 ajustada à voz original 1.0x da Ju Órus sem colagem sobre vídeo humano.</li>
-              <li><strong>Elenco 100% idosa 65+ (Pexels 4K):</strong> tensão no ombro/pescoço, massagem real nos ombros e alívio sereno no sofá sempre com senhora idosa (zero mulher jovem, zero massagem Flow).</li>
-              <li><strong>Logo Casa Calma no cantinho + b-rolls GSAP:</strong> selo discreto vetorial (flor de lótus + <em>Casa Calma · Baralho do Toque</em>) no canto inferior direito sem encostar nas legendas, somado ao leque, close limpo e Mini-App em tela cheia.</li>
-              <li class="audio-point"><strong>Escuta humana do áudio:</strong> conferir sincronia da abertura, ritmo da locução (Ju Órus) e volume da trilha (<em>Happy Home 801</em>) no celular.</li>
-            </ul>
-          </div>
+          <p class="scene-summary" style="margin-bottom:12px;"><strong>Resumo do V1 aprovado:</strong> abertura sincronizada com Ju Órus, tensão e massagem real em idosa 65+ (Pexels 4K), senhora relaxada no sofá, b-rolls GSAP (leque, close, Mini-App e entrega digital) e selo discreto Casa Calma no cantinho.</p>
 
           <details class="collapse-box">
             <summary>
-              <span>Folha QA de 16 quadros · Versão 3 (inspeção quadro a quadro)</span>
+              <span>Folha QA de 16 quadros · Vídeo 1 (Versão 3 aprovada)</span>
               <span class="summary-hint">Abrir / ampliar</span>
             </summary>
             <div class="collapse-body">
               <p class="card-sub" style="margin-top:10px;">Toque na folha abaixo para abrir em tela cheia.</p>
-              <button type="button" class="qa-sheet-btn" data-zoom="./assets/img/folha-final-16q.png?v=3" data-caption="Vídeo 1 · Mãe no sofá (Versão 3) — Folha QA 16 quadros">
-                <img src="./assets/img/folha-final-16q.png?v=3" alt="Folha QA de 16 quadros do Vídeo 1 Mãe no sofá — Versão 3" loading="lazy"/>
+              <button type="button" class="qa-sheet-btn" data-zoom="./assets/img/folha-final-16q.png?v=3" data-caption="Vídeo 1 · Mãe no sofá (Versão 3 aprovada) — Folha QA 16 quadros">
+                <img src="./assets/img/folha-final-16q.png?v=3" alt="Folha QA de 16 quadros do Vídeo 1 Mãe no sofá — Versão 3 aprovada" loading="lazy"/>
               </button>
             </div>
           </details>
-
-          <p class="decision-label">Seu parecer sobre o Vídeo 1 (Mãe no sofá):</p>
-          <div class="decision-row" role="group" aria-label="Parecer Vídeo 1 Final">
-            <button type="button" class="dec-btn" data-key="v1_final" data-val="Aprovado">Aprovado</button>
-            <button type="button" class="dec-btn" data-key="v1_final" data-val="Ajustar">Ajustar</button>
-            <button type="button" class="dec-btn" data-key="v1_final" data-val="Reprovado">Reprovado</button>
-          </div>
-
-          <label class="sr-only" for="nota-v1-final">Observações do Vídeo 1</label>
-          <textarea id="nota-v1-final" class="note-input" rows="2" data-note="n_v1_final" placeholder="Se pedir ajuste, escreva o segundo ou detalhe (ex.: 0:18 ajustar corte do ombro)..."></textarea>
         </div>
       </div>
     </article>
   </section>
 
-  <!-- BLOCO 2: V2 E V3 EM ESPERA -->
-  <section class="section" id="em-espera">
-    <div class="section-head">
-      <span class="section-kicker">Próximas peças da leva</span>
-      <h2>Vídeos 2 e 3 · Aguardando aprovação do V1</h2>
-      <p>Seguindo a regra de produzir um por vez, V2 e V3 continuam pausados (0 créditos gastos neles) e só avançam depois do seu OK no Vídeo 1.</p>
-    </div>
-
-    <div class="waiting-banner">
-      <strong>Status atual:</strong> Vídeo 2 (<em>Pés cansados</em>) e Vídeo 3 (<em>Manda pra ele</em>) seguem em espera com quadros iniciais, voz (Ju Órus) e trilhas já definidos.
-    </div>
-
-    <!-- Vídeo 2 -->
-    <article class="card" data-quadro="v2">
-      <div class="card-top">
-        <div class="card-title-group">
-          <h3>Vídeo 2 · Pés cansados</h3>
-          <p class="card-sub">~35 s · Carta real: Pés Cansados · Trilha escolhida: Beautiful Dream (493)</p>
-        </div>
-        <span class="tag tag-warn">Aguardando aprovação do V1</span>
-      </div>
-      <p class="scene-summary"><strong>Abertura (0–5 s · Narração em off):</strong> Plano fechado quase de cima, pé de mulher (~60 anos) sobre toalha branca e manta bege sob luz quente de abajur, carta <em>Pés Cansados</em> à esquerda e setas terracota acompanhando os 3 passos.</p>
-      <div class="view-tabs" role="tablist" aria-label="Modo de visualização Vídeo 2">
-        <button type="button" class="view-tab active" data-mode="lado">Lado a lado</button>
-        <button type="button" class="view-tab" data-mode="prova">Só carta real</button>
-        <button type="button" class="view-tab" data-mode="base">Só quadro base</button>
-      </div>
-      <div class="frames-grid" data-mode="lado">
-        <figure class="frame-box frame-base">
-          <button type="button" class="frame-btn" data-zoom="./assets/img/quadro-v2-base.webp" data-caption="Vídeo 2 · Quadro base (carta lisa 2:3)">
-            <img src="./assets/img/quadro-v2-base.webp" alt="Vídeo 2 Pés cansados — quadro base com carta lisa" loading="lazy"/>
-          </button>
-          <figcaption class="frame-cap"><span>Quadro base (carta lisa 2:3)</span><span class="zoom-hint">Ampliar</span></figcaption>
-        </figure>
-        <figure class="frame-box frame-prova">
-          <button type="button" class="frame-btn" data-zoom="./assets/img/quadro-v2-prova.webp" data-caption="Vídeo 2 · Prova com carta real (Pés Cansados)">
-            <img src="./assets/img/quadro-v2-prova.webp" alt="Vídeo 2 Pés cansados — prova com carta real Pés Cansados" loading="lazy"/>
-          </button>
-          <figcaption class="frame-cap"><span>Prova com carta real</span><span class="zoom-hint">Ampliar</span></figcaption>
-        </figure>
-      </div>
-      <label class="sr-only" for="nota-v2">Nota opcional sobre o Vídeo 2</label>
-      <textarea id="nota-v2" class="note-input" rows="1" data-note="n_v2" placeholder="Nota opcional para quando iniciarmos o Vídeo 2..."></textarea>
-    </article>
-
-    <!-- Vídeo 3 -->
-    <article class="card" data-quadro="v3">
-      <div class="card-top">
-        <div class="card-title-group">
-          <h3>Vídeo 3 · Manda pra ele</h3>
-          <p class="card-sub">~30 s · Carta real: Ombros Tensos · Trilha escolhida: Smile (1076)</p>
-        </div>
-        <span class="tag tag-warn">Aguardando aprovação do V1</span>
-      </div>
-      <p class="scene-summary"><strong>Abertura (0–4 s · Narração em off):</strong> Homem (~55 anos) distraído no sofá à noite sob abajur; mão dela coloca a carta <em>Ombros Tensos</em> na frente dele e ele ergue a sobrancelha divertido, com boca fechada e roupa de casa.</p>
-      <div class="view-tabs" role="tablist" aria-label="Modo de visualização Vídeo 3">
-        <button type="button" class="view-tab active" data-mode="lado">Lado a lado</button>
-        <button type="button" class="view-tab" data-mode="prova">Só carta real</button>
-        <button type="button" class="view-tab" data-mode="base">Só quadro base</button>
-      </div>
-      <div class="frames-grid" data-mode="lado">
-        <figure class="frame-box frame-base">
-          <button type="button" class="frame-btn" data-zoom="./assets/img/quadro-v3-base.webp" data-caption="Vídeo 3 · Quadro base (carta lisa 2:3)">
-            <img src="./assets/img/quadro-v3-base.webp" alt="Vídeo 3 Manda pra ele — quadro base com carta lisa" loading="lazy"/>
-          </button>
-          <figcaption class="frame-cap"><span>Quadro base (carta lisa 2:3)</span><span class="zoom-hint">Ampliar</span></figcaption>
-        </figure>
-        <figure class="frame-box frame-prova">
-          <button type="button" class="frame-btn" data-zoom="./assets/img/quadro-v3-prova.webp" data-caption="Vídeo 3 · Prova com carta real (Ombros Tensos)">
-            <img src="./assets/img/quadro-v3-prova.webp" alt="Vídeo 3 Manda pra ele — prova com carta real Ombros Tensos" loading="lazy"/>
-          </button>
-          <figcaption class="frame-cap"><span>Prova com carta real</span><span class="zoom-hint">Ampliar</span></figcaption>
-        </figure>
-      </div>
-      <label class="sr-only" for="nota-v3">Nota opcional sobre o Vídeo 3</label>
-      <textarea id="nota-v3" class="note-input" rows="1" data-note="n_v3" placeholder="Nota opcional para quando iniciarmos o Vídeo 3..."></textarea>
-    </article>
-  </section>
-
-  <!-- BLOCO 3: REFERÊNCIAS DA PRÉ-APROVAÇÃO (COLAPSÁVEL) -->
+  <!-- BLOCO 4: REFERÊNCIAS + OBSERVAÇÃO GERAL -->
   <section class="section" id="referencias">
     <details class="collapse-box">
       <summary>
-        <span>Referências já aprovadas na pré-produção (voz, trilhas e b-rolls)</span>
+        <span>Referências de voz e trilhas usadas nos 3 vídeos</span>
         <span class="summary-hint">Ver detalhes</span>
       </summary>
       <div class="collapse-body">
         <div class="ref-grid">
           <div class="ref-item">
-            <strong>Voz aprovada · Ju Órus (eleven_v4)</strong>
-            <span>Usada no Vídeo 1 e definida para V2 e V3</span>
+            <strong>Voz · Ju Órus (eleven_v4)</strong>
+            <span>Aplicada em V1, V2 e V3 na velocidade original</span>
             <audio controls preload="metadata" src="./assets/audio/voz-02-ju-orus-calorosa-ptbr-preview.mp3"></audio>
           </div>
           <div class="ref-item">
-            <strong>Trilha V1 · Happy Home (Mixkit 801)</strong>
-            <span>Violão acústico · aplicada no Vídeo 1</span>
-            <audio controls preload="metadata" src="./assets/audio/happy-home-mixkit-801.mp3"></audio>
-          </div>
-          <div class="ref-item">
             <strong>Trilha V2 · Beautiful Dream (Mixkit 493)</strong>
-            <span>Violão + Piano · reservada para Pés cansados</span>
+            <span>Violão + Piano · aplicada em Pés cansados</span>
             <audio controls preload="metadata" src="./assets/audio/alternativa-v2-beautiful-dream-mixkit-493.mp3"></audio>
           </div>
           <div class="ref-item">
             <strong>Trilha V3 · Smile (Mixkit 1076)</strong>
-            <span>Violão acústico · reservada para Manda pra ele</span>
+            <span>Violão acústico · aplicada em Manda pra ele</span>
             <audio controls preload="metadata" src="./assets/audio/smile-mixkit-1076.mp3"></audio>
+          </div>
+          <div class="ref-item">
+            <strong>Trilha V1 · Happy Home (Mixkit 801)</strong>
+            <span>Violão acústico · aplicada em Mãe no sofá</span>
+            <audio controls preload="metadata" src="./assets/audio/happy-home-mixkit-801.mp3"></audio>
           </div>
         </div>
       </div>
@@ -969,11 +934,11 @@
       <div class="card-top" style="margin-bottom:8px;">
         <div class="card-title-group">
           <h3>Observação geral da leva</h3>
-          <p class="card-sub">Opcional. Tudo o que você marcar fica salvo no navegador e vai formatado no botão “Copiar pareceres”.</p>
+          <p class="card-sub">Opcional. Suas marcações ficam salvas localmente e saem prontas no botão “Copiar pareceres”.</p>
         </div>
       </div>
       <label class="sr-only" for="nota-geral">Observação geral</label>
-      <textarea id="nota-geral" class="note-input" rows="2" data-note="n_geral" placeholder="Ex.: V1 aprovado, pode seguir com V2 e V3..."></textarea>
+      <textarea id="nota-geral" class="note-input" rows="2" data-note="n_geral" placeholder="Ex.: V2 e V3 aprovados, pode arquivar e fechar o lote..."></textarea>
     </div>
   </section>
 </main>
@@ -981,7 +946,7 @@
 <div class="bottom-bar" role="region" aria-label="Resumo e cópia dos pareceres">
   <div class="bottom-inner">
     <div class="status-line" id="status-line">
-      Vídeo 1: <strong>pendente</strong> · V2/V3: <strong>em espera</strong>
+      V2: <strong>pendente</strong> · V3: <strong>pendente</strong> · V1: <strong>aprovado</strong>
     </div>
     <div class="bar-actions">
       <button type="button" class="btn-reset" id="btn-reset">Limpar</button>
@@ -1002,12 +967,12 @@
 
 <script>
 (function () {
-  const STORAGE_KEY = "cc_anuncios_2812_v2_final";
+  const STORAGE_KEY = "cc_anuncios_2812_v3_lote_completo";
   const defaultState = {
-    v1_final: "",
-    n_v1_final: "",
-    n_v2: "",
-    n_v3: "",
+    v2_final: "",
+    n_v2_final: "",
+    v3_final: "",
+    n_v3_final: "",
     n_geral: ""
   };
 
@@ -1036,9 +1001,10 @@
 
     const statusEl = document.getElementById("status-line");
     if (statusEl) {
-      const v1Label = state.v1_final || "pendente";
+      const v2Label = state.v2_final || "pendente";
+      const v3Label = state.v3_final || "pendente";
       statusEl.innerHTML =
-        "Vídeo 1 (Mãe no sofá): <strong>" + v1Label + "</strong> · V2/V3: <strong>aguardando V1</strong>";
+        "V2: <strong>" + v2Label + "</strong> · V3: <strong>" + v3Label + "</strong> · V1: <strong>aprovado</strong>";
     }
   }
 
@@ -1055,18 +1021,6 @@
     el.addEventListener("input", function () {
       state[el.getAttribute("data-note")] = el.value;
       save();
-    });
-  });
-
-  document.querySelectorAll(".card[data-quadro]").forEach(function (card) {
-    const grid = card.querySelector(".frames-grid");
-    const tabs = card.querySelectorAll(".view-tab");
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        const mode = tab.getAttribute("data-mode");
-        grid.setAttribute("data-mode", mode);
-        tabs.forEach(function (t) { t.classList.toggle("active", t === tab); });
-      });
     });
   });
 
@@ -1105,27 +1059,29 @@
 
   function buildSummary() {
     const lines = [
-      "PARECER · CASA CALMA · ANÚNCIOS 28/12 (VÍDEO 1 FINAL)",
+      "PARECER · CASA CALMA · ANÚNCIOS 28/12 (LOTE COMPLETO)",
       "",
-      "1) VÍDEO 1 · MÃE NO SOFÁ (v1-mae-no-sofa-final.mp4)",
-      "- Decisão: " + (state.v1_final || "Sem marcação")
+      "1) VÍDEO 2 · PÉS CANSADOS (v2-pes-cansados-final.mp4)",
+      "- Decisão: " + (state.v2_final || "Sem marcação")
     ];
-    if (state.n_v1_final.trim()) {
-      lines.push("- Nota V1: " + state.n_v1_final.trim());
+    if (state.n_v2_final.trim()) {
+      lines.push("- Nota V2: " + state.n_v2_final.trim());
     }
     lines.push(
       "",
-      "2) VÍDEOS 2 E 3 (Pés cansados / Manda pra ele)",
-      "- Status: Aguardando aprovação do V1"
+      "2) VÍDEO 3 · MANDA PRA ELE (v3-manda-pra-ele-final.mp4)",
+      "- Decisão: " + (state.v3_final || "Sem marcação")
     );
-    if (state.n_v2.trim()) {
-      lines.push("- Nota V2: " + state.n_v2.trim());
+    if (state.n_v3_final.trim()) {
+      lines.push("- Nota V3: " + state.n_v3_final.trim());
     }
-    if (state.n_v3.trim()) {
-      lines.push("- Nota V3: " + state.n_v3.trim());
-    }
+    lines.push(
+      "",
+      "3) VÍDEO 1 · MÃE NO SOFÁ (Versão 3)",
+      "- Status: APROVADO · Arquivado"
+    );
     if (state.n_geral.trim()) {
-      lines.push("", "3) OBSERVAÇÕES GERAIS", "- " + state.n_geral.trim());
+      lines.push("", "4) OBSERVAÇÕES GERAIS", "- " + state.n_geral.trim());
     }
     return lines.join("\n");
   }
