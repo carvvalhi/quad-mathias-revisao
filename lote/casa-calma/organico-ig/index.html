@@ -86,7 +86,7 @@
     margin: 0;
     opacity: .92;
     font-size: 14px;
-    max-width: 70ch;
+    max-width: 72ch;
   }
   main {
     max-width: 940px;
@@ -227,7 +227,7 @@
     padding: 18px;
     box-shadow: 0 12px 28px rgba(26, 62, 52, 0.09);
   }
-  .piece-card.is-pilot-approved {
+  .piece-card.is-approved-history {
     border: 1.5px solid var(--border);
     background: var(--surface-soft);
     box-shadow: 0 6px 18px rgba(26, 62, 52, 0.05);
@@ -261,7 +261,7 @@
     white-space: nowrap;
   }
   .status-badge[data-state="Aprovado"],
-  .status-badge[data-state="Piloto Aprovado"] { background: var(--ok-bg); color: var(--ok-ink); }
+  .status-badge[data-state="Aprovado por José"] { background: var(--ok-bg); color: var(--ok-ink); }
   .status-badge[data-state="Ajustar"] { background: var(--warn-bg); color: var(--warn-ink); }
   .status-badge[data-state="Reprovado"] { background: var(--bad-bg); color: var(--bad-ink); }
 
@@ -357,8 +357,8 @@
     border-radius: 14px;
     padding: 13px 14px;
   }
-  .piece-card.is-pilot-approved .info-box,
-  .piece-card.is-pilot-approved details.tech-details {
+  .piece-card.is-approved-history .info-box,
+  .piece-card.is-approved-history details.tech-details {
     background: var(--surface);
   }
   .info-box h3 {
@@ -484,7 +484,7 @@
     transition: transform .1s ease, background .15s ease, border-color .15s ease;
   }
   .dec-btn:active { transform: scale(.98); }
-  .dec-btn[aria-pressed="true"][data-choice="Aprovar"] {
+  .dec-btn[aria-pressed="true"][data-choice="Aprovado"] {
     background: var(--ok-bg);
     color: var(--ok-ink);
     border-color: #53A876;
@@ -494,7 +494,7 @@
     color: var(--warn-ink);
     border-color: var(--warn-border);
   }
-  .dec-btn[aria-pressed="true"][data-choice="Reprovar"] {
+  .dec-btn[aria-pressed="true"][data-choice="Reprovado"] {
     background: var(--bad-bg);
     color: var(--bad-ink);
     border-color: #DC8B85;
@@ -613,7 +613,7 @@
       <span class="pill-head">Casa Calma · @claracasacalma</span>
     </div>
     <h1>Orgânico IG · Série 30 Reels (30:70)</h1>
-    <p><strong>Bloco 1 completo no ar:</strong> novos <strong>Reels 02 a 05</strong> prontos no topo com áudio calmo (sem aceleração, 35,6s a 40,5s, 0% IA) + <strong>Reel 01 (Do-In)</strong> preservado como Piloto Aprovado. A mesma página recebe os Blocos 2 a 6 conforme ficarem prontos.</p>
+    <p><strong>Novidade no topo · Bloco 2 completo:</strong> novos <strong>Reels 06 a 10</strong> (Bem-Estar e Alívio do Estresse) com áudio calmo e 0% IA prontos para sua avaliação. <strong>Bloco 1 (Reels 01 a 05)</strong> segue preservado abaixo como <strong>Aprovado por José</strong>.</p>
   </div>
 </header>
 
@@ -621,10 +621,10 @@
   <section class="summary-bar" aria-label="Resumo da série">
     <div class="summary-top">
       <div class="summary-info">
-        <strong id="progressCount">Bloco 1 · 4 novos Reels aguardando avaliação</strong>
+        <strong id="progressCount">Bloco 2 · 5 novos Reels aguardando avaliação</strong>
         <span>Marca: Casa Calma · por Clara Mendes · 6 Blocos Temáticos (30 Reels) · Sem login obrigatório</span>
       </div>
-      <span class="meta-pill">5 / 30 Reels publicados</span>
+      <span class="meta-pill">10 / 30 Reels publicados</span>
     </div>
     <nav class="quick-nav" id="quickNav" aria-label="Atalhos dos Reels publicados"></nav>
   </section>
@@ -644,7 +644,7 @@
 <div class="sticky-dock">
   <div class="dock-inner">
     <div class="dock-status">
-      <strong id="dockTitle">Bloco 1 · 4 novos Reels aguardando avaliação</strong>
+      <strong id="dockTitle">Bloco 2 · 5 novos Reels aguardando avaliação</strong>
       <span id="copyFeedback" role="status">Pareceres salvos localmente neste aparelho.</span>
     </div>
     <button type="button" class="copy-btn" id="copyBtn">Copiar pareceres</button>
@@ -658,148 +658,183 @@
     reportHeader: 'Casa Calma · Orgânico IG · Série 30 Reels (30:70)',
     blocks: [
       { id: 'all', shortLabel: 'Todos', title: 'Todos os Blocos', range: '01–30', totalCount: 30 },
-      { id: 'bloco-01', shortLabel: 'Bloco 1 · Automassagem', title: 'Bloco 1 · Automassagem no Dia a Dia', range: '01–05', totalCount: 5, statusNote: '5/5 publicados (Reel 01 aprovado + Reels 02–05 para revisar)' },
-      { id: 'bloco-02', shortLabel: 'Bloco 2 · Bem-Estar', title: 'Bloco 2 · Bem-Estar e Alívio do Estresse', range: '06–10', totalCount: 5, statusNote: 'Em montagem 30:70 (13/13 clipes Pexels já aprovados).' },
-      { id: 'bloco-03', shortLabel: 'Bloco 3 · Mobilidade', title: 'Bloco 3 · Articulações, Rigidez e Mobilidade', range: '11–15', totalCount: 5, statusNote: 'Em curadoria Pexels (0% IA).' },
-      { id: 'bloco-04', shortLabel: 'Bloco 4 · Casal', title: 'Bloco 4 · Intimidade e Conexão do Casal', range: '16–20', totalCount: 5, statusNote: 'Na fila de produção.' },
-      { id: 'bloco-05', shortLabel: 'Bloco 5 · Sono', title: 'Bloco 5 · Sono e Desaceleração Noturna', range: '21–25', totalCount: 5, statusNote: 'Na fila de produção.' },
-      { id: 'bloco-06', shortLabel: 'Bloco 6 · Rotina', title: 'Bloco 6 · Rotina Moderna: Telas e Circulação', range: '26–30', totalCount: 5, statusNote: 'Na fila de produção.' }
+      { id: 'bloco-02', shortLabel: 'Bloco 2 · Bem-Estar', title: 'Bloco 2 · Bem-Estar e Alívio do Estresse', range: '06–10', totalCount: 5, statusNote: '5/5 publicados para revisão agora.' },
+      { id: 'bloco-01', shortLabel: 'Bloco 1 · Automassagem', title: 'Bloco 1 · Automassagem no Dia a Dia', range: '01–05', totalCount: 5, statusNote: '5/5 aprovados por José.' },
+      { id: 'bloco-03', shortLabel: 'Bloco 3 · Mobilidade', title: 'Bloco 3 · Articulações, Rigidez e Mobilidade', range: '11–15', totalCount: 5, statusNote: 'Em produção (cenas reais aprovadas, montagem em andamento).' },
+      { id: 'bloco-04', shortLabel: 'Bloco 4 · Casal', title: 'Bloco 4 · Intimidade e Conexão do Casal', range: '16–20', totalCount: 5, statusNote: 'Em produção (cenas reais aprovadas, aguardando montagem).' },
+      { id: 'bloco-05', shortLabel: 'Bloco 5 · Sono', title: 'Bloco 5 · Sono e Desaceleração Noturna', range: '21–25', totalCount: 5, statusNote: 'Em produção (curadoria de cenas reais em andamento).' },
+      { id: 'bloco-06', shortLabel: 'Bloco 6 · Rotina', title: 'Bloco 6 · Rotina Moderna: Telas e Circulação', range: '26–30', totalCount: 5, statusNote: 'Em produção (próximo na fila).' }
     ],
     pieces: [
+      /* ===== BLOCO 2 · BEM-ESTAR E ALÍVIO DO ESTRESSE (REELS 06 A 10 · NOVOS) ===== */
       {
-        id: 'REEL-02-MANDIBULA-v1',
-        shortCode: 'Reel 02',
-        blockId: 'bloco-01',
-        reportCode: 'Reel 02 (Mandíbula)',
-        title: 'Reel 02 · O flagra silencioso da mandíbula',
-        subtitle: 'Bloco 1 · Automassagem no Dia a Dia · Bruxismo de vigília e posição real de descanso',
+        id: 'REEL-06-137ESTUDOS-v1',
+        shortCode: 'Reel 06',
+        blockId: 'bloco-02',
+        reportCode: 'Reel 06 (137 Estudos · Frequência)',
+        title: 'Reel 06 · 137 estudos revelaram o detalhe sobre o toque',
+        subtitle: 'Bloco 2 · Bem-Estar e Alívio do Estresse · Frequência venceu duração em 12.966 pessoas',
         defaultDecision: 'Pendente',
         emptyBadge: 'Novo · Para revisar',
-        isPilotApproved: false,
-        videoSrc: '/casa-calma/organico-ig/assets/reel-02-mandibula.mp4',
-        posterSrc: '/casa-calma/organico-ig/assets/reel-02-mandibula.jpg',
+        isApprovedHistory: false,
+        videoSrc: '/casa-calma/organico-ig/assets/reel-06-137-estudos.mp4',
+        posterSrc: '/casa-calma/organico-ig/assets/reel-06-137-estudos.jpg',
         playerHint: 'Prévia web 720×1280 otimizada para 4G · Master 1080×1920 preservado para postagem',
         specs: [
-          { label: '38,63 s · Áudio calmo', accent: true },
-          { label: '29,3% GSAP / 70,7% Pexels', accent: true },
+          { label: '35,90 s · Áudio calmo', accent: true },
+          { label: '31,0% animações / 69,0% Pexels', accent: true },
           { label: '0% IA', accent: true },
-          { label: 'ElevenLabs · voz lucia (0.80x)' },
-          { label: '-14,3 LUFS · -1,7 dBTP' },
-          { label: 'Master 1080×1920 preservado para postagem', master: true }
-        ],
-        ratio: { anim: 29.3, real: 70.7 },
-        caption: 'Bruxismo de vigília e mandíbula tensa: em repouso, os dentes precisam ficar desencostados com a língua suave no céu da boca. Veja a pausa de 2 minutos no masseter. #bruxismodevigilia #mandibula #automassagemfacial #bemestardiario',
-        sources: [
-          'Sociedade Brasileira de Disfunção Temporomandibular e Dor Orofacial (SBDOF)',
-          'G1',
-          'UOL VivaBem'
-        ],
-        details: [
-          'Áudio calmo sem aceleração (speed 0.80, atempo 1.00, pausas respiratórias limpas de ~0,52s entre telas; 38,63s totais).',
-          'Estrutura 30:70: Tela 2 (diagrama dentes livres + língua no céu da boca, selo SBDOF) e Tela 3a (masseter/têmporas) em GSAP + Pexels reais nas cenas de prática.',
-          'QA Técnico e Olho Humano aprovados: 0 erros no HyperFrames (7/7 camadas), margem do Q07 conferida e master 1080×1920 preservado em disco.'
-        ]
-      },
-      {
-        id: 'REEL-03-CAFE16H-v1',
-        shortCode: 'Reel 03',
-        blockId: 'bloco-01',
-        reportCode: 'Reel 03 (Café 16h · Trapézio)',
-        title: 'Reel 03 · O terceiro café das 16h',
-        subtitle: 'Bloco 1 · Automassagem no Dia a Dia · Pausa de 5 minutos na nuca e no trapézio',
-        defaultDecision: 'Pendente',
-        emptyBadge: 'Novo · Para revisar',
-        isPilotApproved: false,
-        videoSrc: '/casa-calma/organico-ig/assets/reel-03-cafe-16h.mp4',
-        posterSrc: '/casa-calma/organico-ig/assets/reel-03-cafe-16h.jpg',
-        playerHint: 'Prévia web 720×1280 otimizada para 4G · Master 1080×1920 preservado para postagem',
-        specs: [
-          { label: '36,04 s · Áudio calmo', accent: true },
-          { label: '34,6% GSAP / 65,4% Pexels', accent: true },
-          { label: '0% IA', accent: true },
-          { label: 'ElevenLabs · voz lucia (0.80x)' },
-          { label: '-14,3 LUFS · -1,7 dBTP' },
-          { label: 'Master 1080×1920 preservado para postagem', master: true }
-        ],
-        ratio: { anim: 34.6, real: 65.4 },
-        caption: 'Cansaço das 16h no trabalho ou home office: antes do terceiro café, experimente 5 minutos de automassagem na nuca e no trapézio sem sair da cadeira. #pausanotrabalho #ombrostensos #automassagem #rotinadebemestar',
-        sources: [
-          'UFJF',
-          'UOL VivaBem',
-          'Secretaria de Saúde do DF (SES-DF)'
-        ],
-        details: [
-          'Áudio calmo sem aceleração (speed 0.80, atempo 1.00, pausas limpas entre telas; 36,04s totais).',
-          'Estrutura 30:70: Tela 2 (contraste cafeína vs. nó no trapézio) e Tela 3a (card UFJF / SES-DF 5 min) em GSAP + Pexels reais na cadeira, nuca e ombro.',
-          'QA Técnico e Olho Humano aprovados: 0 erros no HyperFrames, crops 9:16 limpos sem centro vazio e master 1080×1920 preservado.'
-        ]
-      },
-      {
-        id: 'REEL-04-POLEGAR-v1',
-        shortCode: 'Reel 04',
-        blockId: 'bloco-01',
-        reportCode: 'Reel 04 (Polegar · Smartphone)',
-        title: 'Reel 04 · A maratona invisível do seu polegar',
-        subtitle: 'Bloco 1 · Automassagem no Dia a Dia · Smartphone thumb e pausa de 1 minuto nas mãos',
-        defaultDecision: 'Pendente',
-        emptyBadge: 'Novo · Para revisar',
-        isPilotApproved: false,
-        videoSrc: '/casa-calma/organico-ig/assets/reel-04-polegar.mp4',
-        posterSrc: '/casa-calma/organico-ig/assets/reel-04-polegar.jpg',
-        playerHint: 'Prévia web 720×1280 otimizada para 4G · Master 1080×1920 preservado para postagem',
-        specs: [
-          { label: '35,62 s · Áudio calmo', accent: true },
-          { label: '31,0% GSAP / 69,0% Pexels', accent: true },
-          { label: '0% IA', accent: true },
-          { label: 'ElevenLabs · voz lucia (0.80x)' },
-          { label: '-14,3 LUFS · -1,7 dBTP' },
+          { label: 'Voz oficial Casa Calma (0.80x)' },
+          { label: '-14,33 LUFS · -1,60 dBTP' },
           { label: 'Master 1080×1920 preservado para postagem', master: true }
         ],
         ratio: { anim: 31.0, real: 69.0 },
-        caption: 'Mãos e polegares cansados do celular e do teclado (smartphone thumb): 1 minuto de automassagem suave na base do polegar alivia a fadiga cotidiana. #automassagemnasmaos #ergonomia #bemestardigital #autocuidado',
+        caption: 'A maior metanálise sobre toque humano (Nature Human Behaviour, 2024, 137 estudos) derrubou a falta de tempo: constância curta em casa vence sessões longas e raras. #toquehumano #cienciadobemestar #massagemrelaxante #casacalma',
         sources: [
-          'Harvard Health Publishing',
-          'Mayo Clinic'
+          'Packheiser, Hartmann et al. (Nature Human Behaviour, abril/2024 · PubMed)',
+          'Estadão',
+          'CNN Brasil'
         ],
         details: [
-          'Áudio calmo sem aceleração (speed 0.80, atempo 1.00, pausas limpas entre telas; 35,62s totais).',
-          'Estrutura 30:70: Tela 2 (diagrama minimalista da região tenar/base do polegar, selo Harvard Health / Mayo Clinic) + Pexels reais de feed real, teclado e automassagem na palma/punho.',
-          'QA Técnico e Olho Humano aprovados: 0 erros no HyperFrames, zero tela branca no celular e master 1080×1920 preservado.'
+          'Resumo da fala: 137 estudos (12.966 pessoas) mostraram que toques curtos e frequentes vencem sessões raras de 1h no spa, e no equilíbrio emocional o toque humano supera cobertores pesados.',
+          'Proporção 30:70: 31,0% animações editoriais (barras 137 estudos + contraste 5 min hoje vs. 1h em junho) e 69,0% cenas reais verticais Pexels.',
+          'Áudio calmo natural sem aceleração (-14,33 LUFS) e master 1080×1920 preservado para postagem.'
         ]
       },
       {
-        id: 'REEL-05-ABDOMEN-v1',
-        shortCode: 'Reel 05',
-        blockId: 'bloco-01',
-        reportCode: 'Reel 05 (Abdominal Horário)',
-        title: 'Reel 05 · O sentido certo de passar a mão na barriga',
-        subtitle: 'Bloco 1 · Automassagem no Dia a Dia · Trajeto anatômico no sentido horário pós-banho',
+        id: 'REEL-07-FOMEDEPELE-v1',
+        shortCode: 'Reel 07',
+        blockId: 'bloco-02',
+        reportCode: 'Reel 07 (Fome de Pele)',
+        title: 'Reel 07 · "Fome de pele": quando a irritação não está na cabeça',
+        subtitle: 'Bloco 2 · Bem-Estar e Alívio do Estresse · Skin hunger e rituais de toque afetuoso em casa',
         defaultDecision: 'Pendente',
         emptyBadge: 'Novo · Para revisar',
-        isPilotApproved: false,
-        videoSrc: '/casa-calma/organico-ig/assets/reel-05-abdomen.mp4',
-        posterSrc: '/casa-calma/organico-ig/assets/reel-05-abdomen.jpg',
+        isApprovedHistory: false,
+        videoSrc: '/casa-calma/organico-ig/assets/reel-07-fome-de-pele.mp4',
+        posterSrc: '/casa-calma/organico-ig/assets/reel-07-fome-de-pele.jpg',
         playerHint: 'Prévia web 720×1280 otimizada para 4G · Master 1080×1920 preservado para postagem',
         specs: [
-          { label: '40,53 s · Áudio calmo', accent: true },
-          { label: '34,9% GSAP / 65,1% Pexels', accent: true },
+          { label: '32,93 s · Áudio calmo', accent: true },
+          { label: '34,5% animações / 65,5% Pexels', accent: true },
           { label: '0% IA', accent: true },
-          { label: 'ElevenLabs · voz lucia (0.80x)' },
-          { label: '-14,0 LUFS · -1,5 dBTP' },
+          { label: 'Voz oficial Casa Calma (0.80x)' },
+          { label: '-14,39 LUFS · -1,64 dBTP' },
           { label: 'Master 1080×1920 preservado para postagem', master: true }
         ],
-        ratio: { anim: 34.9, real: 65.1 },
-        caption: 'Automassagem abdominal no sentido horário: por que a direção certa acompanha o intestino grosso e como fazer 2 minutos suaves depois do banho. #massagemabdominal #rotinanoturna #autocuidado #casacalma',
+        ratio: { anim: 34.5, real: 65.5 },
+        caption: '"Fome de pele" (skin hunger): por que a falta de toque físico deixa o corpo em modo alerta e como pequenos rituais de cuidado em casa devolvem calma à rotina. #fomedepele #toqueafetivo #autocuidado #bemestaremocional',
         sources: [
-          'Lämås et al. (2009, International Journal of Nursing Studies, Universidade de Umeå / PubMed)',
+          'Dra. Tiffany Field (Touch Research Institute, University of Miami)',
+          'El País'
+        ],
+        details: [
+          'Resumo da fala: explica o conceito de "fome de pele" (skin hunger), como a pele sinaliza alerta ao sistema nervoso sem toque seguro e sugere 5 minutos de creme morno nos braços e ombros em casa.',
+          'Proporção 30:70: 34,5% animações editoriais (diagrama pele → cérebro) e 65,5% cenas reais Pexels em luz doméstica quente.',
+          'Áudio calmo natural sem aceleração (-14,39 LUFS) e master 1080×1920 preservado para postagem.'
+        ]
+      },
+      {
+        id: 'REEL-08-PRESSAOMODERADA-v1',
+        shortCode: 'Reel 08',
+        blockId: 'bloco-02',
+        reportCode: 'Reel 08 (Pressão Moderada)',
+        title: 'Reel 08 · O erro de pressão que impede de desligar o estresse',
+        subtitle: 'Bloco 2 · Bem-Estar e Alívio do Estresse · Pressão moderada: -31% cortisol, +28% serotonina',
+        defaultDecision: 'Pendente',
+        emptyBadge: 'Novo · Para revisar',
+        isApprovedHistory: false,
+        videoSrc: '/casa-calma/organico-ig/assets/reel-08-pressao-moderada.mp4',
+        posterSrc: '/casa-calma/organico-ig/assets/reel-08-pressao-moderada.jpg',
+        playerHint: 'Prévia web 720×1280 otimizada para 4G · Master 1080×1920 preservado para postagem',
+        specs: [
+          { label: '36,60 s · Áudio calmo', accent: true },
+          { label: '34,3% animações / 65,7% Pexels', accent: true },
+          { label: '0% IA', accent: true },
+          { label: 'Voz oficial Casa Calma (0.80x)' },
+          { label: '-14,35 LUFS · -1,69 dBTP' },
+          { label: 'Master 1080×1920 preservado para postagem', master: true }
+        ],
+        ratio: { anim: 34.3, real: 65.7 },
+        caption: 'Por que toque leve demais nem sempre desliga o estresse: revisão do Touch Research Institute (Tiffany Field, 2005) mostrou como a pressão moderada reduz cortisol e favorece serotonina e dopamina. #cortisol #pressaomoderada #massagemrelaxante #casacalma',
+        sources: [
+          'Field et al. (2005, International Journal of Neuroscience / PubMed · Touch Research Institute, University of Miami)',
+          'Veja Saúde',
           'G1'
         ],
         details: [
-          'Áudio calmo sem aceleração (speed 0.80, atempo 1.00, pausas limpas entre telas; 40,53s totais).',
-          'Estrutura 30:70: Tela 2 (diagrama anatômico minimalista com seta contínua no sentido horário) e Tela 3a (card estudo sueco Lämås, 2009 · 60 adultos) em GSAP + Pexels reais 100% White.',
-          'QA Técnico e Olho Humano aprovados: 0 erros no HyperFrames, conformidade 100% White e master 1080×1920 preservado.'
+          'Resumo da fala: toque superficial demais pode manter alerta simpático; a pressão moderada (firme sem machucar, movendo o músculo em ritmo constante) reduziu 31% o cortisol e elevou serotonina (+28%) e dopamina (+31%).',
+          'Proporção 30:70: 34,3% animações editoriais (comparativo ECG + barras -31%/+28%/+31%) e 65,7% cenas reais Pexels.',
+          'Áudio calmo natural sem aceleração (-14,35 LUFS) e master 1080×1920 preservado para postagem.'
         ]
       },
+      {
+        id: 'REEL-09-CEDARSSINAI-v1',
+        shortCode: 'Reel 09',
+        blockId: 'bloco-02',
+        reportCode: 'Reel 09 (Cedars-Sinai · Sangue)',
+        title: 'Reel 09 · O hospital que testou "mimo de spa" no exame de sangue',
+        subtitle: 'Bloco 2 · Bem-Estar e Alívio do Estresse · Cedars-Sinai: 45 min de massagem sueca vs. toque leve',
+        defaultDecision: 'Pendente',
+        emptyBadge: 'Novo · Para revisar',
+        isApprovedHistory: false,
+        videoSrc: '/casa-calma/organico-ig/assets/reel-09-cedars-sinai.mp4',
+        posterSrc: '/casa-calma/organico-ig/assets/reel-09-cedars-sinai.jpg',
+        playerHint: 'Prévia web 720×1280 otimizada para 4G · Master 1080×1920 preservado para postagem',
+        specs: [
+          { label: '40,97 s · Áudio calmo', accent: true },
+          { label: '35,7% animações / 64,3% Pexels', accent: true },
+          { label: '0% IA', accent: true },
+          { label: 'Voz oficial Casa Calma (0.80x)' },
+          { label: '-14,39 LUFS · -1,64 dBTP' },
+          { label: 'Master 1080×1920 preservado para postagem', master: true }
+        ],
+        ratio: { anim: 35.7, real: 64.3 },
+        caption: 'O que o Cedars-Sinai Medical Center mediu no exame de sangue após uma única sessão de massagem sueca: queda de hormônios do estresse e mudanças em linfócitos circulantes. #massagemsueca #cedarssinai #bemestar #autocuidado',
+        sources: [
+          'Rapaport et al. (2010, The Journal of Alternative and Complementary Medicine · PMID 20809811 / Cedars-Sinai Medical Center)',
+          'CBC News'
+        ],
+        details: [
+          'Resumo da fala: estudo do Dr. Mark Rapaport (2010) comparou 45 min de massagem sueca contra toque leve e registrou queda de arginina-vasopressina/cortisol e aumento de linfócitos circulantes.',
+          'Proporção 30:70: 35,7% animações editoriais (card Cedars-Sinai + queda AVP/linfócitos) e 64,3% cenas reais Pexels limpas (sem agulhas).',
+          'Áudio calmo natural sem aceleração (-14,39 LUFS) e master 1080×1920 preservado para postagem.'
+        ]
+      },
+      {
+        id: 'REEL-10-HISTORIASUECA-v1',
+        shortCode: 'Reel 10',
+        blockId: 'bloco-02',
+        reportCode: 'Reel 10 (História Massagem Sueca)',
+        title: 'Reel 10 · A "massagem sueca" que não nasceu inteira na Suécia',
+        subtitle: 'Bloco 2 · Bem-Estar e Alívio do Estresse · Da China antiga e Hipócrates a Ling e Mezger',
+        defaultDecision: 'Pendente',
+        emptyBadge: 'Novo · Para revisar',
+        isApprovedHistory: false,
+        videoSrc: '/casa-calma/organico-ig/assets/reel-10-historia-sueca.mp4',
+        posterSrc: '/casa-calma/organico-ig/assets/reel-10-historia-sueca.jpg',
+        playerHint: 'Prévia web 720×1280 otimizada para 4G · Master 1080×1920 preservado para postagem',
+        specs: [
+          { label: '35,50 s · Áudio calmo', accent: true },
+          { label: '34,7% animações / 65,3% Pexels', accent: true },
+          { label: '0% IA', accent: true },
+          { label: 'Voz oficial Casa Calma (0.80x)' },
+          { label: '-14,38 LUFS · -1,70 dBTP' },
+          { label: 'Master 1080×1920 preservado para postagem', master: true }
+        ],
+        ratio: { anim: 34.7, real: 65.3 },
+        caption: 'A história curiosa da massagem: do Huangdi Neijing e Hipócrates até Pehr Henrik Ling e Johann Georg Mezger. Como ritmo e direção atravessaram milênios até a nossa casa. #historiadamassagem #massagemsueca #spaemcasa #casacalma',
+        sources: [
+          'Wikipédia (Massagem, Massagem sueca, Huangdi Neijing, Pehr Henrik Ling, Johann Georg Mezger)'
+        ],
+        details: [
+          'Resumo da fala: desmistifica a origem da massagem clássica (China antiga, Hipócrates, o sueco Ling e o médico holandês Mezger que codificou os 5 toques em francês) fechando com convite suave aos guias no link da bio.',
+          'Proporção 30:70: 34,7% animações editoriais (linha do tempo histórica) e 65,3% cenas reais Pexels em estética artesanal.',
+          'Áudio calmo natural sem aceleração (-14,38 LUFS) e master 1080×1920 preservado para postagem.'
+        ]
+      },
+
+      /* ===== BLOCO 1 · AUTOMASSAGEM NO DIA A DIA (REELS 01 A 05 · APROVADOS POR JOSÉ) ===== */
       {
         id: 'REEL-01-DOIN-v2',
         shortCode: 'Reel 01',
@@ -807,19 +842,18 @@
         reportCode: 'Reel 01 (Do-In · v2)',
         title: 'Reel 01 · Do-In ("o caminho de casa")',
         subtitle: 'Bloco 1 · Automassagem no Dia a Dia · Piloto estético 30:70 aprovado',
-        defaultDecision: 'Aprovar',
-        emptyBadge: 'Piloto Aprovado',
-        approvedBadge: 'Piloto Aprovado',
-        isPilotApproved: true,
+        defaultDecision: 'Aprovado',
+        emptyBadge: 'Aprovado por José',
+        approvedBadge: 'Aprovado por José',
+        isApprovedHistory: true,
         videoSrc: '/casa-calma/organico-ig/assets/reel-01-do-in.mp4',
         posterSrc: '/casa-calma/organico-ig/assets/reel-01-do-in.jpg',
-        playerHint: 'Master 1080×1920 preservado · Piloto estético aprovado',
+        playerHint: 'Master 1080×1920 preservado · Aprovado por José',
         specs: [
-          { label: 'Piloto Aprovado', accent: true },
+          { label: 'Aprovado por José', accent: true },
           { label: '25,80 s' },
-          { label: '33,9% GSAP / 66,1% Pexels', accent: true },
+          { label: '33,9% animações / 66,1% Pexels', accent: true },
           { label: '0% IA', accent: true },
-          { label: 'ElevenLabs · voz lucia' },
           { label: '-14,0 LUFS · -1,5 dBTP' },
           { label: 'Master 1080×1920 preservado para postagem', master: true }
         ],
@@ -831,8 +865,142 @@
           'Secretaria de Saúde do DF (SES-DF)'
         ],
         details: [
-          'Piloto estético 30:70 aprovado por José (base visual para os Reels 02–30, que agora adotam áudio calmo sem aceleração).',
-          'Proporção medida: 8,74s de animações editoriais HyperFrames/GSAP + 17,06s de 7 clipes Pexels reais harmonizados.'
+          'Piloto estético 30:70 aprovado por José (base visual de toda a série orgânica de 30 Reels).',
+          'Proporção medida: 33,9% animações editoriais + 66,1% cenas reais Pexels harmonizadas.'
+        ]
+      },
+      {
+        id: 'REEL-02-MANDIBULA-v1',
+        shortCode: 'Reel 02',
+        blockId: 'bloco-01',
+        reportCode: 'Reel 02 (Mandíbula)',
+        title: 'Reel 02 · O flagra silencioso da mandíbula',
+        subtitle: 'Bloco 1 · Automassagem no Dia a Dia · Bruxismo de vigília e posição real de descanso',
+        defaultDecision: 'Aprovado',
+        emptyBadge: 'Aprovado por José',
+        approvedBadge: 'Aprovado por José',
+        isApprovedHistory: true,
+        videoSrc: '/casa-calma/organico-ig/assets/reel-02-mandibula.mp4',
+        posterSrc: '/casa-calma/organico-ig/assets/reel-02-mandibula.jpg',
+        playerHint: 'Prévia web 720×1280 · Master 1080×1920 preservado · Aprovado por José',
+        specs: [
+          { label: 'Aprovado por José', accent: true },
+          { label: '38,63 s · Áudio calmo' },
+          { label: '29,3% animações / 70,7% Pexels', accent: true },
+          { label: '0% IA', accent: true },
+          { label: '-14,3 LUFS · -1,7 dBTP' },
+          { label: 'Master 1080×1920 preservado para postagem', master: true }
+        ],
+        ratio: { anim: 29.3, real: 70.7 },
+        caption: 'Bruxismo de vigília e mandíbula tensa: em repouso, os dentes precisam ficar desencostados com a língua suave no céu da boca. Veja a pausa de 2 minutos no masseter. #bruxismodevigilia #mandibula #automassagemfacial #bemestardiario',
+        sources: [
+          'Sociedade Brasileira de Disfunção Temporomandibular e Dor Orofacial (SBDOF)',
+          'G1',
+          'UOL VivaBem'
+        ],
+        details: [
+          'Áudio calmo sem aceleração (38,63s totais) e master 1080×1920 preservado para postagem.',
+          'Aprovado integralmente por José no Bloco 1.'
+        ]
+      },
+      {
+        id: 'REEL-03-CAFE16H-v1',
+        shortCode: 'Reel 03',
+        blockId: 'bloco-01',
+        reportCode: 'Reel 03 (Café 16h · Trapézio)',
+        title: 'Reel 03 · O terceiro café das 16h',
+        subtitle: 'Bloco 1 · Automassagem no Dia a Dia · Pausa de 5 minutos na nuca e no trapézio',
+        defaultDecision: 'Aprovado',
+        emptyBadge: 'Aprovado por José',
+        approvedBadge: 'Aprovado por José',
+        isApprovedHistory: true,
+        videoSrc: '/casa-calma/organico-ig/assets/reel-03-cafe-16h.mp4',
+        posterSrc: '/casa-calma/organico-ig/assets/reel-03-cafe-16h.jpg',
+        playerHint: 'Prévia web 720×1280 · Master 1080×1920 preservado · Aprovado por José',
+        specs: [
+          { label: 'Aprovado por José', accent: true },
+          { label: '36,04 s · Áudio calmo' },
+          { label: '34,6% animações / 65,4% Pexels', accent: true },
+          { label: '0% IA', accent: true },
+          { label: '-14,3 LUFS · -1,7 dBTP' },
+          { label: 'Master 1080×1920 preservado para postagem', master: true }
+        ],
+        ratio: { anim: 34.6, real: 65.4 },
+        caption: 'Cansaço das 16h no trabalho ou home office: antes do terceiro café, experimente 5 minutos de automassagem na nuca e no trapézio sem sair da cadeira. #pausanotrabalho #ombrostensos #automassagem #rotinadebemestar',
+        sources: [
+          'UFJF',
+          'UOL VivaBem',
+          'Secretaria de Saúde do DF (SES-DF)'
+        ],
+        details: [
+          'Áudio calmo sem aceleração (36,04s totais) e master 1080×1920 preservado para postagem.',
+          'Aprovado integralmente por José no Bloco 1.'
+        ]
+      },
+      {
+        id: 'REEL-04-POLEGAR-v1',
+        shortCode: 'Reel 04',
+        blockId: 'bloco-01',
+        reportCode: 'Reel 04 (Polegar · Smartphone)',
+        title: 'Reel 04 · A maratona invisível do seu polegar',
+        subtitle: 'Bloco 1 · Automassagem no Dia a Dia · Smartphone thumb e pausa de 1 minuto nas mãos',
+        defaultDecision: 'Aprovado',
+        emptyBadge: 'Aprovado por José',
+        approvedBadge: 'Aprovado por José',
+        isApprovedHistory: true,
+        videoSrc: '/casa-calma/organico-ig/assets/reel-04-polegar.mp4',
+        posterSrc: '/casa-calma/organico-ig/assets/reel-04-polegar.jpg',
+        playerHint: 'Prévia web 720×1280 · Master 1080×1920 preservado · Aprovado por José',
+        specs: [
+          { label: 'Aprovado por José', accent: true },
+          { label: '35,62 s · Áudio calmo' },
+          { label: '31,0% animações / 69,0% Pexels', accent: true },
+          { label: '0% IA', accent: true },
+          { label: '-14,3 LUFS · -1,7 dBTP' },
+          { label: 'Master 1080×1920 preservado para postagem', master: true }
+        ],
+        ratio: { anim: 31.0, real: 69.0 },
+        caption: 'Mãos e polegares cansados do celular e do teclado (smartphone thumb): 1 minuto de automassagem suave na base do polegar alivia a fadiga cotidiana. #automassagemnasmaos #ergonomia #bemestardigital #autocuidado',
+        sources: [
+          'Harvard Health Publishing',
+          'Mayo Clinic'
+        ],
+        details: [
+          'Áudio calmo sem aceleração (35,62s totais) e master 1080×1920 preservado para postagem.',
+          'Aprovado integralmente por José no Bloco 1.'
+        ]
+      },
+      {
+        id: 'REEL-05-ABDOMEN-v1',
+        shortCode: 'Reel 05',
+        blockId: 'bloco-01',
+        reportCode: 'Reel 05 (Abdominal Horário)',
+        title: 'Reel 05 · O sentido certo de passar a mão na barriga',
+        subtitle: 'Bloco 1 · Automassagem no Dia a Dia · Trajeto anatômico no sentido horário pós-banho',
+        defaultDecision: 'Aprovado',
+        emptyBadge: 'Aprovado por José',
+        approvedBadge: 'Aprovado por José',
+        isApprovedHistory: true,
+        videoSrc: '/casa-calma/organico-ig/assets/reel-05-abdomen.mp4',
+        posterSrc: '/casa-calma/organico-ig/assets/reel-05-abdomen.jpg',
+        playerHint: 'Prévia web 720×1280 · Master 1080×1920 preservado · Aprovado por José',
+        specs: [
+          { label: 'Aprovado por José', accent: true },
+          { label: '40,53 s · Áudio calmo' },
+          { label: '34,9% animações / 65,1% Pexels', accent: true },
+          { label: '0% IA', accent: true },
+          { label: '-14,0 LUFS · -1,5 dBTP' },
+          { label: 'Master 1080×1920 preservado para postagem', master: true }
+        ],
+        ratio: { anim: 34.9, real: 65.1 },
+        caption: 'Automassagem abdominal no sentido horário: por que a direção certa acompanha o intestino grosso e como fazer 2 minutos suaves depois do banho. #massagemabdominal #rotinanoturna #autocuidado #casacalma',
+        sources: [
+          'Lämås et al. (2009, International Journal of Nursing Studies, Universidade de Umeå / PubMed)',
+          'G1'
+        ],
+        details: [
+          'Áudio calmo sem aceleração (40,53s totais) e master 1080×1920 preservado para postagem.',
+          'Aprovado integralmente por José no Bloco 1.'
         ]
       }
     ]
@@ -862,18 +1030,23 @@
     return m > 0 ? `${m}m${r}s` : `${s.toFixed(1)}s`;
   };
 
+  const normalizeChoice = (raw) => {
+    if (raw === 'Aprovar') return 'Aprovado';
+    if (raw === 'Reprovar') return 'Reprovado';
+    return raw;
+  };
+
   const getDecision = (piece) => {
     const saved = state[piece.id]?.decision;
-    return saved || piece.defaultDecision;
+    return normalizeChoice(saved || piece.defaultDecision);
   };
 
   const choiceToBadge = (piece, choice) => {
     if (!choice || choice === 'Pendente') return piece.emptyBadge;
-    if (choice === 'Aprovar') {
+    if (choice === 'Aprovado') {
       if (!state[piece.id]?.decision && piece.approvedBadge) return piece.approvedBadge;
       return 'Aprovado';
     }
-    if (choice === 'Reprovar') return 'Reprovado';
     return choice;
   };
 
@@ -886,8 +1059,8 @@
   const renderQuickNav = () => {
     const nav = document.getElementById('quickNav');
     nav.innerHTML = LOT_DATA.pieces.map(p => {
-      const cls = p.isPilotApproved ? 'is-approved' : 'is-new';
-      const suffix = p.isPilotApproved ? ' (piloto aprovado)' : ' (novo)';
+      const cls = p.isApprovedHistory ? 'is-approved' : 'is-new';
+      const suffix = p.isApprovedHistory ? ' (aprovado)' : ' (novo)';
       return `<a class="${cls}" href="#${esc(p.id.toLowerCase())}" data-jump-block="${esc(p.blockId)}">${esc(p.shortCode)}${suffix}</a>`;
     }).join('');
     nav.querySelectorAll('a[data-jump-block]').forEach(a => {
@@ -927,7 +1100,7 @@
 
   const pieceCardHTML = (p, idx) => {
     const vidId = `vid-${p.id.toLowerCase()}-${idx}`;
-    const cardClass = p.isPilotApproved ? 'piece-card is-pilot-approved' : 'piece-card';
+    const cardClass = p.isApprovedHistory ? 'piece-card is-approved-history' : 'piece-card';
     return `
       <article class="${cardClass}" id="${esc(p.id.toLowerCase())}" data-piece-id="${esc(p.id)}">
         <div class="piece-head">
@@ -961,14 +1134,14 @@
                 <div class="ratio-real" style="width:${p.ratio.real}%"></div>
               </div>
               <div class="ratio-legend">
-                <span><span class="dot" style="background:var(--terra)"></span><strong>${p.ratio.anim}%</strong> animações editoriais (GSAP)</span>
-                <span><span class="dot" style="background:var(--sage)"></span><strong>${p.ratio.real}%</strong> cenas Pexels reais</span>
+                <span><span class="dot" style="background:var(--terra)"></span><strong>${p.ratio.anim}%</strong> animações editoriais</span>
+                <span><span class="dot" style="background:var(--sage)"></span><strong>${p.ratio.real}%</strong> cenas reais Pexels</span>
               </div>
             </div>
 
             <div class="info-box">
               <h3>
-                <span>Legenda orgânica pronta</span>
+                <span>Legenda de postagem</span>
                 <button type="button" class="mini-copy-btn" data-copy-caption="${esc(p.id)}">Copiar legenda</button>
               </h3>
               <p class="caption-text">${esc(p.caption)}</p>
@@ -982,7 +1155,7 @@
             </div>
 
             <details class="tech-details">
-              <summary>Ficha técnica e detalhes da montagem</summary>
+              <summary>Resumo da copy e ficha técnica</summary>
               <ul class="tech-list">
                 ${p.details.map(item => `<li>${esc(item)}</li>`).join('')}
               </ul>
@@ -991,11 +1164,11 @@
         </div>
 
         <div class="review-box">
-          <p class="review-heading">${p.isPilotApproved ? 'Parecer registrado (Piloto Aprovado — pode adicionar nota se desejar)' : 'Parecer desta peça'}</p>
+          <p class="review-heading">${p.isApprovedHistory ? 'Status registrado: Aprovado por José (você pode acrescentar observação se quiser)' : 'Parecer desta peça'}</p>
           <div class="decision-row" role="group" aria-label="Parecer ${esc(p.reportCode)}">
-            <button type="button" class="dec-btn" data-piece="${esc(p.id)}" data-choice="Aprovar" aria-pressed="false">Aprovar</button>
+            <button type="button" class="dec-btn" data-piece="${esc(p.id)}" data-choice="Aprovado" aria-pressed="false">Aprovado</button>
             <button type="button" class="dec-btn" data-piece="${esc(p.id)}" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
-            <button type="button" class="dec-btn" data-piece="${esc(p.id)}" data-choice="Reprovar" aria-pressed="false">Reprovar</button>
+            <button type="button" class="dec-btn" data-piece="${esc(p.id)}" data-choice="Reprovado" aria-pressed="false">Reprovado</button>
           </div>
           <label class="note-label">
             Comentário / ajustes (opcional)
@@ -1021,24 +1194,24 @@
       container.innerHTML = `
         <section class="empty-block-card">
           <h2>${esc(blk ? blk.title : 'Bloco em produção')}</h2>
-          <p>${esc(blk && blk.statusNote ? blk.statusNote : 'Os 5 Reels deste bloco entram aqui assim que passarem no QA visual.')}</p>
+          <p>${esc(blk && blk.statusNote ? blk.statusNote : 'Os 5 Reels deste bloco entram aqui assim que finalizarem a revisão.')}</p>
         </section>
       `;
       syncReviewUI();
       return;
     }
 
-    const activePieces = visible.filter(p => !p.isPilotApproved);
-    const pilotPieces = visible.filter(p => p.isPilotApproved);
+    const activePieces = visible.filter(p => !p.isApprovedHistory);
+    const approvedPieces = visible.filter(p => p.isApprovedHistory);
 
     let html = '';
     if (activePieces.length > 0) {
-      html += `<div class="section-divider">Para revisar agora · Bloco 1 (Reels 02 a 05 · Áudio calmo)</div>`;
+      html += `<div class="section-divider">Para revisar agora · Bloco 2 · Bem-Estar e Alívio do Estresse (Reels 06 a 10)</div>`;
       html += activePieces.map((p, i) => pieceCardHTML(p, i)).join('');
     }
-    if (pilotPieces.length > 0) {
-      html += `<div class="section-divider">Piloto aprovado · Base estética 30:70</div>`;
-      html += pilotPieces.map((p, i) => pieceCardHTML(p, activePieces.length + i)).join('');
+    if (approvedPieces.length > 0) {
+      html += `<div class="section-divider">Aprovados por José · Bloco 1 · Automassagem no Dia a Dia (Reels 01 a 05)</div>`;
+      html += approvedPieces.map((p, i) => pieceCardHTML(p, activePieces.length + i)).join('');
     }
 
     container.innerHTML = html;
@@ -1075,13 +1248,13 @@
       }
     }
 
-    const reviewables = LOT_DATA.pieces.filter(p => !p.isPilotApproved);
+    const reviewables = LOT_DATA.pieces.filter(p => !p.isApprovedHistory);
     const doneCount = reviewables.filter(p => getDecision(p) !== 'Pendente').length;
     const summary = doneCount === 0
-      ? `Bloco 1 · ${reviewables.length} novos Reels aguardando avaliação`
+      ? `Bloco 2 · ${reviewables.length} novos Reels aguardando avaliação`
       : doneCount === reviewables.length
-        ? `Bloco 1 · ${doneCount}/${reviewables.length} novos avaliados · pronto para copiar`
-        : `Bloco 1 · ${doneCount} de ${reviewables.length} novos avaliados`;
+        ? `Bloco 2 · ${doneCount}/${reviewables.length} novos avaliados · pronto para copiar`
+        : `Bloco 2 · ${doneCount} de ${reviewables.length} novos avaliados`;
     document.getElementById('progressCount').textContent = summary;
     document.getElementById('dockTitle').textContent = summary;
   };
