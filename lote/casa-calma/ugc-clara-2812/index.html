@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="robots" content="noindex, nofollow, noarchive"/>
-<title>Casa Calma · 6 UGCs da Clara · Copys e Decisões (28/12)</title>
+<title>Casa Calma · 8 Criativos Editados da Clara (28/12)</title>
 <style>
   :root {
     --green: #1D6B55;
@@ -41,7 +41,7 @@
     overflow-x: hidden;
   }
 
-  h1, h2, h3 {
+  h1, h2, h3, h4 {
     font-family: Georgia, "Times New Roman", serif;
     letter-spacing: -0.01em;
     color: var(--forest);
@@ -49,6 +49,7 @@
   }
 
   a { color: inherit; }
+  button { touch-action: manipulation; font-family: inherit; }
 
   /* Header */
   .hero {
@@ -57,7 +58,7 @@
     padding: 16px 16px 22px;
   }
 
-  .wrap { max-width: 960px; margin: 0 auto; }
+  .wrap { max-width: 1020px; margin: 0 auto; }
 
   .top-row {
     display: flex;
@@ -97,14 +98,32 @@
     color: var(--cream);
     font-size: clamp(22px, 5vw, 30px);
     line-height: 1.2;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
 
   .hero p {
     margin: 0 0 12px;
     font-size: 14px;
     color: rgba(255, 251, 244, 0.92);
-    max-width: 740px;
+    max-width: 780px;
+  }
+
+  .edited-banner {
+    background: rgba(255, 207, 101, 0.16);
+    border: 1.5px solid rgba(255, 207, 101, 0.65);
+    border-radius: 14px;
+    padding: 11px 14px;
+    margin: 12px 0 12px;
+    color: var(--cream);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .edited-banner strong {
+    color: var(--gold);
+    display: block;
+    font-size: 14.5px;
+    margin-bottom: 2px;
   }
 
   .hero-meta {
@@ -135,7 +154,7 @@
   }
 
   .quick-nav-inner {
-    max-width: 960px;
+    max-width: 1020px;
     margin: 0 auto;
     display: flex;
     gap: 7px;
@@ -163,60 +182,27 @@
     color: var(--cream);
   }
 
-  .nav-pill.warn {
-    background: var(--warn-bg);
-    border-color: rgba(138, 83, 0, 0.28);
-    color: var(--warn-fg);
+  .nav-pill.muted {
+    color: var(--muted);
+    background: #F1EBE0;
   }
 
   /* Main */
   main {
-    max-width: 960px;
+    max-width: 1020px;
     margin: 16px auto 0;
     padding: 0 14px;
   }
 
-  .section {
-    margin-bottom: 24px;
-    scroll-margin-top: 64px;
-  }
-
-  .section-head { margin-bottom: 12px; }
-
-  .section-kicker {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--terra);
-    margin-bottom: 3px;
-  }
-
-  .section-head h2 {
-    font-size: clamp(20px, 4.2vw, 24px);
-    margin-bottom: 4px;
-  }
-
-  .section-head p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 14px;
-  }
-
-  /* Cards */
-  .card {
+  /* Hook block card */
+  .hook-card {
     background: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: var(--radius);
     padding: 16px;
     box-shadow: var(--shadow);
-    margin-bottom: 18px;
+    margin-bottom: 20px;
     scroll-margin-top: 64px;
-  }
-
-  .card.has-alert {
-    border-color: rgba(194, 113, 71, 0.48);
   }
 
   .card-top {
@@ -225,11 +211,11 @@
     justify-content: space-between;
     gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
-  .card-title-group h3 {
-    font-size: 19px;
+  .card-title-group h2 {
+    font-size: clamp(19px, 4.2vw, 22px);
     margin-bottom: 3px;
   }
 
@@ -252,42 +238,109 @@
   .tag-green { background: var(--ok-bg); color: var(--ok-fg); }
   .tag-warn { background: var(--warn-bg); color: var(--warn-fg); }
   .tag-terra { background: #F8E8DF; color: #8A4421; }
-  .tag-gold { background: var(--gold); color: var(--forest); }
+  .tag-muted { background: #ECE6DC; color: #544D46; }
 
-  .alert-box {
-    background: var(--warn-bg);
-    border: 1px solid rgba(138, 83, 0, 0.28);
-    color: #5E3A00;
-    border-radius: 12px;
-    padding: 10px 12px;
-    font-size: 13.5px;
-    margin-bottom: 12px;
+  /* Mobile format switcher */
+  .format-switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 6px;
+    background: var(--cream-2);
+    padding: 5px;
+    border-radius: 13px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
   }
 
-  /* Split card layout on desktop, stacked on mobile */
-  .hook-layout {
+  .fmt-btn {
+    border: 0;
+    background: transparent;
+    color: var(--forest);
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 9px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    min-height: 40px;
+    line-height: 1.25;
+  }
+
+  .fmt-btn.active {
+    background: var(--forest);
+    color: var(--cream);
+  }
+
+  @media (min-width: 760px) {
+    .format-switcher { display: none; }
+  }
+
+  /* 2 compositions side by side on desktop, switched/stacked on mobile */
+  .comp-pair {
     display: grid;
     grid-template-columns: 1fr;
     gap: 16px;
     align-items: start;
   }
 
-  @media (min-width: 780px) {
-    .hook-layout {
-      grid-template-columns: minmax(250px, 300px) 1fr;
-      gap: 20px;
+  @media (min-width: 760px) {
+    .comp-pair {
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
     }
+  }
+
+  .piece-box {
+    background: var(--cream);
+    border: 1.5px solid var(--border);
+    border-radius: 15px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  @media (max-width: 759px) {
+    .hook-card[data-view="c1"] .piece-box[data-slot="c2"] { display: none; }
+    .hook-card[data-view="c2"] .piece-box[data-slot="c1"] { display: none; }
+  }
+
+  .piece-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .piece-code {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cream);
+    background: var(--green);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .piece-code.alt {
+    background: var(--terra);
+  }
+
+  .piece-head h3 {
+    font-size: 16px;
+    flex: 1 1 180px;
   }
 
   .video-shell {
     width: 100%;
-    max-width: 310px;
+    max-width: 320px;
     margin: 0 auto;
     background: #101A16;
-    border-radius: 16px;
+    border-radius: 15px;
     overflow: hidden;
     border: 2px solid var(--forest);
-    box-shadow: 0 10px 24px rgba(22, 56, 46, 0.18);
+    box-shadow: 0 10px 22px rgba(22, 56, 46, 0.16);
   }
 
   .video-shell video {
@@ -300,7 +353,7 @@
   }
 
   .video-caption {
-    padding: 8px 11px;
+    padding: 8px 10px;
     background: var(--forest);
     color: var(--cream);
     font-size: 11.5px;
@@ -309,157 +362,33 @@
 
   .video-caption strong { color: var(--gold); }
 
-  /* Tabs inside card */
-  .inner-tabs {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    background: var(--cream-2);
-    padding: 4px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-  }
-
-  .inner-tab {
-    border: 0;
-    background: transparent;
-    color: var(--forest);
-    font-size: 12.5px;
-    font-weight: 800;
-    padding: 7px 11px;
-    border-radius: 9px;
-    cursor: pointer;
-    min-height: 36px;
-  }
-
-  .inner-tab.active {
-    background: var(--forest);
-    color: var(--cream);
-  }
-
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
-
-  .spoken-quote {
-    background: var(--cream-2);
-    border-left: 3.5px solid var(--green);
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 14px;
-    margin: 0 0 12px;
-  }
-
-  .comp-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-
-  @media (min-width: 620px) {
-    .comp-grid { grid-template-columns: 1fr 1fr; }
-  }
-
-  .comp-box {
-    background: var(--cream);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 11px 12px;
-    font-size: 13px;
-  }
-
-  .comp-box h4 {
-    margin: 0 0 5px;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--terra);
-  }
-
-  .comp-box p { margin: 0 0 6px; }
-  .comp-box p:last-child { margin-bottom: 0; }
-
-  .story-box {
-    background: #F4FAF7;
-    border: 1.5px solid rgba(29, 107, 85, 0.28);
-    border-radius: 14px;
-    padding: 12px 14px;
-    margin-bottom: 12px;
-  }
-
-  .story-box h4 {
-    margin: 0 0 6px;
-    font-size: 12.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--green);
-  }
-
-  .story-box p {
-    margin: 0;
-    font-size: 14.5px;
-    line-height: 1.55;
-    color: var(--ink);
-  }
-
-  .alt-box {
-    background: var(--cream-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px;
-    font-size: 13.5px;
-    margin-bottom: 12px;
-  }
-
-  .alt-box p { margin: 0 0 8px; }
-  .alt-box p:last-child { margin-bottom: 0; }
-
-  /* Decision buttons */
-  .decision-label {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--forest);
-    margin: 10px 0 7px;
-  }
-
+  /* Decision controls per piece */
   .decision-row {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    margin-bottom: 10px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
   }
 
-  @media (min-width: 560px) {
-    .decision-row.four { grid-template-columns: repeat(4, 1fr); }
-  }
-
-  .dec-btn, .choice-btn {
+  .dec-btn {
     border: 1.5px solid var(--border);
     background: var(--surface);
     color: var(--ink);
     font-size: 13px;
     font-weight: 800;
-    padding: 10px 10px;
-    border-radius: 12px;
+    padding: 10px 8px;
+    border-radius: 11px;
     cursor: pointer;
     min-height: 44px;
     text-align: center;
     transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
   }
 
-  .dec-btn:active, .choice-btn:active { transform: scale(0.98); }
+  .dec-btn:active { transform: scale(0.98); }
 
-  .dec-btn[data-val="Aprovado (2 formatos)"].active,
-  .choice-btn.active {
+  .dec-btn[data-val="Aprovar"].active {
     background: var(--ok-bg);
     border-color: var(--ok-fg);
     color: var(--ok-fg);
-  }
-
-  .dec-btn[data-val="Só 50/50"].active {
-    background: #E8F2FF;
-    border-color: #1D5A96;
-    color: #164473;
   }
 
   .dec-btn[data-val="Ajustar"].active {
@@ -468,72 +397,21 @@
     color: var(--warn-fg);
   }
 
-  .dec-btn[data-val="Pular"].active {
+  .dec-btn[data-val="Reprovar"].active {
     background: var(--bad-bg);
     border-color: var(--bad-fg);
     color: var(--bad-fg);
   }
 
-  .choice-stack {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-
-  @media (min-width: 600px) {
-    .choice-stack.two { grid-template-columns: 1fr 1fr; }
-  }
-
-  .choice-btn {
-    text-align: left;
-    padding: 11px 12px;
-    line-height: 1.35;
-  }
-
-  .choice-btn small {
-    display: block;
-    font-weight: 600;
-    font-size: 11.5px;
-    opacity: 0.85;
-    margin-top: 2px;
-  }
-
-  /* Priority multi-select chips */
-  .priority-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-
-  .prio-chip {
-    border: 1.5px solid var(--border);
-    background: var(--surface);
-    color: var(--forest);
-    font-size: 13.5px;
-    font-weight: 800;
-    padding: 10px 14px;
-    border-radius: 12px;
-    cursor: pointer;
-    min-height: 44px;
-  }
-
-  .prio-chip.active {
-    background: var(--green);
-    border-color: var(--green);
-    color: var(--cream);
-  }
-
   .note-input {
     width: 100%;
     border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 10px 12px;
+    border-radius: 11px;
+    padding: 9px 11px;
     font-family: inherit;
     font-size: 16px;
     color: var(--ink);
-    background: var(--cream);
+    background: var(--surface);
     resize: vertical;
     min-height: 44px;
   }
@@ -541,26 +419,145 @@
   .note-input:focus {
     outline: 2px solid var(--green);
     outline-offset: 1px;
-    background: var(--surface);
   }
 
-  /* Contact sheet */
-  .sheet-btn {
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    cursor: zoom-in;
-    margin-top: 10px;
+  /* Discreet raw original compare toggle */
+  .raw-compare {
+    margin-top: 14px;
+    border-top: 1px dashed var(--border);
+    padding-top: 12px;
   }
 
-  .sheet-btn img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 12px;
+  .raw-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     border: 1px solid var(--border);
+    background: var(--cream-2);
+    color: var(--forest);
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 8px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 38px;
+  }
+
+  .raw-toggle[aria-expanded="true"] {
+    background: var(--forest);
+    color: var(--cream);
+    border-color: var(--forest);
+  }
+
+  .raw-panel {
+    display: none;
+    margin-top: 12px;
+    background: var(--cream-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+  }
+
+  .raw-panel.open {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+
+  @media (min-width: 720px) {
+    .raw-panel.open {
+      grid-template-columns: 230px 1fr;
+    }
+  }
+
+  .raw-panel .video-shell {
+    max-width: 230px;
+    border-color: var(--muted);
+  }
+
+  .raw-info p {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+
+  .raw-info p:last-child { margin-bottom: 0; }
+
+  /* Compact status cards (H2, H3) */
+  .status-section {
+    margin-top: 22px;
+    margin-bottom: 20px;
+    scroll-margin-top: 64px;
+  }
+
+  .status-section-title {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--terra);
+    margin-bottom: 10px;
+  }
+
+  .status-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 720px) {
+    .status-grid {
+      grid-template-columns: 1.25fr 0.9fr;
+    }
+  }
+
+  .status-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .status-card.pending {
+    border-color: rgba(194, 113, 71, 0.45);
+    background: #FFFDF8;
+  }
+
+  .status-card.skipped {
+    background: #F6F2EA;
+    border-style: dashed;
+  }
+
+  .status-card h3 {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .status-card p {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .status-card p:last-child { margin-bottom: 0; }
+
+  .general-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  .general-card label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--forest);
+    margin-bottom: 7px;
   }
 
   /* Sticky bottom bar */
@@ -578,7 +575,7 @@
   }
 
   .bottom-inner {
-    max-width: 960px;
+    max-width: 1020px;
     margin: 0 auto;
     display: flex;
     align-items: center;
@@ -590,7 +587,7 @@
   .status-line {
     font-size: 12.5px;
     color: rgba(255, 251, 244, 0.92);
-    flex: 1 1 190px;
+    flex: 1 1 200px;
   }
 
   .status-line strong { color: var(--gold); }
@@ -630,56 +627,6 @@
     min-height: 44px;
   }
 
-  /* Lightbox */
-  .lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    background: rgba(14, 24, 20, 0.92);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-
-  .lightbox.open { display: flex; }
-
-  .lightbox-inner {
-    max-width: 94vw;
-    max-height: 92vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .lightbox img {
-    max-width: 100%;
-    max-height: 82vh;
-    border-radius: 12px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-  }
-
-  .lightbox-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    width: 100%;
-    color: var(--cream);
-    font-size: 13px;
-  }
-
-  .lightbox-close {
-    border: 0;
-    background: var(--gold);
-    color: var(--forest);
-    font-weight: 800;
-    padding: 8px 14px;
-    border-radius: 10px;
-    cursor: pointer;
-  }
-
   .sr-only {
     position: absolute;
     width: 1px;
@@ -698,567 +645,401 @@
   <div class="wrap">
     <div class="top-row">
       <a class="back-link" href="/">← Central de Revisão</a>
-      <span class="badge-top">Portão de Aprovação · 0 créditos gastos</span>
+      <span class="badge-top">8 Criativos Finais · Revisão Mobile</span>
     </div>
-    <h1>Casa Calma · 6 UGCs da Clara (28/12)</h1>
-    <p><strong>Baralho do Toque · R$ 27</strong> (100 cartas digitais + 16 roteiros + Mini-App + 3 guias de bônus). Assista a cada hook da Clara, confira as 2 composições e o corpo em storytelling, marque suas decisões e clique em <strong>Copiar pareceres</strong> antes de narrarmos qualquer áudio.</p>
+    <h1>Casa Calma · 8 Criativos Editados da Clara (28/12)</h1>
+    <p><strong>Baralho do Toque · R$ 27</strong> (100 cartas digitais + 16 roteiros + Mini-App + 3 guias). Compare os dois formatos de cada hook aprovado, marque <strong>Aprovar</strong>, <strong>Ajustar</strong> ou <strong>Reprovar</strong> em cada peça e toque em <strong>Copiar pareceres</strong>.</p>
+    <div class="edited-banner" role="note">
+      <strong>Versão editada e limpa (sem silêncios nem erros de fala) nos 2 formatos por hook</strong>
+      Estes já são os 8 vídeos finais em Full HD (1080x1920) com limpeza de áudio, narração do corpo, legendas sincronizadas e oferta única. Se quiser conferir o antes e depois, abra o botão discreto “Comparar com take bruto original” em cada bloco.
+    </div>
     <div class="hero-meta">
-      <span class="meta-pill">6 vídeos originais da Clara (10 s cada)</span>
-      <span class="meta-pill">2 composições por hook (Cheia + 50/50)</span>
-      <span class="meta-pill">0 créditos de vídeo (b-rolls reais prontos)</span>
-      <span class="meta-pill">~200 créd. ElevenLabs por corpo aprovado</span>
+      <span class="meta-pill">4 hooks aprovados: H1, H4, H5, H6</span>
+      <span class="meta-pill">2 formatos por hook (Avatar Cheia + 50/50)</span>
+      <span class="meta-pill">H2 aguardando ajuste de copy</span>
+      <span class="meta-pill">H3 pulado (foco em H5)</span>
     </div>
   </div>
 </header>
 
-<nav class="quick-nav" aria-label="Navegação rápida dos hooks">
+<nav class="quick-nav" aria-label="Navegação rápida dos criativos">
   <div class="quick-nav-inner">
-    <a class="nav-pill" href="#h1">H1 · Cuidador</a>
-    <a class="nav-pill" href="#h2">H2 · Cama</a>
-    <a class="nav-pill warn" href="#h3">H3 · Artic. V1</a>
-    <a class="nav-pill warn" href="#h4">H4 · Medo</a>
-    <a class="nav-pill" href="#h5">H5 · Artic. V2</a>
-    <a class="nav-pill warn" href="#h6">H6 · Noite</a>
-    <a class="nav-pill accent" href="#decisoes">Decisões (4)</a>
-    <a class="nav-pill" href="#folha">Folha Contato</a>
+    <a class="nav-pill accent" href="#h1">H1 · Cuidador (2)</a>
+    <a class="nav-pill accent" href="#h4">H4 · Medo (2)</a>
+    <a class="nav-pill accent" href="#h5">H5 · Articulações (2)</a>
+    <a class="nav-pill accent" href="#h6">H6 · Noite (2)</a>
+    <a class="nav-pill muted" href="#status-h2-h3">H2 e H3 (Status)</a>
   </div>
 </nav>
 
 <main>
   <!-- H1 -->
-  <article class="card" id="h1" data-hook="h1">
+  <section class="hook-card" id="h1" data-view="c1">
     <div class="card-top">
       <div class="card-title-group">
-        <h3>H1 · Cuidador de idoso (articulações)</h3>
-        <p class="card-sub">Corte útil: 1,28 s → 9,08 s (7,80 s) · Corpo ~29 s · Total ~37 s · Público: filhas/cuidadores 35–55+</p>
+        <h2>H1 · Cuidador de idoso (articulações)</h2>
+        <p class="card-sub">Hook limpo (1,28 s → 9,08 s) + corpo storytelling (~29 s) · Público: filhas e cuidadores</p>
       </div>
-      <span class="tag tag-green">Áudio e quadro limpos</span>
+      <span class="tag tag-green">2 formatos prontos</span>
     </div>
 
-    <div class="hook-layout">
-      <div class="video-shell">
-        <video controls playsinline preload="metadata">
-          <source src="./assets/video/h1-cuidador-articulacoes.mp4?v=1" type="video/mp4"/>
-        </video>
-        <div class="video-caption">
-          <strong>Corte previsto:</strong> 1,28 s → 9,08 s (remove silêncio inicial/final). Conferir dicção de “filha, filho”.
-        </div>
-      </div>
-
-      <div>
-        <p class="spoken-quote"><strong>Fala do hook:</strong> “Se você é filha, filho ou cuidador de idoso com dor nas articulações, isso aqui é para você.”</p>
-
-        <div class="inner-tabs" role="tablist">
-          <button type="button" class="inner-tab active" data-tab="principal">Copy + 2 Composições</button>
-          <button type="button" class="inner-tab" data-tab="alt">Alternativas e b-rolls</button>
-        </div>
-
-        <div class="tab-panel active" data-panel="principal">
-          <div class="comp-grid">
-            <div class="comp-box">
-              <h4>Comp. 1 · Avatar cheia + legenda</h4>
-              <p><strong>Topo:</strong> “Se você cuida da sua mãe, do seu pai ou de um idoso que sente o corpo travado...”</p>
-              <p><strong>Barra fixa:</strong> Baralho do Toque · 100 Cartas · R$ 27 pagamento único (WhatsApp e e-mail)</p>
-            </div>
-            <div class="comp-box">
-              <h4>Comp. 2 · 50/50 Sup/Inf</h4>
-              <p><strong>Divisória:</strong> “Cuida de um idoso com o corpo travado?”</p>
-              <p><strong>Metade inferior:</strong> mão real folheando o baralho → cartas reais <em>Ombros Tensos</em>, <em>Mãos Cansadas</em> e <em>Pernas Pesadas</em>.</p>
-            </div>
-          </div>
-
-          <div class="story-box">
-            <h4>Corpo em storytelling (~29 s · 74 palavras · voz Ju Órus)</h4>
-            <p>“Quem cuida sabe o aperto de ver quem ama travado sem saber onde encostar. O segredo não é força: é uma ordem leve que poucos conhecem. O <strong>Baralho do Toque</strong> traz cem cartas com onde pôr as mãos, tempo e pressão suave, usando creme de casa, dezesseis roteiros, aplicativo com cronômetro e três guias. Chega no WhatsApp e e-mail hoje: pacote completo, vinte e sete reais, sete dias de garantia. Toque em saiba mais.”</p>
-          </div>
-        </div>
-
-        <div class="tab-panel" data-panel="alt">
-          <div class="alt-box">
-            <p><strong>Hook de tela alternativo (Comp. 1):</strong> “Se você vê sua mãe travada, tenta ajudar com as mãos e fica sem saber onde apertar...”</p>
-            <p><strong>Urgência alternativa:</strong> “Chega no seu WhatsApp em minutos, para hoje à noite já ser mais leve para ela.”</p>
-            <p><strong>B-rolls reais (0 créditos):</strong> idosa 65+ com mão na nuca/ombro, creme comum, massagem suave em idosa 65+, cartas reais + Mini-App + descanso no sofá.</p>
-          </div>
-        </div>
-
-        <p class="decision-label">Decisão para H1:</p>
-        <div class="decision-row four" role="group" aria-label="Decisão H1">
-          <button type="button" class="dec-btn" data-key="d_h1" data-val="Aprovado (2 formatos)">Aprovado (2)</button>
-          <button type="button" class="dec-btn" data-key="d_h1" data-val="Só 50/50">Só 50/50</button>
-          <button type="button" class="dec-btn" data-key="d_h1" data-val="Ajustar">Ajustar</button>
-          <button type="button" class="dec-btn" data-key="d_h1" data-val="Pular">Pular</button>
-        </div>
-        <label class="sr-only" for="nota-h1">Ajustes H1</label>
-        <textarea id="nota-h1" class="note-input" rows="1" data-note="n_h1" placeholder="Ajuste de frase ou observação para H1 (opcional)..."></textarea>
-      </div>
-    </div>
-  </article>
-
-  <!-- H2 -->
-  <article class="card" id="h2" data-hook="h2">
-    <div class="card-top">
-      <div class="card-title-group">
-        <h3>H2 · Mal consegue levantar da cama</h3>
-        <p class="card-sub">Corte útil: 1,93 s → 9,08 s c/ jump-cut 6,78–8,05 s (5,88 s) · Corpo ~29 s · Total ~35 s</p>
-      </div>
-      <span class="tag tag-green">Visual 10/10 · Lapela limpa</span>
+    <div class="format-switcher" role="tablist" aria-label="Escolher formato H1">
+      <button type="button" class="fmt-btn active" data-switch="c1">Comp. 1 · Avatar Cheia</button>
+      <button type="button" class="fmt-btn" data-switch="c2">Comp. 2 · 50/50</button>
+      <button type="button" class="fmt-btn" data-switch="both">Os 2</button>
     </div>
 
-    <div class="hook-layout">
-      <div class="video-shell">
-        <video controls playsinline preload="metadata">
-          <source src="./assets/video/h2-levantar-da-cama.mp4?v=1" type="video/mp4"/>
-        </video>
-        <div class="video-caption">
-          <strong>Corte previsto:</strong> 1,93 s → 9,08 s (remove pausa morta de 1,42 s entre “dor,” e “isso” + ruídos).
+    <div class="comp-pair">
+      <article class="piece-box" data-slot="c1">
+        <div class="piece-head">
+          <span class="piece-code">H1-C1</span>
+          <h3>Composição 1 · Avatar Cheia</h3>
         </div>
-      </div>
-
-      <div>
-        <p class="spoken-quote"><strong>Fala do hook:</strong> “Se você cuida de alguém que mal consegue levantar da cama de dor, isso aqui é pra você.”</p>
-
-        <div class="inner-tabs" role="tablist">
-          <button type="button" class="inner-tab active" data-tab="principal">Copy + 2 Composições</button>
-          <button type="button" class="inner-tab" data-tab="alt">Alternativas e b-rolls</button>
-        </div>
-
-        <div class="tab-panel active" data-panel="principal">
-          <div class="comp-grid">
-            <div class="comp-box">
-              <h4>Comp. 1 · Avatar cheia + legenda</h4>
-              <p><strong>Topo:</strong> “Se ela acorda travada, demora para sair da cama ou suspira a cada passo...”</p>
-              <p><strong>Barra fixa:</strong> Baralho do Toque · 100 Cartas · R$ 27 pagamento único (WhatsApp e e-mail)</p>
-            </div>
-            <div class="comp-box">
-              <h4>Comp. 2 · 50/50 Sup/Inf</h4>
-              <p><strong>Divisória:</strong> “Manhãs difíceis para sair da cama?”</p>
-              <p><strong>Metade inferior:</strong> mão real virando páginas → cartas reais <em>Peso na Lombar</em>, <em>Pernas Pesadas</em> e <em>Pés Cansados</em>.</p>
-            </div>
-          </div>
-
-          <div class="story-box">
-            <h4>Corpo em storytelling (~29 s · 74 palavras · voz Ju Órus)</h4>
-            <p>“Toda manhã é igual: ela na beira da cama, o corpo pesado, e você querendo aliviar. Cinco minutos de toque leve na cama mudam o dia. O <strong>Baralho do Toque</strong> traz cem cartas mostrando onde pôr as mãos, ordem, tempo e pressão suave, com creme comum, dezesseis roteiros, aplicativo com cronômetro e três guias. Chega no WhatsApp e e-mail hoje: pacote completo, vinte e sete reais, sete dias de garantia. Toque em saiba mais.”</p>
+        <div class="video-shell">
+          <video controls playsinline preload="metadata">
+            <source src="./assets/video/finais/h1-c1-cuidador-cheia.mp4?v=2" type="video/mp4"/>
+          </video>
+          <div class="video-caption">
+            <strong>Topo:</strong> “Se você cuida da sua mãe, do seu pai ou de um idoso que sente o corpo travado...” + barra fixa R$ 27.
           </div>
         </div>
+        <div class="decision-row" role="group" aria-label="Parecer H1-C1">
+          <button type="button" class="dec-btn" data-key="p_h1_c1" data-val="Aprovar">Aprovar</button>
+          <button type="button" class="dec-btn" data-key="p_h1_c1" data-val="Ajustar">Ajustar</button>
+          <button type="button" class="dec-btn" data-key="p_h1_c1" data-val="Reprovar">Reprovar</button>
+        </div>
+        <label class="sr-only" for="nota-h1-c1">Nota H1-C1</label>
+        <textarea id="nota-h1-c1" class="note-input" rows="1" data-note="n_h1_c1" placeholder="Nota ou ajuste para H1-C1 (opcional)..."></textarea>
+      </article>
 
-        <div class="tab-panel" data-panel="alt">
-          <div class="alt-box">
-            <p><strong>Hook de tela alternativo (Comp. 1):</strong> “Se você vê quem você ama acordar travada, sentir peso nas pernas ou sofrer para levantar...”</p>
-            <p><strong>Urgência alternativa:</strong> “Não deixe mais uma manhã começar nesse sufoco.”</p>
-            <p><strong>B-rolls reais (0 créditos):</strong> rigidez ao acordar na cama, idosa 65+ com tensão, mãos com creme massageando pernas na cama, cartas reais + Mini-App + caminhando leve.</p>
+      <article class="piece-box" data-slot="c2">
+        <div class="piece-head">
+          <span class="piece-code alt">H1-C2</span>
+          <h3>Composição 2 · Tela Dividida 50/50</h3>
+        </div>
+        <div class="video-shell">
+          <video controls playsinline preload="metadata">
+            <source src="./assets/video/finais/h1-c2-cuidador-5050.mp4?v=2" type="video/mp4"/>
+          </video>
+          <div class="video-caption">
+            <strong>Divisória:</strong> “Cuida de um idoso com o corpo travado?” · Clara no topo + baralho real rodando na metade inferior.
           </div>
         </div>
-
-        <p class="decision-label">Decisão para H2:</p>
-        <div class="decision-row four" role="group" aria-label="Decisão H2">
-          <button type="button" class="dec-btn" data-key="d_h2" data-val="Aprovado (2 formatos)">Aprovado (2)</button>
-          <button type="button" class="dec-btn" data-key="d_h2" data-val="Só 50/50">Só 50/50</button>
-          <button type="button" class="dec-btn" data-key="d_h2" data-val="Ajustar">Ajustar</button>
-          <button type="button" class="dec-btn" data-key="d_h2" data-val="Pular">Pular</button>
+        <div class="decision-row" role="group" aria-label="Parecer H1-C2">
+          <button type="button" class="dec-btn" data-key="p_h1_c2" data-val="Aprovar">Aprovar</button>
+          <button type="button" class="dec-btn" data-key="p_h1_c2" data-val="Ajustar">Ajustar</button>
+          <button type="button" class="dec-btn" data-key="p_h1_c2" data-val="Reprovar">Reprovar</button>
         </div>
-        <label class="sr-only" for="nota-h2">Ajustes H2</label>
-        <textarea id="nota-h2" class="note-input" rows="1" data-note="n_h2" placeholder="Ajuste de frase ou observação para H2 (opcional)..."></textarea>
-      </div>
-    </div>
-  </article>
-
-  <!-- H3 -->
-  <article class="card has-alert" id="h3" data-hook="h3">
-    <div class="card-top">
-      <div class="card-title-group">
-        <h3>H3 · Dor nas articulações V1 (Mãos, ombros e autonomia)</h3>
-        <p class="card-sub">Corte útil: 4,84 s → 9,00 s c/ corte 7,15–7,88 s (3,43 s) · Corpo ~29 s · Total ~33 s · Público: 50–65+</p>
-      </div>
-      <span class="tag tag-warn">Alerta: cubo rosa Hallmark</span>
+        <label class="sr-only" for="nota-h1-c2">Nota H1-C2</label>
+        <textarea id="nota-h1-c2" class="note-input" rows="1" data-note="n_h1_c2" placeholder="Nota ou ajuste para H1-C2 (opcional)..."></textarea>
+      </article>
     </div>
 
-    <div class="alert-box">
-      <strong>Atenção visual:</strong> na tela cheia aparece um microfone cubo rosa/branco com logo <em>“Hallmark”</em> abaixo do queixo. Na <strong>Composição 2 (50/50)</strong> a divisória esconde o cubo. A fala é igual à do <strong>H5</strong> (que tem lapela preta limpa) — você decide abaixo se produz ambos ou foca em H5.
-    </div>
-
-    <div class="hook-layout">
-      <div class="video-shell">
-        <video controls playsinline preload="metadata">
-          <source src="./assets/video/h3-articulacoes-v1.mp4?v=1" type="video/mp4"/>
-        </video>
-        <div class="video-caption">
-          <strong>Corte previsto:</strong> 4,84 s → 9,00 s (remove 3,75 s mortos + “Oi,” e pausa interna).
+    <div class="raw-compare">
+      <button type="button" class="raw-toggle" aria-expanded="false" data-raw-btn="raw-h1">Comparar com take bruto original</button>
+      <div class="raw-panel" id="raw-h1">
+        <div class="video-shell">
+          <video controls playsinline preload="none">
+            <source src="./assets/video/h1-cuidador-articulacoes.mp4?v=1" type="video/mp4"/>
+          </video>
+          <div class="video-caption">Take bruto original (10 s sem corte)</div>
+        </div>
+        <div class="raw-info">
+          <p><strong>Limpeza aplicada:</strong> cortado para <code>1,28 s → 9,08 s</code> (remove silêncio inicial de olhos fechados e silêncio final).</p>
+          <p><strong>Fala do hook:</strong> “Se você é filha, filho ou cuidador de idoso com dor nas articulações, isso aqui é para você.”</p>
+          <p><strong>Corpo:</strong> narração sobre cenas reais de idosa 65+ com tensão, massagem suave com creme comum, cartas reais do Baralho do Toque, Mini-App e oferta única R$ 27.</p>
         </div>
       </div>
-
-      <div>
-        <p class="spoken-quote"><strong>Fala do hook:</strong> “Você tem dor nas articulações? Não pula esse vídeo.”</p>
-
-        <div class="inner-tabs" role="tablist">
-          <button type="button" class="inner-tab active" data-tab="principal">Copy + 2 Composições</button>
-          <button type="button" class="inner-tab" data-tab="alt">Alternativas e b-rolls</button>
-        </div>
-
-        <div class="tab-panel active" data-panel="principal">
-          <div class="comp-grid">
-            <div class="comp-box">
-              <h4>Comp. 1 · Avatar cheia (cubo visível)</h4>
-              <p><strong>Topo:</strong> “Se você acorda com as mãos duras, sente os ombros presos ou os joelhos pesados...”</p>
-              <p><strong>Barra fixa:</strong> Baralho do Toque · 100 Cartas · R$ 27 pagamento único</p>
-            </div>
-            <div class="comp-box">
-              <h4>Comp. 2 · 50/50 (Recomendada p/ H3)</h4>
-              <p><strong>Divisória (esconde cubo):</strong> “Mãos duras, ombros presos ou joelhos pesados?”</p>
-              <p><strong>Metade inferior:</strong> cartas reais <em>Mãos Cansadas</em>, <em>Pernas Pesadas</em> e <em>Ombros Tensos</em>.</p>
-            </div>
-          </div>
-
-          <div class="story-box">
-            <h4>Corpo em storytelling (~29 s · 76 palavras · voz Ju Órus)</h4>
-            <p>“Tem dias que abrir um pote ou dobrar o joelho pesa o dobro. O alívio não vem de apertar forte: vem de deslizar suave ao redor da tensão. O <strong>Baralho do Toque</strong> traz cem cartas mostrando onde pôr as mãos, tempo e pressão leve, com creme de casa, dezesseis roteiros, aplicativo com cronômetro e três guias. Chega no WhatsApp e e-mail hoje: pacote completo, vinte e sete reais, sete dias de garantia. Toque em saiba mais.”</p>
-          </div>
-        </div>
-
-        <div class="tab-panel" data-panel="alt">
-          <div class="alt-box">
-            <p><strong>Hook de tela alternativo (Comp. 1):</strong> “Se você sente rigidez nas mãos, peso nos joelhos ou trava nos ombros no fim do dia...”</p>
-            <p><strong>Urgência alternativa:</strong> “Não deixe mais uma semana passar esperando o corpo destravar sozinho.”</p>
-            <p><strong>B-rolls reais (0 créditos):</strong> mão segurando joelho rígido, close de mão/punho, automassagem suave nos dedos, toque suave ao redor do joelho, cartas reais + Mini-App.</p>
-          </div>
-        </div>
-
-        <p class="decision-label">Decisão para H3:</p>
-        <div class="decision-row four" role="group" aria-label="Decisão H3">
-          <button type="button" class="dec-btn" data-key="d_h3" data-val="Aprovado (2 formatos)">Aprovado (2)</button>
-          <button type="button" class="dec-btn" data-key="d_h3" data-val="Só 50/50">Só 50/50</button>
-          <button type="button" class="dec-btn" data-key="d_h3" data-val="Ajustar">Ajustar</button>
-          <button type="button" class="dec-btn" data-key="d_h3" data-val="Pular">Pular</button>
-        </div>
-        <label class="sr-only" for="nota-h3">Ajustes H3</label>
-        <textarea id="nota-h3" class="note-input" rows="1" data-note="n_h3" placeholder="Ajuste de frase ou observação para H3 (opcional)..."></textarea>
-      </div>
-    </div>
-  </article>
-
-  <!-- H4 -->
-  <article class="card has-alert" id="h4" data-hook="h4">
-    <div class="card-top">
-      <div class="card-title-group">
-        <h3>H4 · Medo de massagear e piorar a dor dela</h3>
-        <p class="card-sub">Corte útil: 1,93 s → 8,05 s c/ corte 6,32–6,95 s (5,67 s) · Corpo ~29 s · Total ~35 s</p>
-      </div>
-      <span class="tag tag-warn">Alerta: push-in pós-6,8 s</span>
-    </div>
-
-    <div class="alert-box">
-      <strong>Atenção visual:</strong> após <code>6,8 s</code> a câmera dá um zoom que corta o topo da cabeça da Clara. <strong>Solução sugerida:</strong> manter a fala dela até o fim, mas trocar a imagem para o <em>Guia de Uso (escala de pressão 1 a 5 + zonas seguras)</em> já aos <code>6,6 s</code>.
-    </div>
-
-    <div class="hook-layout">
-      <div class="video-shell">
-        <video controls playsinline preload="metadata">
-          <source src="./assets/video/h4-medo-massagear.mp4?v=1" type="video/mp4"/>
-        </video>
-        <div class="video-caption">
-          <strong>Corte previsto:</strong> 1,93 s → 8,05 s (troca imagem p/ Guia de Uso em 6,6 s antes do zoom).
-        </div>
-      </div>
-
-      <div>
-        <p class="spoken-quote"><strong>Fala do hook:</strong> “Se você tem medo de massagear e piorar a dor dela, não pula esse vídeo.”</p>
-
-        <div class="inner-tabs" role="tablist">
-          <button type="button" class="inner-tab active" data-tab="principal">Copy + 2 Composições</button>
-          <button type="button" class="inner-tab" data-tab="alt">Alternativas e b-rolls</button>
-        </div>
-
-        <div class="tab-panel active" data-panel="principal">
-          <div class="comp-grid">
-            <div class="comp-box">
-              <h4>Comp. 1 · Avatar cheia + legenda</h4>
-              <p><strong>Topo:</strong> “Se você quer ajudar sua mãe, tem medo de apertar forte demais ou não sabe onde encostar...”</p>
-              <p><strong>Barra fixa:</strong> Baralho do Toque · 100 Cartas · R$ 27 pagamento único</p>
-            </div>
-            <div class="comp-box">
-              <h4>Comp. 2 · 50/50 Sup/Inf</h4>
-              <p><strong>Divisória:</strong> “Medo de massagear e apertar no lugar errado?”</p>
-              <p><strong>Metade inferior:</strong> mão real na carta no sofá → <em>Guia de Uso (pressão 1–5 + zonas seguras)</em> + <em>Ombros Tensos</em>.</p>
-            </div>
-          </div>
-
-          <div class="story-box">
-            <h4>Corpo em storytelling (~29 s · 75 palavras · voz Ju Órus)</h4>
-            <p>“Esse medo trava a mão no ar na hora de ajudar. Massagem segura não usa força no polegar: segue um mapa de zonas seguras e pressão leve. O <strong>Baralho do Toque</strong> traz cem cartas com onde pôr as mãos, ordem, tempo e pressão, usando creme de casa, dezesseis roteiros, aplicativo com cronômetro e três guias. Chega no WhatsApp e e-mail hoje: pacote completo, vinte e sete reais, sete dias de garantia. Toque em saiba mais.”</p>
-          </div>
-        </div>
-
-        <div class="tab-panel" data-panel="alt">
-          <div class="alt-box">
-            <p><strong>Hook de tela alternativo (Comp. 1):</strong> “Se você quer aliviar a tensão dela, trava na hora de encostar ou tem medo de machucar...”</p>
-            <p><strong>Urgência alternativa:</strong> “Para hoje à noite você encostar as mãos sem medo de errar.”</p>
-            <p><strong>B-rolls reais (0 créditos):</strong> idosa 65+ levando mão ao ombro, Guia de Uso (escala 1–5), creme nas palmas, massagem suave em idosa 65+, cartas reais + Mini-App.</p>
-          </div>
-        </div>
-
-        <p class="decision-label">Decisão técnica H4 (zoom após 6,8 s):</p>
-        <div class="choice-stack two" role="group" aria-label="Decisão push-in H4">
-          <button type="button" class="choice-btn" data-key="q_h4_cut" data-val="Sim, trocar imagem p/ guia-uso.png aos 6,6 s">
-            Sim, trocar p/ Guia de Uso aos 6,6 s
-            <small>Recomendado · mantém voz inteira e evita corte na cabeça</small>
-          </button>
-          <button type="button" class="choice-btn" data-key="q_h4_cut" data-val="Manter imagem da Clara até o fim">
-            Manter imagem da Clara até o fim
-            <small>Aceita o zoom no final da frase</small>
-          </button>
-        </div>
-
-        <p class="decision-label">Decisão para H4:</p>
-        <div class="decision-row four" role="group" aria-label="Decisão H4">
-          <button type="button" class="dec-btn" data-key="d_h4" data-val="Aprovado (2 formatos)">Aprovado (2)</button>
-          <button type="button" class="dec-btn" data-key="d_h4" data-val="Só 50/50">Só 50/50</button>
-          <button type="button" class="dec-btn" data-key="d_h4" data-val="Ajustar">Ajustar</button>
-          <button type="button" class="dec-btn" data-key="d_h4" data-val="Pular">Pular</button>
-        </div>
-        <label class="sr-only" for="nota-h4">Ajustes H4</label>
-        <textarea id="nota-h4" class="note-input" rows="1" data-note="n_h4" placeholder="Ajuste de frase ou observação para H4 (opcional)..."></textarea>
-      </div>
-    </div>
-  </article>
-
-  <!-- H5 -->
-  <article class="card" id="h5" data-hook="h5">
-    <div class="card-top">
-      <div class="card-title-group">
-        <h3>H5 · Dor nas articulações V2 (Joelhos, pernas e fim de dia)</h3>
-        <p class="card-sub">Corte útil: 4,96 s → 8,95 s c/ corte 7,05–7,80 s (3,40 s) · Corpo ~29 s · Total ~32 s</p>
-      </div>
-      <span class="tag tag-green">Visual limpo 9,5/10 · Melhor H3/H5</span>
-    </div>
-
-    <div class="hook-layout">
-      <div class="video-shell">
-        <video controls playsinline preload="metadata">
-          <source src="./assets/video/h5-articulacoes-v2.mp4?v=1" type="video/mp4"/>
-        </video>
-        <div class="video-caption">
-          <strong>Corte previsto:</strong> 4,96 s → 8,95 s (remove 100% o erro “Caça a calma” + “Oi,” e a mão borrada no final).
-        </div>
-      </div>
-
-      <div>
-        <p class="spoken-quote"><strong>Fala do hook (após corte):</strong> “Você tem dor nas articulações? Não pula esse vídeo.”</p>
-
-        <div class="inner-tabs" role="tablist">
-          <button type="button" class="inner-tab active" data-tab="principal">Copy + 2 Composições</button>
-          <button type="button" class="inner-tab" data-tab="alt">Alternativas e b-rolls</button>
-        </div>
-
-        <div class="tab-panel active" data-panel="principal">
-          <div class="comp-grid">
-            <div class="comp-box">
-              <h4>Comp. 1 · Avatar cheia + legenda</h4>
-              <p><strong>Topo:</strong> “Se você chega no fim do dia com os joelhos pesados, as pernas cansadas ou as costas rígidas...”</p>
-              <p><strong>Barra fixa:</strong> Baralho do Toque · 100 Cartas · R$ 27 pagamento único</p>
-            </div>
-            <div class="comp-box">
-              <h4>Comp. 2 · 50/50 Sup/Inf</h4>
-              <p><strong>Divisória:</strong> “Joelhos, mãos ou pernas pesadas no fim do dia?”</p>
-              <p><strong>Metade inferior:</strong> mão real virando páginas → cartas reais <em>Pernas Pesadas</em>, <em>Peso na Lombar</em> e <em>Mãos Cansadas</em>.</p>
-            </div>
-          </div>
-
-          <div class="story-box">
-            <h4>Corpo em storytelling (~29 s · 74 palavras · voz Ju Órus)</h4>
-            <p>“No fim da tarde, joelhos, mãos e pernas parecem carregar a semana inteira. Poucos sabem que cinco minutos de toque lento com creme morno soltam o corpo antes de deitar. O <strong>Baralho do Toque</strong> traz cem cartas com onde pôr as mãos, tempo e pressão suave, dezesseis roteiros, aplicativo com cronômetro e três guias. Chega no WhatsApp e e-mail hoje: pacote completo, vinte e sete reais, sete dias de garantia. Toque em saiba mais.”</p>
-          </div>
-        </div>
-
-        <div class="tab-panel" data-panel="alt">
-          <div class="alt-box">
-            <p><strong>Hook de tela alternativo (Comp. 1):</strong> “Se você sente as articulações rígidas, as pernas pesadas ou cansaço acumulado ao deitar...”</p>
-            <p><strong>Urgência alternativa:</strong> “Para a noite de hoje já terminar com o corpo mais solto.”</p>
-            <p><strong>B-rolls reais (0 créditos):</strong> mulher segurando joelho, creme morno, deslizamento suave nas panturrilhas, toque na palma, cartas reais + Mini-App modo noturno.</p>
-          </div>
-        </div>
-
-        <p class="decision-label">Decisão para H5:</p>
-        <div class="decision-row four" role="group" aria-label="Decisão H5">
-          <button type="button" class="dec-btn" data-key="d_h5" data-val="Aprovado (2 formatos)">Aprovado (2)</button>
-          <button type="button" class="dec-btn" data-key="d_h5" data-val="Só 50/50">Só 50/50</button>
-          <button type="button" class="dec-btn" data-key="d_h5" data-val="Ajustar">Ajustar</button>
-          <button type="button" class="dec-btn" data-key="d_h5" data-val="Pular">Pular</button>
-        </div>
-        <label class="sr-only" for="nota-h5">Ajustes H5</label>
-        <textarea id="nota-h5" class="note-input" rows="1" data-note="n_h5" placeholder="Ajuste de frase ou observação para H5 (opcional)..."></textarea>
-      </div>
-    </div>
-  </article>
-
-  <!-- H6 -->
-  <article class="card has-alert" id="h6" data-hook="h6">
-    <div class="card-top">
-      <div class="card-title-group">
-        <h3>H6 · Conforto complementar à noite</h3>
-        <p class="card-sub">Corte útil: Opção A (6,02 s) ou Opção B sem “remédio” (3,81 s) · Corpo ~30 s · Total ~34–36 s</p>
-      </div>
-      <span class="tag tag-terra">Alerta White: cita “remédio”</span>
-    </div>
-
-    <div class="alert-box">
-      <strong>Decisão de moderação Meta:</strong> a fala original cita <em>“remédio sozinho”</em> no 1º segundo. Escolha abaixo entre manter a fala integral blindada no corpo (<strong>Opção A</strong>) ou cortar em <code>4,06 s</code> removendo a palavra “remédio” do áudio (<strong>Opção B</strong>, risco mínimo).
-    </div>
-
-    <div class="hook-layout">
-      <div class="video-shell">
-        <video controls playsinline preload="metadata">
-          <source src="./assets/video/h6-conforto-noite.mp4?v=1" type="video/mp4"/>
-        </video>
-        <div class="video-caption">
-          <strong>Corte previsto:</strong> Opção A (2,03→8,85 s) ou Opção B (4,06→8,85 s); ambas removem ruído final em 9,35 s.
-        </div>
-      </div>
-
-      <div>
-        <p class="spoken-quote">
-          <strong>Opção A (integral · 6,02 s):</strong> “Se remédio sozinho não está dando conta do conforto dela, não pula esse vídeo.”<br/>
-          <strong>Opção B (corte White · 3,81 s):</strong> “Não tá dando conta do conforto dela? Não pula esse vídeo.”
-        </p>
-
-        <div class="inner-tabs" role="tablist">
-          <button type="button" class="inner-tab active" data-tab="principal">Copy + 2 Composições</button>
-          <button type="button" class="inner-tab" data-tab="alt">Alternativas e b-rolls</button>
-        </div>
-
-        <div class="tab-panel active" data-panel="principal">
-          <div class="comp-grid">
-            <div class="comp-box">
-              <h4>Comp. 1 · Avatar cheia + legenda</h4>
-              <p><strong>Topo:</strong> “Se ela vira de um lado pro outro, sente o corpo tenso ou não consegue relaxar à noite...”</p>
-              <p><strong>Barra fixa:</strong> Baralho do Toque · 100 Cartas · R$ 27 pagamento único</p>
-            </div>
-            <div class="comp-box">
-              <h4>Comp. 2 · 50/50 Sup/Inf</h4>
-              <p><strong>Divisória:</strong> “Quer levar mais conforto para a noite dela?”</p>
-              <p><strong>Metade inferior:</strong> mão real no sofá → cartas <em>Ombros Tensos</em>, <em>Mente Acelerada</em>, <em>Pés Cansados</em> + Mini-App noturno.</p>
-            </div>
-          </div>
-
-          <div class="story-box">
-            <h4>Corpo em storytelling (~30 s · 76 palavras · 100% White · voz Ju Órus)</h4>
-            <p>“Nada substitui o médico, mas à noite o corpo pede acolhimento para relaxar. Um gesto de cinco minutos, com o creme de casa, muda o fim do dia dela. O <strong>Baralho do Toque</strong> traz cem cartas com onde pôr as mãos, ordem, tempo e pressão suave, dezesseis roteiros, aplicativo com cronômetro e três guias. Chega no WhatsApp e e-mail hoje à noite: pacote completo, vinte e sete reais, sete dias de garantia. Toque em saiba mais.”</p>
-          </div>
-        </div>
-
-        <div class="tab-panel" data-panel="alt">
-          <div class="alt-box">
-            <p><strong>Hook de tela alternativo (Comp. 1):</strong> “Se você faz tudo por ela, mas no fim do dia o corpo ainda pede descanso e conforto...”</p>
-            <p><strong>Urgência alternativa:</strong> “Para a noite de hoje já ser mais calma para ela.”</p>
-            <p><strong>B-rolls reais (0 créditos):</strong> noite inquieta na cama, idosa 65+ com tensão, creme comum, massagem suave em idosa 65+, toque nos pés, cartas + Mini-App noturno + sono tranquilo.</p>
-          </div>
-        </div>
-
-        <p class="decision-label">Decisão White H6 (palavra “remédio”):</p>
-        <div class="choice-stack two" role="group" aria-label="Decisão White H6">
-          <button type="button" class="choice-btn" data-key="q_h6_opt" data-val="Opção B (corte em 4,06 s sem 'remédio')">
-            Opção B · Corte sem “remédio” (4,06 s)
-            <small>Recomendado · risco mínimo na moderação Meta</small>
-          </button>
-          <button type="button" class="choice-btn" data-key="q_h6_opt" data-val="Opção A (fala integral blindada no corpo)">
-            Opção A · Fala integral blindada (2,03 s)
-            <small>Mais impacto emocional · risco moderado Meta</small>
-          </button>
-        </div>
-
-        <p class="decision-label">Decisão para H6:</p>
-        <div class="decision-row four" role="group" aria-label="Decisão H6">
-          <button type="button" class="dec-btn" data-key="d_h6" data-val="Aprovado (2 formatos)">Aprovado (2)</button>
-          <button type="button" class="dec-btn" data-key="d_h6" data-val="Só 50/50">Só 50/50</button>
-          <button type="button" class="dec-btn" data-key="d_h6" data-val="Ajustar">Ajustar</button>
-          <button type="button" class="dec-btn" data-key="d_h6" data-val="Pular">Pular</button>
-        </div>
-        <label class="sr-only" for="nota-h6">Ajustes H6</label>
-        <textarea id="nota-h6" class="note-input" rows="1" data-note="n_h6" placeholder="Ajuste de frase ou observação para H6 (opcional)..."></textarea>
-      </div>
-    </div>
-  </article>
-
-  <!-- BLOCO FINAL: 4 DECISÕES DO PORTÃO -->
-  <section class="section" id="decisoes">
-    <div class="section-head">
-      <span class="section-kicker">Portão de Liberação · 0 créditos gastos</span>
-      <h2>Resumo das 4 decisões para liberar a edição</h2>
-      <p>Marque abaixo e toque em <strong>Copiar pareceres</strong> na barra fixa para colar no chat.</p>
-    </div>
-
-    <div class="card">
-      <p class="decision-label" style="margin-top:0;">1) H6 (“remédio sozinho”):</p>
-      <div class="choice-stack two" role="group" aria-label="Resumo H6">
-        <button type="button" class="choice-btn" data-key="q_h6_opt" data-val="Opção B (corte em 4,06 s sem 'remédio')">
-          Opção B · Corte sem “remédio” (4,06 s)
-          <small>Risco mínimo na Meta</small>
-        </button>
-        <button type="button" class="choice-btn" data-key="q_h6_opt" data-val="Opção A (fala integral blindada no corpo)">
-          Opção A · Fala integral blindada
-          <small>Mantém “remédio sozinho” no áudio</small>
-        </button>
-      </div>
-
-      <p class="decision-label">2) H3 vs. H5 (mesma fala de articulações):</p>
-      <div class="choice-stack two" role="group" aria-label="Decisão H3 vs H5">
-        <button type="button" class="choice-btn" data-key="q_h3_h5" data-val="Produzir ambos (H3 só na 50/50 escondendo cubo + H5 nos 2 formatos)">
-          Ambos (H3 só na 50/50 + H5 nos 2)
-          <small>Aproveita os 2 ângulos sem mostrar o cubo Hallmark</small>
-        </button>
-        <button type="button" class="choice-btn" data-key="q_h3_h5" data-val="Focar só em H5 nos 2 formatos (pular H3)">
-          Focar só em H5 nos 2 formatos
-          <small>Visual 100% limpo · economiza créditos de voz</small>
-        </button>
-      </div>
-
-      <p class="decision-label">3) H4 (zoom pós-6,8 s corta a testa):</p>
-      <div class="choice-stack two" role="group" aria-label="Resumo H4">
-        <button type="button" class="choice-btn" data-key="q_h4_cut" data-val="Sim, trocar imagem p/ guia-uso.png aos 6,6 s">
-          OK trocar p/ Guia de Uso aos 6,6 s
-          <small>Recomendado · mantém o fim da fala</small>
-        </button>
-        <button type="button" class="choice-btn" data-key="q_h4_cut" data-val="Manter imagem da Clara até o fim">
-          Manter imagem da Clara
-          <small>Sem corte visual antes do fim</small>
-        </button>
-      </div>
-
-      <p class="decision-label">4) Quais hooks liberar primeiro para o Editor (~200 créd. ElevenLabs por corpo):</p>
-      <div class="priority-chips" role="group" aria-label="Hooks liberados primeiro">
-        <button type="button" class="prio-chip" data-prio="H1">H1 · Cuidador</button>
-        <button type="button" class="prio-chip" data-prio="H2">H2 · Cama</button>
-        <button type="button" class="prio-chip" data-prio="H3">H3 · Artic. V1</button>
-        <button type="button" class="prio-chip" data-prio="H4">H4 · Medo</button>
-        <button type="button" class="prio-chip" data-prio="H5">H5 · Artic. V2</button>
-        <button type="button" class="prio-chip" data-prio="H6">H6 · Noite</button>
-      </div>
-
-      <label class="sr-only" for="nota-geral">Observações gerais</label>
-      <textarea id="nota-geral" class="note-input" rows="2" data-note="n_geral" placeholder="Observações gerais sobre ritmo, urgência ou ordem de prioridade..."></textarea>
     </div>
   </section>
 
-  <!-- FOLHA DE CONTATO -->
-  <section class="section" id="folha">
-    <div class="card">
-      <div class="card-top" style="margin-bottom:4px;">
-        <div class="card-title-group">
-          <h3>Folha de contato dos 6 UGCs da Clara</h3>
-          <p class="card-sub">Comparativo visual dos enquadramentos (cubo Hallmark em H3, zoom em H4 e lapela limpa em H2/H5/H6). Toque para ampliar.</p>
-        </div>
-        <span class="tag tag-gold">Ampliável</span>
+  <!-- H4 -->
+  <section class="hook-card" id="h4" data-view="c1">
+    <div class="card-top">
+      <div class="card-title-group">
+        <h2>H4 · Medo de massagear e piorar a dor dela</h2>
+        <p class="card-sub">Hook limpo (1,93 s → 8,05 s) com troca visual p/ Guia de Uso aos 6,6 s + corpo (~29 s)</p>
       </div>
-      <button type="button" class="sheet-btn" data-zoom="./assets/img/folha-contato-6-ugcs-clara.jpg?v=1" data-caption="Folha de contato · 6 UGCs da Clara (H1 a H6)">
-        <img src="./assets/img/folha-contato-6-ugcs-clara.jpg?v=1" alt="Folha de contato dos 6 UGCs da Clara" loading="lazy"/>
-      </button>
+      <span class="tag tag-green">2 formatos prontos</span>
     </div>
+
+    <div class="format-switcher" role="tablist" aria-label="Escolher formato H4">
+      <button type="button" class="fmt-btn active" data-switch="c1">Comp. 1 · Avatar Cheia</button>
+      <button type="button" class="fmt-btn" data-switch="c2">Comp. 2 · 50/50</button>
+      <button type="button" class="fmt-btn" data-switch="both">Os 2</button>
+    </div>
+
+    <div class="comp-pair">
+      <article class="piece-box" data-slot="c1">
+        <div class="piece-head">
+          <span class="piece-code">H4-C1</span>
+          <h3>Composição 1 · Avatar Cheia</h3>
+        </div>
+        <div class="video-shell">
+          <video controls playsinline preload="metadata">
+            <source src="./assets/video/finais/h4-c1-medo-cheia.mp4?v=2" type="video/mp4"/>
+          </video>
+          <div class="video-caption">
+            <strong>Topo:</strong> “Se você quer ajudar sua mãe, tem medo de apertar forte demais ou não sabe onde encostar...” · Guia de Uso entra aos 6,6 s.
+          </div>
+        </div>
+        <div class="decision-row" role="group" aria-label="Parecer H4-C1">
+          <button type="button" class="dec-btn" data-key="p_h4_c1" data-val="Aprovar">Aprovar</button>
+          <button type="button" class="dec-btn" data-key="p_h4_c1" data-val="Ajustar">Ajustar</button>
+          <button type="button" class="dec-btn" data-key="p_h4_c1" data-val="Reprovar">Reprovar</button>
+        </div>
+        <label class="sr-only" for="nota-h4-c1">Nota H4-C1</label>
+        <textarea id="nota-h4-c1" class="note-input" rows="1" data-note="n_h4_c1" placeholder="Nota ou ajuste para H4-C1 (opcional)..."></textarea>
+      </article>
+
+      <article class="piece-box" data-slot="c2">
+        <div class="piece-head">
+          <span class="piece-code alt">H4-C2</span>
+          <h3>Composição 2 · Tela Dividida 50/50</h3>
+        </div>
+        <div class="video-shell">
+          <video controls playsinline preload="metadata">
+            <source src="./assets/video/finais/h4-c2-medo-5050.mp4?v=2" type="video/mp4"/>
+          </video>
+          <div class="video-caption">
+            <strong>Divisória:</strong> “Medo de massagear e apertar no lugar errado?” · Carta no sofá + escala de pressão 1–5 na metade inferior.
+          </div>
+        </div>
+        <div class="decision-row" role="group" aria-label="Parecer H4-C2">
+          <button type="button" class="dec-btn" data-key="p_h4_c2" data-val="Aprovar">Aprovar</button>
+          <button type="button" class="dec-btn" data-key="p_h4_c2" data-val="Ajustar">Ajustar</button>
+          <button type="button" class="dec-btn" data-key="p_h4_c2" data-val="Reprovar">Reprovar</button>
+        </div>
+        <label class="sr-only" for="nota-h4-c2">Nota H4-C2</label>
+        <textarea id="nota-h4-c2" class="note-input" rows="1" data-note="n_h4_c2" placeholder="Nota ou ajuste para H4-C2 (opcional)..."></textarea>
+      </article>
+    </div>
+
+    <div class="raw-compare">
+      <button type="button" class="raw-toggle" aria-expanded="false" data-raw-btn="raw-h4">Comparar com take bruto original</button>
+      <div class="raw-panel" id="raw-h4">
+        <div class="video-shell">
+          <video controls playsinline preload="none">
+            <source src="./assets/video/h4-medo-massagear.mp4?v=1" type="video/mp4"/>
+          </video>
+          <div class="video-caption">Take bruto original (10 s com zoom final)</div>
+        </div>
+        <div class="raw-info">
+          <p><strong>Limpeza aplicada:</strong> corte <code>1,93 s → 8,05 s</code> com corte interno (<code>6,32–6,95 s</code>) e troca da imagem da Clara para o <em>Guia de Uso (pressão 1–5)</em> aos <code>6,6 s</code> antes do zoom que cortava a testa, mantendo a fala completa.</p>
+          <p><strong>Fala do hook:</strong> “Se você tem medo de massagear e piorar a dor dela, não pula esse vídeo.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- H5 -->
+  <section class="hook-card" id="h5" data-view="c1">
+    <div class="card-top">
+      <div class="card-title-group">
+        <h2>H5 · Dor nas articulações (Joelhos, pernas e fim de dia)</h2>
+        <p class="card-sub">Hook limpo (4,96 s → 8,95 s) sem erro “Caça a calma” + corpo (~29 s) · Público: 50–65+</p>
+      </div>
+      <span class="tag tag-green">2 formatos prontos</span>
+    </div>
+
+    <div class="format-switcher" role="tablist" aria-label="Escolher formato H5">
+      <button type="button" class="fmt-btn active" data-switch="c1">Comp. 1 · Avatar Cheia</button>
+      <button type="button" class="fmt-btn" data-switch="c2">Comp. 2 · 50/50</button>
+      <button type="button" class="fmt-btn" data-switch="both">Os 2</button>
+    </div>
+
+    <div class="comp-pair">
+      <article class="piece-box" data-slot="c1">
+        <div class="piece-head">
+          <span class="piece-code">H5-C1</span>
+          <h3>Composição 1 · Avatar Cheia</h3>
+        </div>
+        <div class="video-shell">
+          <video controls playsinline preload="metadata">
+            <source src="./assets/video/finais/h5-c1-articulacoes-cheia.mp4?v=2" type="video/mp4"/>
+          </video>
+          <div class="video-caption">
+            <strong>Topo:</strong> “Se você chega no fim do dia com os joelhos pesados, as pernas cansadas ou as costas rígidas...” + barra fixa R$ 27.
+          </div>
+        </div>
+        <div class="decision-row" role="group" aria-label="Parecer H5-C1">
+          <button type="button" class="dec-btn" data-key="p_h5_c1" data-val="Aprovar">Aprovar</button>
+          <button type="button" class="dec-btn" data-key="p_h5_c1" data-val="Ajustar">Ajustar</button>
+          <button type="button" class="dec-btn" data-key="p_h5_c1" data-val="Reprovar">Reprovar</button>
+        </div>
+        <label class="sr-only" for="nota-h5-c1">Nota H5-C1</label>
+        <textarea id="nota-h5-c1" class="note-input" rows="1" data-note="n_h5_c1" placeholder="Nota ou ajuste para H5-C1 (opcional)..."></textarea>
+      </article>
+
+      <article class="piece-box" data-slot="c2">
+        <div class="piece-head">
+          <span class="piece-code alt">H5-C2</span>
+          <h3>Composição 2 · Tela Dividida 50/50</h3>
+        </div>
+        <div class="video-shell">
+          <video controls playsinline preload="metadata">
+            <source src="./assets/video/finais/h5-c2-articulacoes-5050.mp4?v=2" type="video/mp4"/>
+          </video>
+          <div class="video-caption">
+            <strong>Divisória:</strong> “Joelhos, mãos ou pernas pesadas no fim do dia?” · Clara no topo + cartas reais na metade inferior.
+          </div>
+        </div>
+        <div class="decision-row" role="group" aria-label="Parecer H5-C2">
+          <button type="button" class="dec-btn" data-key="p_h5_c2" data-val="Aprovar">Aprovar</button>
+          <button type="button" class="dec-btn" data-key="p_h5_c2" data-val="Ajustar">Ajustar</button>
+          <button type="button" class="dec-btn" data-key="p_h5_c2" data-val="Reprovar">Reprovar</button>
+        </div>
+        <label class="sr-only" for="nota-h5-c2">Nota H5-C2</label>
+        <textarea id="nota-h5-c2" class="note-input" rows="1" data-note="n_h5_c2" placeholder="Nota ou ajuste para H5-C2 (opcional)..."></textarea>
+      </article>
+    </div>
+
+    <div class="raw-compare">
+      <button type="button" class="raw-toggle" aria-expanded="false" data-raw-btn="raw-h5">Comparar com take bruto original</button>
+      <div class="raw-panel" id="raw-h5">
+        <div class="video-shell">
+          <video controls playsinline preload="none">
+            <source src="./assets/video/h5-articulacoes-v2.mp4?v=1" type="video/mp4"/>
+          </video>
+          <div class="video-caption">Take bruto original (10 s com erro inicial)</div>
+        </div>
+        <div class="raw-info">
+          <p><strong>Limpeza aplicada:</strong> corte <code>4,96 s → 8,95 s</code> com corte interno (<code>7,05–7,80 s</code>), removendo 100% o erro “Caça a calma”, o “Oi,” e a mão desfocada no final.</p>
+          <p><strong>Fala do hook:</strong> “Você tem dor nas articulações? Não pula esse vídeo.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- H6 -->
+  <section class="hook-card" id="h6" data-view="c1">
+    <div class="card-top">
+      <div class="card-title-group">
+        <h2>H6 · Conforto complementar à noite</h2>
+        <p class="card-sub">Opção A aprovada (2,03 s → 8,85 s · fala integral blindada no corpo) + corpo (~30 s)</p>
+      </div>
+      <span class="tag tag-green">2 formatos prontos</span>
+    </div>
+
+    <div class="format-switcher" role="tablist" aria-label="Escolher formato H6">
+      <button type="button" class="fmt-btn active" data-switch="c1">Comp. 1 · Avatar Cheia</button>
+      <button type="button" class="fmt-btn" data-switch="c2">Comp. 2 · 50/50</button>
+      <button type="button" class="fmt-btn" data-switch="both">Os 2</button>
+    </div>
+
+    <div class="comp-pair">
+      <article class="piece-box" data-slot="c1">
+        <div class="piece-head">
+          <span class="piece-code">H6-C1</span>
+          <h3>Composição 1 · Avatar Cheia</h3>
+        </div>
+        <div class="video-shell">
+          <video controls playsinline preload="metadata">
+            <source src="./assets/video/finais/h6-c1-conforto-cheia.mp4?v=2" type="video/mp4"/>
+          </video>
+          <div class="video-caption">
+            <strong>Topo:</strong> “Se ela vira de um lado pro outro, sente o corpo tenso ou não consegue relaxar à noite...” + barra fixa R$ 27.
+          </div>
+        </div>
+        <div class="decision-row" role="group" aria-label="Parecer H6-C1">
+          <button type="button" class="dec-btn" data-key="p_h6_c1" data-val="Aprovar">Aprovar</button>
+          <button type="button" class="dec-btn" data-key="p_h6_c1" data-val="Ajustar">Ajustar</button>
+          <button type="button" class="dec-btn" data-key="p_h6_c1" data-val="Reprovar">Reprovar</button>
+        </div>
+        <label class="sr-only" for="nota-h6-c1">Nota H6-C1</label>
+        <textarea id="nota-h6-c1" class="note-input" rows="1" data-note="n_h6_c1" placeholder="Nota ou ajuste para H6-C1 (opcional)..."></textarea>
+      </article>
+
+      <article class="piece-box" data-slot="c2">
+        <div class="piece-head">
+          <span class="piece-code alt">H6-C2</span>
+          <h3>Composição 2 · Tela Dividida 50/50</h3>
+        </div>
+        <div class="video-shell">
+          <video controls playsinline preload="metadata">
+            <source src="./assets/video/finais/h6-c2-conforto-5050.mp4?v=2" type="video/mp4"/>
+          </video>
+          <div class="video-caption">
+            <strong>Divisória:</strong> “Quer levar mais conforto para a noite dela?” · Clara no topo + cartas e Mini-App noturno na metade inferior.
+          </div>
+        </div>
+        <div class="decision-row" role="group" aria-label="Parecer H6-C2">
+          <button type="button" class="dec-btn" data-key="p_h6_c2" data-val="Aprovar">Aprovar</button>
+          <button type="button" class="dec-btn" data-key="p_h6_c2" data-val="Ajustar">Ajustar</button>
+          <button type="button" class="dec-btn" data-key="p_h6_c2" data-val="Reprovar">Reprovar</button>
+        </div>
+        <label class="sr-only" for="nota-h6-c2">Nota H6-C2</label>
+        <textarea id="nota-h6-c2" class="note-input" rows="1" data-note="n_h6_c2" placeholder="Nota ou ajuste para H6-C2 (opcional)..."></textarea>
+      </article>
+    </div>
+
+    <div class="raw-compare">
+      <button type="button" class="raw-toggle" aria-expanded="false" data-raw-btn="raw-h6">Comparar com take bruto original</button>
+      <div class="raw-panel" id="raw-h6">
+        <div class="video-shell">
+          <video controls playsinline preload="none">
+            <source src="./assets/video/h6-conforto-noite.mp4?v=1" type="video/mp4"/>
+          </video>
+          <div class="video-caption">Take bruto original (10 s com ruído final)</div>
+        </div>
+        <div class="raw-info">
+          <p><strong>Limpeza aplicada (Opção A):</strong> corte <code>2,03 s → 8,85 s</code> com corte interno (<code>6,82–7,80 s</code>), eliminando a pausa morta e o ruído final de <code>9,35 s</code>. O corpo entra blindando a fala com “Nada substitui o médico, mas à noite o corpo pede acolhimento para relaxar...”</p>
+          <p><strong>Fala do hook:</strong> “Se remédio sozinho não está dando conta do conforto dela, não pula esse vídeo.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATUS H2 & H3 -->
+  <section class="status-section" id="status-h2-h3">
+    <div class="status-section-title">Demais hooks desta leva</div>
+    <div class="status-grid">
+      <article class="status-card pending">
+        <div class="card-top" style="margin-bottom:8px;">
+          <h3>H2 · Mal consegue levantar da cama</h3>
+          <span class="tag tag-warn">Aguardando seu ajuste de copy</span>
+        </div>
+        <p>Ficou fora desta primeira rodada de renderização aguardando o ajuste de texto ou de tela que você desejar. Se quiser mandar agora, escreva abaixo e ele já sai junto ao copiar os pareceres.</p>
+        <label class="sr-only" for="ajuste-h2">Ajuste de copy para H2</label>
+        <textarea id="ajuste-h2" class="note-input" rows="2" data-note="n_h2_ajuste" placeholder="Ajuste de copy ou tela para H2 (opcional)..."></textarea>
+        <div class="raw-compare" style="margin-top:10px;padding-top:10px;">
+          <button type="button" class="raw-toggle" aria-expanded="false" data-raw-btn="raw-h2">Ver take bruto original de H2</button>
+          <div class="raw-panel" id="raw-h2">
+            <div class="video-shell">
+              <video controls playsinline preload="none">
+                <source src="./assets/video/h2-levantar-da-cama.mp4?v=1" type="video/mp4"/>
+              </video>
+              <div class="video-caption">Take bruto original de H2 (10 s)</div>
+            </div>
+            <div class="raw-info">
+              <p><strong>Fala original:</strong> “Se você cuida de alguém que mal consegue levantar da cama de dor, isso aqui é pra você.”</p>
+              <p><strong>Corte previsto após seu ajuste:</strong> <code>1,93 s → 9,08 s</code> (removendo pausa de 1,42 s).</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="status-card skipped">
+        <div class="card-top" style="margin-bottom:8px;">
+          <h3>H3 · Dor nas articulações V1</h3>
+          <span class="tag tag-muted">Pulado — foco em H5 nos 2 formatos</span>
+        </div>
+        <p>Pulado conforme sua decisão de focar em <strong>H5</strong> nos 2 formatos (mesma fala com lapela preta limpa, evitando o cubo rosa Hallmark visível na tela cheia de H3).</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- OBSERVAÇÕES GERAIS -->
+  <section class="general-card">
+    <label for="nota-geral">Observações gerais do lote (opcional)</label>
+    <textarea id="nota-geral" class="note-input" rows="2" data-note="n_geral" placeholder="Alguma observação sobre ritmo, legenda, música ou prioridade de subida..."></textarea>
   </section>
 </main>
 
 <div class="bottom-bar" role="region" aria-label="Resumo e cópia dos pareceres">
   <div class="bottom-inner">
     <div class="status-line" id="status-line">
-      Hooks: <strong>0/6</strong> · Decisões: <strong>0/3</strong> · Liberados: <strong>nenhum</strong>
+      Peças marcadas: <strong>0/8</strong> · Aprovadas: <strong>0</strong>
     </div>
     <div class="bar-actions">
       <button type="button" class="btn-reset" id="btn-reset">Limpar</button>
@@ -1267,35 +1048,31 @@
   </div>
 </div>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
-  <div class="lightbox-inner">
-    <img id="lightbox-img" src="" alt=""/>
-    <div class="lightbox-bar">
-      <span id="lightbox-cap"></span>
-      <button type="button" class="lightbox-close" id="lightbox-close">Fechar</button>
-    </div>
-  </div>
-</div>
-
 <script>
 (function () {
-  const STORAGE_KEY = "cc_ugc_clara_2812_v1";
-  const defaultState = {
-    d_h1: "", d_h2: "", d_h3: "", d_h4: "", d_h5: "", d_h6: "",
-    n_h1: "", n_h2: "", n_h3: "", n_h4: "", n_h5: "", n_h6: "",
-    q_h6_opt: "",
-    q_h3_h5: "",
-    q_h4_cut: "",
-    prio: [],
-    n_geral: ""
-  };
+  const STORAGE_KEY = "cc_ugc_clara_2812_finais_v1";
+  const PIECES = [
+    { key: "p_h1_c1", note: "n_h1_c1", label: "H1-C1 (Cuidador · Avatar Cheia)" },
+    { key: "p_h1_c2", note: "n_h1_c2", label: "H1-C2 (Cuidador · Tela Dividida 50/50)" },
+    { key: "p_h4_c1", note: "n_h4_c1", label: "H4-C1 (Medo · Avatar Cheia)" },
+    { key: "p_h4_c2", note: "n_h4_c2", label: "H4-C2 (Medo · Tela Dividida 50/50)" },
+    { key: "p_h5_c1", note: "n_h5_c1", label: "H5-C1 (Articulações · Avatar Cheia)" },
+    { key: "p_h5_c2", note: "n_h5_c2", label: "H5-C2 (Articulações · Tela Dividida 50/50)" },
+    { key: "p_h6_c1", note: "n_h6_c1", label: "H6-C1 (Conforto Noite · Avatar Cheia)" },
+    { key: "p_h6_c2", note: "n_h6_c2", label: "H6-C2 (Conforto Noite · Tela Dividida 50/50)" }
+  ];
+
+  const defaultState = { n_h2_ajuste: "", n_geral: "" };
+  PIECES.forEach(function (p) {
+    defaultState[p.key] = "";
+    defaultState[p.note] = "";
+  });
 
   let state = Object.assign({}, defaultState);
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     if (saved && typeof saved === "object") {
       state = Object.assign(state, saved);
-      if (!Array.isArray(state.prio)) state.prio = [];
     }
   } catch (e) {}
 
@@ -1305,15 +1082,10 @@
   }
 
   function render() {
-    document.querySelectorAll(".dec-btn, .choice-btn").forEach(function (btn) {
+    document.querySelectorAll(".dec-btn").forEach(function (btn) {
       const k = btn.getAttribute("data-key");
       const v = btn.getAttribute("data-val");
       btn.classList.toggle("active", state[k] === v);
-    });
-
-    document.querySelectorAll(".prio-chip").forEach(function (chip) {
-      const id = chip.getAttribute("data-prio");
-      chip.classList.toggle("active", state.prio.indexOf(id) >= 0);
     });
 
     document.querySelectorAll("[data-note]").forEach(function (el) {
@@ -1321,32 +1093,25 @@
       if (el.value !== (state[k] || "")) el.value = state[k] || "";
     });
 
-    const hDone = [state.d_h1, state.d_h2, state.d_h3, state.d_h4, state.d_h5, state.d_h6].filter(Boolean).length;
-    const qDone = [state.q_h6_opt, state.q_h3_h5, state.q_h4_cut].filter(Boolean).length;
-    const prioLabel = state.prio.length ? state.prio.join(", ") : "nenhum";
+    let marked = 0;
+    let approved = 0;
+    PIECES.forEach(function (p) {
+      if (state[p.key]) marked++;
+      if (state[p.key] === "Aprovar") approved++;
+    });
+
     const statusEl = document.getElementById("status-line");
     if (statusEl) {
       statusEl.innerHTML =
-        "Hooks: <strong>" + hDone + "/6</strong> · Decisões: <strong>" + qDone + "/3</strong> · Liberar: <strong>" + prioLabel + "</strong>";
+        "Peças marcadas: <strong>" + marked + "/8</strong> · Aprovadas: <strong>" + approved + "</strong>";
     }
   }
 
-  document.querySelectorAll(".dec-btn, .choice-btn").forEach(function (btn) {
+  document.querySelectorAll(".dec-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       const k = btn.getAttribute("data-key");
       const v = btn.getAttribute("data-val");
       state[k] = state[k] === v ? "" : v;
-      save();
-    });
-  });
-
-  document.querySelectorAll(".prio-chip").forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      const id = chip.getAttribute("data-prio");
-      const idx = state.prio.indexOf(id);
-      if (idx >= 0) state.prio.splice(idx, 1);
-      else state.prio.push(id);
-      state.prio.sort();
       save();
     });
   });
@@ -1358,16 +1123,32 @@
     });
   });
 
-  // Inner tabs per hook card
-  document.querySelectorAll(".card[data-hook]").forEach(function (card) {
-    const tabs = card.querySelectorAll(".inner-tab");
-    const panels = card.querySelectorAll(".tab-panel");
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        const target = tab.getAttribute("data-tab");
-        tabs.forEach(function (t) { t.classList.toggle("active", t === tab); });
-        panels.forEach(function (p) { p.classList.toggle("active", p.getAttribute("data-panel") === target); });
+  // Mobile format switcher per hook card
+  document.querySelectorAll(".hook-card").forEach(function (card) {
+    const btns = card.querySelectorAll(".fmt-btn");
+    btns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const mode = btn.getAttribute("data-switch");
+        card.setAttribute("data-view", mode);
+        btns.forEach(function (b) { b.classList.toggle("active", b === btn); });
       });
+    });
+  });
+
+  // Raw original compare toggles
+  document.querySelectorAll("[data-raw-btn]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const id = btn.getAttribute("data-raw-btn");
+      const panel = document.getElementById(id);
+      if (!panel) return;
+      const opening = !panel.classList.contains("open");
+      panel.classList.toggle("open", opening);
+      btn.setAttribute("aria-expanded", opening ? "true" : "false");
+      if (!opening) {
+        panel.querySelectorAll("video").forEach(function (v) {
+          if (!v.paused) v.pause();
+        });
+      }
     });
   });
 
@@ -1381,52 +1162,21 @@
     });
   });
 
-  // Lightbox
-  const lb = document.getElementById("lightbox");
-  const lbImg = document.getElementById("lightbox-img");
-  const lbCap = document.getElementById("lightbox-cap");
-  function openZoom(src, cap) {
-    lbImg.src = src;
-    lbImg.alt = cap || "";
-    lbCap.textContent = cap || "";
-    lb.classList.add("open");
-  }
-  function closeZoom() {
-    lb.classList.remove("open");
-    lbImg.src = "";
-  }
-  document.querySelectorAll("[data-zoom]").forEach(function (el) {
-    el.addEventListener("click", function () {
-      openZoom(el.getAttribute("data-zoom"), el.getAttribute("data-caption"));
-    });
-  });
-  document.getElementById("lightbox-close").addEventListener("click", closeZoom);
-  lb.addEventListener("click", function (e) { if (e.target === lb) closeZoom(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeZoom(); });
-
-  function hookLine(label, dec, note) {
-    return "- " + label + ": " + (dec || "Sem marcação") + (note && note.trim() ? " | Nota: " + note.trim() : "");
-  }
-
   function buildSummary() {
     const lines = [
-      "PARECER · CASA CALMA · 6 UGCs DA CLARA (28/12)",
+      "PARECER · CASA CALMA · 8 CRIATIVOS EDITADOS DA CLARA (28/12)",
       "",
-      "1) PARECER POR HOOK",
-      hookLine("H1 (Cuidador · articulações)", state.d_h1, state.n_h1),
-      hookLine("H2 (Levantar da cama)", state.d_h2, state.n_h2),
-      hookLine("H3 (Articulações V1 · mãos/ombros)", state.d_h3, state.n_h3),
-      hookLine("H4 (Medo de massagear)", state.d_h4, state.n_h4),
-      hookLine("H5 (Articulações V2 · joelhos/pernas)", state.d_h5, state.n_h5),
-      hookLine("H6 (Conforto à noite)", state.d_h6, state.n_h6),
-      "",
-      "2) DECISÕES DO PORTÃO",
-      "- H6 ('remédio sozinho'): " + (state.q_h6_opt || "Não marcada"),
-      "- H3 vs. H5: " + (state.q_h3_h5 || "Não marcada"),
-      "- H4 (zoom pós-6,8 s): " + (state.q_h4_cut || "Não marcada"),
-      "- Liberar primeiro para o Editor: " + (state.prio.length ? state.prio.join(", ") : "Não marcado")
+      "1) PARECER POR PEÇA (H1-C1 a H6-C2)"
     ];
-    if (state.n_geral.trim()) {
+    PIECES.forEach(function (p) {
+      const dec = state[p.key] || "Sem marcação";
+      const note = (state[p.note] || "").trim();
+      lines.push("- " + p.label + ": " + dec + (note ? " | Nota: " + note : ""));
+    });
+    if ((state.n_h2_ajuste || "").trim()) {
+      lines.push("", "2) AJUSTE DE COPY PARA H2", "- " + state.n_h2_ajuste.trim());
+    }
+    if ((state.n_geral || "").trim()) {
       lines.push("", "3) OBSERVAÇÕES GERAIS", "- " + state.n_geral.trim());
     }
     return lines.join("\n");
