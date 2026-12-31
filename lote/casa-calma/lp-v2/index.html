@@ -4,14 +4,12 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="robots" content="noindex, nofollow, noarchive"/>
-<title>Casa Calma · 3 Versões LP V2 · Central de Revisão</title>
+<title>Casa Calma · 3 Versões Universais LP V2 · Central de Revisão</title>
 <style>
   :root {
     --bg: #F4EFE6;
     --surface: #FFFDF9;
-    --surface-soft: #F8F4EC;
     --forest: #1A3E34;
-    --forest-2: #245345;
     --terra: #C87D55;
     --terra-dark: #9F522B;
     --ink: #26201C;
@@ -52,12 +50,7 @@
     flex-wrap: wrap;
     margin-bottom: 12px;
   }
-  .nav-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+  .nav-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .back-link {
     display: inline-flex;
     align-items: center;
@@ -90,12 +83,7 @@
     letter-spacing: -0.02em;
     line-height: 1.15;
   }
-  header p {
-    margin: 0;
-    opacity: .92;
-    font-size: 14px;
-    max-width: 72ch;
-  }
+  header p { margin: 0; opacity: .92; font-size: 14px; max-width: 72ch; }
   main {
     max-width: 1040px;
     margin: -14px auto 0;
@@ -117,11 +105,7 @@
   }
   .summary-info { font-size: 13px; color: var(--muted); }
   .summary-info strong { color: var(--forest); display: block; font-size: 15px; margin-bottom: 2px; }
-  .quick-nav {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+  .quick-nav { display: flex; gap: 8px; flex-wrap: wrap; }
   .quick-nav a {
     text-decoration: none;
     font-size: 13px;
@@ -134,16 +118,9 @@
     display: inline-flex;
     align-items: center;
   }
-  .cards-grid {
-    display: grid;
-    gap: 16px;
-    grid-template-columns: 1fr;
-  }
+  .cards-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
   @media (min-width: 960px) {
-    .cards-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      align-items: start;
-    }
+    .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
   }
   .piece-card {
     background: var(--surface);
@@ -157,7 +134,6 @@
   .piece-card[data-decision="Aprovado"] { border-color: rgba(20, 99, 57, 0.45); }
   .piece-card[data-decision="Ajustar"] { border-color: rgba(142, 75, 12, 0.45); }
   .piece-card[data-decision="Reprovar"] { border-color: rgba(158, 42, 34, 0.45); }
-
   .thumbs {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
@@ -173,12 +149,7 @@
     aspect-ratio: 4/3;
     background: #16382E;
   }
-  .thumbs img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
+  .thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .thumbs figcaption {
     position: absolute;
     left: 6px;
@@ -192,19 +163,8 @@
     letter-spacing: .04em;
     text-transform: uppercase;
   }
-  .piece-body {
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    flex: 1;
-  }
-  .piece-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
-  }
+  .piece-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .piece-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
   .eyebrow {
     display: block;
     font-size: 11px;
@@ -214,13 +174,7 @@
     color: var(--terra-dark);
     margin-bottom: 3px;
   }
-  .piece-title {
-    margin: 0;
-    font-family: Georgia, serif;
-    font-size: 20px;
-    line-height: 1.2;
-    color: var(--forest);
-  }
+  .piece-title { margin: 0; font-family: Georgia, serif; font-size: 20px; line-height: 1.2; color: var(--forest); }
   .status-badge {
     font-size: 11px;
     font-weight: 800;
@@ -234,7 +188,6 @@
   .status-badge[data-state="Aprovado"] { background: var(--ok-bg); color: var(--ok-ink); }
   .status-badge[data-state="Ajustar"] { background: var(--warn-bg); color: var(--warn-ink); }
   .status-badge[data-state="Reprovado"] { background: var(--bad-bg); color: var(--bad-ink); }
-
   .quote {
     margin: 0;
     padding: 10px 12px;
@@ -246,18 +199,8 @@
     color: #3E2C1B;
     font-weight: 600;
   }
-  .meta {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 7px;
-    font-size: 13px;
-    line-height: 1.45;
-    color: var(--muted);
-  }
+  .meta { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13px; line-height: 1.45; color: var(--muted); }
   .meta li b { color: var(--ink); }
-
   .open-cta {
     display: flex;
     align-items: center;
@@ -275,25 +218,9 @@
     box-shadow: 0 8px 18px rgba(26, 62, 52, 0.16);
   }
   .open-cta:active { transform: scale(0.99); }
-
-  .review-box {
-    border-top: 1px solid var(--border);
-    padding-top: 12px;
-    display: grid;
-    gap: 8px;
-  }
-  .review-label {
-    font-size: 11.5px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    color: var(--muted);
-  }
-  .dec-row {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-  }
+  .review-box { border-top: 1px solid var(--border); padding-top: 12px; display: grid; gap: 8px; }
+  .review-label { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .dec-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .dec-btn {
     min-height: 40px;
     border-radius: 10px;
@@ -305,21 +232,9 @@
     cursor: pointer;
     padding: 6px 4px;
   }
-  .dec-btn[data-choice="Aprovado"][aria-pressed="true"] {
-    background: var(--ok-bg);
-    color: var(--ok-ink);
-    border-color: #1B8755;
-  }
-  .dec-btn[data-choice="Ajustar"][aria-pressed="true"] {
-    background: var(--warn-bg);
-    color: var(--warn-ink);
-    border-color: var(--warn-border);
-  }
-  .dec-btn[data-choice="Reprovar"][aria-pressed="true"] {
-    background: var(--bad-bg);
-    color: var(--bad-ink);
-    border-color: #D4746E;
-  }
+  .dec-btn[data-choice="Aprovado"][aria-pressed="true"] { background: var(--ok-bg); color: var(--ok-ink); border-color: #1B8755; }
+  .dec-btn[data-choice="Ajustar"][aria-pressed="true"] { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-border); }
+  .dec-btn[data-choice="Reprovar"][aria-pressed="true"] { background: var(--bad-bg); color: var(--bad-ink); border-color: #D4746E; }
   .note-input {
     width: 100%;
     min-height: 62px;
@@ -332,7 +247,6 @@
     font-size: 13px;
     color: var(--ink);
   }
-
   .spec-strip {
     background: var(--surface);
     border: 1.5px solid var(--border);
@@ -342,7 +256,6 @@
     color: var(--muted);
   }
   .spec-strip strong { color: var(--forest); }
-
   #manualWrap {
     background: var(--surface);
     border: 1.5px solid var(--border);
@@ -361,7 +274,6 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12px;
   }
-
   .sticky-dock {
     position: fixed;
     left: 0;
@@ -373,28 +285,10 @@
     border-top: 1px solid var(--border);
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
   }
-  .dock-inner {
-    max-width: 1040px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
+  .dock-inner { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .dock-status { min-width: 0; }
-  .dock-status strong {
-    display: block;
-    font-size: 13.5px;
-    color: var(--forest);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .dock-status span {
-    display: block;
-    font-size: 12px;
-    color: var(--muted);
-  }
+  .dock-status strong { display: block; font-size: 13.5px; color: var(--forest); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dock-status span { display: block; font-size: 12px; color: var(--muted); }
   .copy-btn {
     border: none;
     border-radius: 12px;
@@ -419,119 +313,119 @@
         <a class="back-link" href="/">← Central da Squad</a>
         <a class="back-link" href="/casa-calma/index.html">Central Casa Calma</a>
       </div>
-      <span class="pill-head">LP V2 · 3 Versões · 31/12</span>
+      <span class="pill-head">LP V2 · 3 Versões Universais · 31/12</span>
     </div>
-    <h1>Casa Calma · 3 Versões da LP V2</h1>
-    <p>Toque em qualquer versão para abrir a página limpa em tela cheia no celular (sem barra de revisão e sem tracking externo). Produção oficial segue intacta até sua aprovação.</p>
+    <h1>Casa Calma · 3 Versões Universais da LP V2</h1>
+    <p>Três portas psicológicas 100% universais (zero subnicho) prontas para abrir em tela cheia no celular — sem barra de revisão e sem tracking externo. Produção oficial segue intacta até sua aprovação.</p>
   </div>
 </header>
 
 <main>
   <section class="summary-bar" aria-label="Resumo da revisão">
     <div class="summary-info">
-      <strong id="progressCount">3 versões aguardando avaliação</strong>
+      <strong id="progressCount">3 versões universais aguardando avaliação</strong>
       Mesma estrutura de 10 dobras, Essencial R$ 27,00 (8 itens) e Completo R$ 45,00 (13 itens).
     </div>
     <nav class="quick-nav" aria-label="Ir para versão">
-      <a href="#card-v2a">V2-A Solo</a>
-      <a href="#card-v2b">V2-B Casal</a>
-      <a href="#card-v2c">V2-C Cuidado</a>
+      <a href="#card-v21">V2.1 Dor-Comum</a>
+      <a href="#card-v22">V2.2 Mecanismo</a>
+      <a href="#card-v23">V2.3 Solução</a>
     </nav>
   </section>
 
   <section class="cards-grid" aria-label="Versões da LP V2">
-    <article class="piece-card" id="card-v2a" data-card-for="V2-A">
+    <article class="piece-card" id="card-v21" data-card-for="V2.1">
       <div class="thumbs">
-        <figure><img src="artes/v2a-hero.webp" alt="Hero V2-A Autonomia" style="object-position:50% 18%"/><figcaption>Hero</figcaption></figure>
-        <figure><img src="artes/v2a-uso.webp" alt="Uso V2-A Autonomia" style="object-position:45% 20%"/><figcaption>Uso</figcaption></figure>
+        <figure><img src="artes/v21-hero.webp" alt="Hero V2.1 Dor-Comum" style="object-position:42% 18%"/><figcaption>Hero</figcaption></figure>
+        <figure><img src="artes/v21-uso.webp" alt="Uso V2.1 Dor-Comum" style="object-position:50% 42%"/><figcaption>Uso</figcaption></figure>
       </div>
       <div class="piece-body">
         <div class="piece-head">
           <div>
-            <span class="eyebrow">Versão V2-A · Cluster A</span>
-            <h2 class="piece-title">Autonomia &amp; Alívio Solo</h2>
+            <span class="eyebrow">Versão V2.1 · Dor-Comum Psicológica</span>
+            <h2 class="piece-title">O Fim do Aguentar Firme</h2>
           </div>
-          <span class="status-badge" data-badge-for="V2-A" data-state="Para revisar">Para revisar</span>
+          <span class="status-badge" data-badge-for="V2.1" data-state="Para revisar">Para revisar</span>
         </div>
-        <p class="quote">“Quando seu pescoço trava no fim do dia, quem você chama? Suas próprias mãos dão conta com 100 cartas passo a passo.”</p>
+        <p class="quote">“Você não precisa encerrar todo dia com o corpo travado.”</p>
         <ul class="meta">
-          <li><b>Dores-chave:</b> pescoço e ombros travados sozinha no fim do dia, braço cansado de apertar no chute, não depender de ninguém.</li>
-          <li><b>Mecanismo:</b> 34 cartas de automassagem solo + Bônus 1 (12 Automassagens, 14p) + Mini-App que avança o tempo sozinho.</li>
-          <li><b>Visual:</b> fotos solo no sofá e na cama; overlays do box e carta na base preservando rosto e gesto das mãos.</li>
+          <li><b>Fio condutor:</b> quebra a crença silenciosa de que viver tensa faz parte da rotina e transforma 5 minutos em casa em alívio real.</li>
+          <li><b>Acolhe todos os perfis:</b> funciona num momento só seu, a dois ou cuidando de quem você ama, sem subnichar.</li>
+          <li><b>Visual:</b> mulher descansando de olhos fechados na poltrona + palmas aquecendo creme comum em casa.</li>
         </ul>
-        <a class="open-cta" href="v2-a-autonomia.html" target="_blank" rel="noopener">Abrir V2-A em tela limpa →</a>
+        <a class="open-cta" href="v2-1-dor-comum.html" target="_blank" rel="noopener">Abrir V2.1 em tela limpa →</a>
         <div class="review-box">
-          <span class="review-label">Seu parecer · V2-A</span>
+          <span class="review-label">Seu parecer · V2.1</span>
           <div class="dec-row">
-            <button type="button" class="dec-btn" data-piece="V2-A" data-choice="Aprovado" aria-pressed="false">Aprovar</button>
-            <button type="button" class="dec-btn" data-piece="V2-A" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
-            <button type="button" class="dec-btn" data-piece="V2-A" data-choice="Reprovar" aria-pressed="false">Reprovar</button>
+            <button type="button" class="dec-btn" data-piece="V2.1" data-choice="Aprovado" aria-pressed="false">Aprovar</button>
+            <button type="button" class="dec-btn" data-piece="V2.1" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
+            <button type="button" class="dec-btn" data-piece="V2.1" data-choice="Reprovar" aria-pressed="false">Reprovar</button>
           </div>
-          <textarea class="note-input" data-note="V2-A" placeholder="Comentário opcional sobre a V2-A..."></textarea>
+          <textarea class="note-input" data-note="V2.1" placeholder="Comentário opcional sobre a V2.1..."></textarea>
         </div>
       </div>
     </article>
 
-    <article class="piece-card" id="card-v2b" data-card-for="V2-B">
+    <article class="piece-card" id="card-v22" data-card-for="V2.2">
       <div class="thumbs">
-        <figure><img src="artes/v2b-hero.webp" alt="Hero V2-B Casal" style="object-position:50% 18%"/><figcaption>Hero</figcaption></figure>
-        <figure><img src="artes/v2b-uso.webp" alt="Uso V2-B Casal" style="object-position:52% 20%"/><figcaption>Uso</figcaption></figure>
+        <figure><img src="artes/v22-hero.webp" alt="Hero V2.2 Mecanismo" style="object-position:50% 35%"/><figcaption>Hero</figcaption></figure>
+        <figure><img src="artes/v22-uso.webp" alt="Uso V2.2 Mecanismo" style="object-position:56% 50%"/><figcaption>Uso</figcaption></figure>
       </div>
       <div class="piece-body">
         <div class="piece-head">
           <div>
-            <span class="eyebrow">Versão V2-B · Cluster B</span>
-            <h2 class="piece-title">Manda pra Ele / Carinho Sem Cobrança</h2>
+            <span class="eyebrow">Versão V2.2 · Mecanismo &amp; Improviso</span>
+            <h2 class="piece-title">Não é Força nem Dom — é o Caminho Certo</h2>
           </div>
-          <span class="status-badge" data-badge-for="V2-B" data-state="Para revisar">Para revisar</span>
+          <span class="status-badge" data-badge-for="V2.2" data-state="Para revisar">Para revisar</span>
         </div>
-        <p class="quote">“Quer massagem em casa sem cobrar nem ficar ensinando? Entregue a carta pronta na mão dele: 100 cartas ilustradas + Mini-App guiado.”</p>
+        <p class="quote">“Massagem boa em casa não depende de força nem de dom: depende do caminho certo.”</p>
         <ul class="meta">
-          <li><b>Dores-chave:</b> ouvir “eu não tenho jeito”, precisar ficar ensinando, massagem de 2 minutos e saudade de cuidado sem cobrança.</li>
-          <li><b>Mecanismo:</b> 66 sessões a dois + Bônus 2 (Protocolo Casal 15 min Sem Maca, 7p) + Mini-App com sino suave e modo quarto escuro.</li>
-          <li><b>Visual:</b> casal no sofá e na cama; overlays ancorados na base sem cobrir os rostos nem as mãos nos ombros.</li>
+          <li><b>Fio condutor:</b> ataca o aperto no chute, a dor nos polegares em 2 min e a frustração de pausar vídeos longos com creme na mão.</li>
+          <li><b>Mecanismo:</b> 100 cartas com ordem exata, escala de pressão 1 a 5, zonas seguras, palmas abertas e Mini-App mãos livres.</li>
+          <li><b>Visual:</b> palmas abertas nos ombros + quarto acolhedor com abajur âmbar e mãos apoiadas na toalha.</li>
         </ul>
-        <a class="open-cta" href="v2-b-casal.html" target="_blank" rel="noopener">Abrir V2-B em tela limpa →</a>
+        <a class="open-cta" href="v2-2-mecanismo.html" target="_blank" rel="noopener">Abrir V2.2 em tela limpa →</a>
         <div class="review-box">
-          <span class="review-label">Seu parecer · V2-B</span>
+          <span class="review-label">Seu parecer · V2.2</span>
           <div class="dec-row">
-            <button type="button" class="dec-btn" data-piece="V2-B" data-choice="Aprovado" aria-pressed="false">Aprovar</button>
-            <button type="button" class="dec-btn" data-piece="V2-B" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
-            <button type="button" class="dec-btn" data-piece="V2-B" data-choice="Reprovar" aria-pressed="false">Reprovar</button>
+            <button type="button" class="dec-btn" data-piece="V2.2" data-choice="Aprovado" aria-pressed="false">Aprovar</button>
+            <button type="button" class="dec-btn" data-piece="V2.2" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
+            <button type="button" class="dec-btn" data-piece="V2.2" data-choice="Reprovar" aria-pressed="false">Reprovar</button>
           </div>
-          <textarea class="note-input" data-note="V2-B" placeholder="Comentário opcional sobre a V2-B..."></textarea>
+          <textarea class="note-input" data-note="V2.2" placeholder="Comentário opcional sobre a V2.2..."></textarea>
         </div>
       </div>
     </article>
 
-    <article class="piece-card" id="card-v2c" data-card-for="V2-C">
+    <article class="piece-card" id="card-v23" data-card-for="V2.3">
       <div class="thumbs">
-        <figure><img src="artes/v2c-hero.webp" alt="Hero V2-C Cuidado Seguro" style="object-position:48% 15%"/><figcaption>Hero</figcaption></figure>
-        <figure><img src="artes/v2c-uso.webp" alt="Uso V2-C Cuidado Seguro" style="object-position:55% 42%"/><figcaption>Uso</figcaption></figure>
+        <figure><img src="artes/v23-hero.webp" alt="Hero V2.3 Solução" style="object-position:50% 42%"/><figcaption>Hero</figcaption></figure>
+        <figure><img src="v6/topo-cartas-mesa.webp" alt="Uso V2.3 Solução" style="object-position:50% 35%"/><figcaption>Produto</figcaption></figure>
       </div>
       <div class="piece-body">
         <div class="piece-head">
           <div>
-            <span class="eyebrow">Versão V2-C · Cluster C</span>
-            <h2 class="piece-title">Cuidar de Quem Você Ama Sem Medo de Errar</h2>
+            <span class="eyebrow">Versão V2.3 · Venda Direta da Solução</span>
+            <h2 class="piece-title">Seu Ritual de Spa em Casa Pronto em Minutos</h2>
           </div>
-          <span class="status-badge" data-badge-for="V2-C" data-state="Para revisar">Para revisar</span>
+          <span class="status-badge" data-badge-for="V2.3" data-state="Para revisar">Para revisar</span>
         </div>
-        <p class="quote">“Por onde começar nos ombros de quem você ama? O caminho já vem desenhado em 100 cartas com pressão certa e toque seguro.”</p>
+        <p class="quote">“100 cartas ilustradas + Mini-App para viver um ritual de spa em casa sempre que quiser.”</p>
         <ul class="meta">
-          <li><b>Dores-chave:</b> dúvida de por onde começar, medo de apertar errado e machucar quem ama (parceiro, mãe, pais) e dor nos polegares.</li>
-          <li><b>Mecanismo:</b> escala de pressão 1 a 5 + 100 fichas de Zonas Seguras + palmas abertas + filtro “poupar polegares” no Mini-App.</li>
-          <li><b>Visual:</b> filha cuidando da mãe no sofá e close de palmas abertas nas costas; overlays livres dos rostos e mãos.</li>
+          <li><b>Fio condutor:</b> confia 100% na força do produto e no prazer do ritual, sem dramatizar dor — por uma fração de uma ida ao spa.</li>
+          <li><b>Abundância:</b> 100 cartas, 16 roteiros de 5 a 45 min, Mini-App modo quarto escuro e 3 bônus (27 páginas) em pagamento único.</li>
+          <li><b>Visual:</b> cenário boutique de spa em casa (vela, creme, toalha e almofadas) + cartas reais do produto na mesa.</li>
         </ul>
-        <a class="open-cta" href="v2-c-cuidado-seguro.html" target="_blank" rel="noopener">Abrir V2-C em tela limpa →</a>
+        <a class="open-cta" href="v2-3-solucao.html" target="_blank" rel="noopener">Abrir V2.3 em tela limpa →</a>
         <div class="review-box">
-          <span class="review-label">Seu parecer · V2-C</span>
+          <span class="review-label">Seu parecer · V2.3</span>
           <div class="dec-row">
-            <button type="button" class="dec-btn" data-piece="V2-C" data-choice="Aprovado" aria-pressed="false">Aprovar</button>
-            <button type="button" class="dec-btn" data-piece="V2-C" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
-            <button type="button" class="dec-btn" data-piece="V2-C" data-choice="Reprovar" aria-pressed="false">Reprovar</button>
+            <button type="button" class="dec-btn" data-piece="V2.3" data-choice="Aprovado" aria-pressed="false">Aprovar</button>
+            <button type="button" class="dec-btn" data-piece="V2.3" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
+            <button type="button" class="dec-btn" data-piece="V2.3" data-choice="Reprovar" aria-pressed="false">Reprovar</button>
           </div>
-          <textarea class="note-input" data-note="V2-C" placeholder="Comentário opcional sobre a V2-C..."></textarea>
+          <textarea class="note-input" data-note="V2.3" placeholder="Comentário opcional sobre a V2.3..."></textarea>
         </div>
       </div>
     </article>
@@ -550,7 +444,7 @@
 <div class="sticky-dock">
   <div class="dock-inner">
     <div class="dock-status">
-      <strong id="dockTitle">3 versões aguardando avaliação</strong>
+      <strong id="dockTitle">3 versões universais aguardando avaliação</strong>
       <span id="copyFeedback" role="status">Pareceres salvos localmente neste aparelho.</span>
     </div>
     <button type="button" class="copy-btn" id="copyBtn">Copiar pareceres</button>
@@ -559,11 +453,11 @@
 
 <script>
 (() => {
-  const STORAGE_KEY = 'central:/lote/casa-calma/lp-v2:pareceres';
+  const STORAGE_KEY = 'central:/lote/casa-calma/lp-v2-universais:pareceres';
   const PIECES = [
-    { id: 'V2-A', reportCode: 'V2-A (Autonomia & Alívio Solo)' },
-    { id: 'V2-B', reportCode: 'V2-B (Manda pra Ele / Carinho Sem Cobrança)' },
-    { id: 'V2-C', reportCode: 'V2-C (Cuidar de Quem Você Ama Sem Medo de Errar)' }
+    { id: 'V2.1', reportCode: 'V2.1 (O Fim do Aguentar Firme · Dor-Comum)' },
+    { id: 'V2.2', reportCode: 'V2.2 (Não é Força nem Dom · Mecanismo)' },
+    { id: 'V2.3', reportCode: 'V2.3 (Seu Ritual de Spa em Casa · Solução)' }
   ];
 
   const loadState = () => {
@@ -615,7 +509,7 @@
     }
 
     const summary = rated === 0
-      ? '3 versões aguardando avaliação'
+      ? '3 versões universais aguardando avaliação'
       : rated === PIECES.length
         ? '3/3 versões avaliadas · pronto para copiar'
         : `${rated}/3 versões avaliadas · falta ${PIECES.length - rated}`;
@@ -648,7 +542,7 @@
 
   document.getElementById('copyBtn').addEventListener('click', async () => {
     const lines = [
-      'Casa Calma · 3 Versões da LP V2',
+      'Casa Calma · 3 Versões Universais da LP V2',
       ...PIECES.map(p => {
         const e = state[p.id] || {};
         const dec = badgeLabel(e.decision);
