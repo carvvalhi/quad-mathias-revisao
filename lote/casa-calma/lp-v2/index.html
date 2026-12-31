@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="robots" content="noindex, nofollow, noarchive"/>
+<title>Casa Calma · 3 Versões LP V2 · Central de Revisão</title>
+<style>
+  :root {
+    --bg: #F4EFE6;
+    --surface: #FFFDF9;
+    --surface-soft: #F8F4EC;
+    --forest: #1A3E34;
+    --forest-2: #245345;
+    --terra: #C87D55;
+    --terra-dark: #9F522B;
+    --ink: #26201C;
+    --muted: #6A5D53;
+    --border: rgba(38, 32, 28, 0.12);
+    --ok-bg: #E3F4EA;
+    --ok-ink: #146339;
+    --warn-bg: #FDF1DF;
+    --warn-ink: #8E4B0C;
+    --warn-border: #E5B97B;
+    --bad-bg: #FCE7E6;
+    --bad-ink: #9E2A22;
+    --new-bg: #1A3E34;
+    --new-ink: #FFFDF9;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.48;
+    padding-bottom: 96px;
+  }
+  header {
+    background: linear-gradient(145deg, #16362D 0%, #235244 100%);
+    color: #F5EFE6;
+    padding: 20px 16px 28px;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #F5EFE6;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.14);
+    padding: 8px 12px;
+    border-radius: 10px;
+    min-height: 38px;
+  }
+  .pill-head {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(200, 125, 85, 0.3);
+    color: #FBE1CF;
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 4.8vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  header p {
+    margin: 0;
+    opacity: .92;
+    font-size: 14px;
+    max-width: 72ch;
+  }
+  main {
+    max-width: 1040px;
+    margin: -14px auto 0;
+    padding: 0 12px;
+    display: grid;
+    gap: 16px;
+  }
+  .summary-bar {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 16px;
+    box-shadow: 0 10px 24px rgba(26, 62, 52, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .summary-info { font-size: 13px; color: var(--muted); }
+  .summary-info strong { color: var(--forest); display: block; font-size: 15px; margin-bottom: 2px; }
+  .quick-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .quick-nav a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--forest);
+    background: #ECE4D6;
+    padding: 8px 12px;
+    border-radius: 10px;
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .cards-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 960px) {
+    .cards-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+  .piece-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(26, 62, 52, 0.07);
+    display: flex;
+    flex-direction: column;
+  }
+  .piece-card[data-decision="Aprovado"] { border-color: rgba(20, 99, 57, 0.45); }
+  .piece-card[data-decision="Ajustar"] { border-color: rgba(142, 75, 12, 0.45); }
+  .piece-card[data-decision="Reprovar"] { border-color: rgba(158, 42, 34, 0.45); }
+
+  .thumbs {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6px;
+    padding: 10px 10px 0;
+    background: #EFE7D8;
+  }
+  .thumbs figure {
+    margin: 0;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: #16382E;
+  }
+  .thumbs img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .thumbs figcaption {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(15, 39, 32, 0.86);
+    color: #FFF9EB;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .piece-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+  .piece-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .eyebrow {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--terra-dark);
+    margin-bottom: 3px;
+  }
+  .piece-title {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--forest);
+  }
+  .status-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--new-bg);
+    color: var(--new-ink);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .status-badge[data-state="Aprovado"] { background: var(--ok-bg); color: var(--ok-ink); }
+  .status-badge[data-state="Ajustar"] { background: var(--warn-bg); color: var(--warn-ink); }
+  .status-badge[data-state="Reprovado"] { background: var(--bad-bg); color: var(--bad-ink); }
+
+  .quote {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #FBF4E4;
+    border-left: 3px solid var(--terra);
+    font-size: 13px;
+    line-height: 1.45;
+    color: #3E2C1B;
+    font-weight: 600;
+  }
+  .meta {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 7px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .meta li b { color: var(--ink); }
+
+  .open-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: 13px;
+    text-decoration: none;
+    background: var(--forest);
+    color: #FFFDF9;
+    font-size: 14.5px;
+    font-weight: 800;
+    text-align: center;
+    box-shadow: 0 8px 18px rgba(26, 62, 52, 0.16);
+  }
+  .open-cta:active { transform: scale(0.99); }
+
+  .review-box {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    display: grid;
+    gap: 8px;
+  }
+  .review-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--muted);
+  }
+  .dec-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .dec-btn {
+    min-height: 40px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #FFFDF9;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 6px 4px;
+  }
+  .dec-btn[data-choice="Aprovado"][aria-pressed="true"] {
+    background: var(--ok-bg);
+    color: var(--ok-ink);
+    border-color: #1B8755;
+  }
+  .dec-btn[data-choice="Ajustar"][aria-pressed="true"] {
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    border-color: var(--warn-border);
+  }
+  .dec-btn[data-choice="Reprovar"][aria-pressed="true"] {
+    background: var(--bad-bg);
+    color: var(--bad-ink);
+    border-color: #D4746E;
+  }
+  .note-input {
+    width: 100%;
+    min-height: 62px;
+    resize: vertical;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    padding: 9px 11px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .spec-strip {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .spec-strip strong { color: var(--forest); }
+
+  #manualWrap {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+  #manualWrap strong { display: block; margin-bottom: 8px; color: var(--forest); font-size: 14px; }
+  #manualBox {
+    width: 100%;
+    min-height: 120px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #1C2622;
+    color: #EBF5EE;
+    padding: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+  }
+
+  .sticky-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    background: rgba(255, 253, 249, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+  .dock-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .dock-status { min-width: 0; }
+  .dock-status strong {
+    display: block;
+    font-size: 13.5px;
+    color: var(--forest);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dock-status span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .copy-btn {
+    border: none;
+    border-radius: 12px;
+    background: #1B8755;
+    color: #FFFFFF;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    min-height: 44px;
+  }
+  .copy-btn:active { background: #14532D; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="nav-group">
+        <a class="back-link" href="/">← Central da Squad</a>
+        <a class="back-link" href="/casa-calma/index.html">Central Casa Calma</a>
+      </div>
+      <span class="pill-head">LP V2 · 3 Versões · 31/12</span>
+    </div>
+    <h1>Casa Calma · 3 Versões da LP V2</h1>
+    <p>Toque em qualquer versão para abrir a página limpa em tela cheia no celular (sem barra de revisão e sem tracking externo). Produção oficial segue intacta até sua aprovação.</p>
+  </div>
+</header>
+
+<main>
+  <section class="summary-bar" aria-label="Resumo da revisão">
+    <div class="summary-info">
+      <strong id="progressCount">3 versões aguardando avaliação</strong>
+      Mesma estrutura de 10 dobras, Essencial R$ 27,00 (8 itens) e Completo R$ 45,00 (13 itens).
+    </div>
+    <nav class="quick-nav" aria-label="Ir para versão">
+      <a href="#card-v2a">V2-A Solo</a>
+      <a href="#card-v2b">V2-B Casal</a>
+      <a href="#card-v2c">V2-C Cuidado</a>
+    </nav>
+  </section>
+
+  <section class="cards-grid" aria-label="Versões da LP V2">
+    <article class="piece-card" id="card-v2a" data-card-for="V2-A">
+      <div class="thumbs">
+        <figure><img src="artes/v2a-hero.webp" alt="Hero V2-A Autonomia" style="object-position:50% 18%"/><figcaption>Hero</figcaption></figure>
+        <figure><img src="artes/v2a-uso.webp" alt="Uso V2-A Autonomia" style="object-position:45% 20%"/><figcaption>Uso</figcaption></figure>
+      </div>
+      <div class="piece-body">
+        <div class="piece-head">
+          <div>
+            <span class="eyebrow">Versão V2-A · Cluster A</span>
+            <h2 class="piece-title">Autonomia &amp; Alívio Solo</h2>
+          </div>
+          <span class="status-badge" data-badge-for="V2-A" data-state="Para revisar">Para revisar</span>
+        </div>
+        <p class="quote">“Quando seu pescoço trava no fim do dia, quem você chama? Suas próprias mãos dão conta com 100 cartas passo a passo.”</p>
+        <ul class="meta">
+          <li><b>Dores-chave:</b> pescoço e ombros travados sozinha no fim do dia, braço cansado de apertar no chute, não depender de ninguém.</li>
+          <li><b>Mecanismo:</b> 34 cartas de automassagem solo + Bônus 1 (12 Automassagens, 14p) + Mini-App que avança o tempo sozinho.</li>
+          <li><b>Visual:</b> fotos solo no sofá e na cama; overlays do box e carta na base preservando rosto e gesto das mãos.</li>
+        </ul>
+        <a class="open-cta" href="v2-a-autonomia.html" target="_blank" rel="noopener">Abrir V2-A em tela limpa →</a>
+        <div class="review-box">
+          <span class="review-label">Seu parecer · V2-A</span>
+          <div class="dec-row">
+            <button type="button" class="dec-btn" data-piece="V2-A" data-choice="Aprovado" aria-pressed="false">Aprovar</button>
+            <button type="button" class="dec-btn" data-piece="V2-A" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
+            <button type="button" class="dec-btn" data-piece="V2-A" data-choice="Reprovar" aria-pressed="false">Reprovar</button>
+          </div>
+          <textarea class="note-input" data-note="V2-A" placeholder="Comentário opcional sobre a V2-A..."></textarea>
+        </div>
+      </div>
+    </article>
+
+    <article class="piece-card" id="card-v2b" data-card-for="V2-B">
+      <div class="thumbs">
+        <figure><img src="artes/v2b-hero.webp" alt="Hero V2-B Casal" style="object-position:50% 18%"/><figcaption>Hero</figcaption></figure>
+        <figure><img src="artes/v2b-uso.webp" alt="Uso V2-B Casal" style="object-position:52% 20%"/><figcaption>Uso</figcaption></figure>
+      </div>
+      <div class="piece-body">
+        <div class="piece-head">
+          <div>
+            <span class="eyebrow">Versão V2-B · Cluster B</span>
+            <h2 class="piece-title">Manda pra Ele / Carinho Sem Cobrança</h2>
+          </div>
+          <span class="status-badge" data-badge-for="V2-B" data-state="Para revisar">Para revisar</span>
+        </div>
+        <p class="quote">“Quer massagem em casa sem cobrar nem ficar ensinando? Entregue a carta pronta na mão dele: 100 cartas ilustradas + Mini-App guiado.”</p>
+        <ul class="meta">
+          <li><b>Dores-chave:</b> ouvir “eu não tenho jeito”, precisar ficar ensinando, massagem de 2 minutos e saudade de cuidado sem cobrança.</li>
+          <li><b>Mecanismo:</b> 66 sessões a dois + Bônus 2 (Protocolo Casal 15 min Sem Maca, 7p) + Mini-App com sino suave e modo quarto escuro.</li>
+          <li><b>Visual:</b> casal no sofá e na cama; overlays ancorados na base sem cobrir os rostos nem as mãos nos ombros.</li>
+        </ul>
+        <a class="open-cta" href="v2-b-casal.html" target="_blank" rel="noopener">Abrir V2-B em tela limpa →</a>
+        <div class="review-box">
+          <span class="review-label">Seu parecer · V2-B</span>
+          <div class="dec-row">
+            <button type="button" class="dec-btn" data-piece="V2-B" data-choice="Aprovado" aria-pressed="false">Aprovar</button>
+            <button type="button" class="dec-btn" data-piece="V2-B" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
+            <button type="button" class="dec-btn" data-piece="V2-B" data-choice="Reprovar" aria-pressed="false">Reprovar</button>
+          </div>
+          <textarea class="note-input" data-note="V2-B" placeholder="Comentário opcional sobre a V2-B..."></textarea>
+        </div>
+      </div>
+    </article>
+
+    <article class="piece-card" id="card-v2c" data-card-for="V2-C">
+      <div class="thumbs">
+        <figure><img src="artes/v2c-hero.webp" alt="Hero V2-C Cuidado Seguro" style="object-position:48% 15%"/><figcaption>Hero</figcaption></figure>
+        <figure><img src="artes/v2c-uso.webp" alt="Uso V2-C Cuidado Seguro" style="object-position:55% 42%"/><figcaption>Uso</figcaption></figure>
+      </div>
+      <div class="piece-body">
+        <div class="piece-head">
+          <div>
+            <span class="eyebrow">Versão V2-C · Cluster C</span>
+            <h2 class="piece-title">Cuidar de Quem Você Ama Sem Medo de Errar</h2>
+          </div>
+          <span class="status-badge" data-badge-for="V2-C" data-state="Para revisar">Para revisar</span>
+        </div>
+        <p class="quote">“Por onde começar nos ombros de quem você ama? O caminho já vem desenhado em 100 cartas com pressão certa e toque seguro.”</p>
+        <ul class="meta">
+          <li><b>Dores-chave:</b> dúvida de por onde começar, medo de apertar errado e machucar quem ama (parceiro, mãe, pais) e dor nos polegares.</li>
+          <li><b>Mecanismo:</b> escala de pressão 1 a 5 + 100 fichas de Zonas Seguras + palmas abertas + filtro “poupar polegares” no Mini-App.</li>
+          <li><b>Visual:</b> filha cuidando da mãe no sofá e close de palmas abertas nas costas; overlays livres dos rostos e mãos.</li>
+        </ul>
+        <a class="open-cta" href="v2-c-cuidado-seguro.html" target="_blank" rel="noopener">Abrir V2-C em tela limpa →</a>
+        <div class="review-box">
+          <span class="review-label">Seu parecer · V2-C</span>
+          <div class="dec-row">
+            <button type="button" class="dec-btn" data-piece="V2-C" data-choice="Aprovado" aria-pressed="false">Aprovar</button>
+            <button type="button" class="dec-btn" data-piece="V2-C" data-choice="Ajustar" aria-pressed="false">Ajustar</button>
+            <button type="button" class="dec-btn" data-piece="V2-C" data-choice="Reprovar" aria-pressed="false">Reprovar</button>
+          </div>
+          <textarea class="note-input" data-note="V2-C" placeholder="Comentário opcional sobre a V2-C..."></textarea>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="spec-strip">
+    <strong>Ambiente isolado de revisão:</strong> todas as 3 páginas estão com <code>noindex, nofollow</code> e sem script de tracking externo para não interferir nas métricas da oferta ao vivo.
+  </section>
+
+  <section id="manualWrap" hidden>
+    <strong>Copie o texto abaixo e cole no chat:</strong>
+    <textarea id="manualBox" readonly></textarea>
+  </section>
+</main>
+
+<div class="sticky-dock">
+  <div class="dock-inner">
+    <div class="dock-status">
+      <strong id="dockTitle">3 versões aguardando avaliação</strong>
+      <span id="copyFeedback" role="status">Pareceres salvos localmente neste aparelho.</span>
+    </div>
+    <button type="button" class="copy-btn" id="copyBtn">Copiar pareceres</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'central:/lote/casa-calma/lp-v2:pareceres';
+  const PIECES = [
+    { id: 'V2-A', reportCode: 'V2-A (Autonomia & Alívio Solo)' },
+    { id: 'V2-B', reportCode: 'V2-B (Manda pra Ele / Carinho Sem Cobrança)' },
+    { id: 'V2-C', reportCode: 'V2-C (Cuidar de Quem Você Ama Sem Medo de Errar)' }
+  ];
+
+  const loadState = () => {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+    catch { return {}; }
+  };
+
+  let state = loadState();
+
+  const saveState = () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      document.getElementById('copyFeedback').textContent = 'Armazenamento local indisponível.';
+    }
+  };
+
+  const badgeLabel = (dec) => {
+    if (!dec || dec === 'Pendente') return 'Para revisar';
+    if (dec === 'Reprovar') return 'Reprovado';
+    return dec;
+  };
+
+  const renderUI = () => {
+    let rated = 0;
+    for (const p of PIECES) {
+      const entry = state[p.id] || {};
+      const choice = entry.decision || 'Pendente';
+      const label = badgeLabel(choice);
+      if (choice !== 'Pendente') rated++;
+
+      const card = document.querySelector(`[data-card-for="${p.id}"]`);
+      if (card) card.dataset.decision = choice;
+
+      const badge = document.querySelector(`[data-badge-for="${p.id}"]`);
+      if (badge) {
+        badge.textContent = label;
+        badge.dataset.state = label;
+      }
+
+      document.querySelectorAll(`.dec-btn[data-piece="${p.id}"]`).forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.dataset.choice === choice ? 'true' : 'false');
+      });
+
+      const ta = document.querySelector(`textarea[data-note="${p.id}"]`);
+      if (ta && ta.value !== (entry.note || '')) {
+        ta.value = entry.note || '';
+      }
+    }
+
+    const summary = rated === 0
+      ? '3 versões aguardando avaliação'
+      : rated === PIECES.length
+        ? '3/3 versões avaliadas · pronto para copiar'
+        : `${rated}/3 versões avaliadas · falta ${PIECES.length - rated}`;
+    document.getElementById('progressCount').textContent = summary;
+    document.getElementById('dockTitle').textContent = summary;
+  };
+
+  document.querySelectorAll('.dec-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.piece;
+      const choice = btn.dataset.choice;
+      const prev = state[id] || {};
+      state[id] = {
+        ...prev,
+        decision: prev.decision === choice ? 'Pendente' : choice,
+        updatedAt: new Date().toISOString()
+      };
+      saveState();
+      renderUI();
+    });
+  });
+
+  document.querySelectorAll('textarea[data-note]').forEach(ta => {
+    ta.addEventListener('input', () => {
+      const id = ta.dataset.note;
+      state[id] = { ...(state[id] || {}), note: ta.value, updatedAt: new Date().toISOString() };
+      saveState();
+    });
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    const lines = [
+      'Casa Calma · 3 Versões da LP V2',
+      ...PIECES.map(p => {
+        const e = state[p.id] || {};
+        const dec = badgeLabel(e.decision);
+        const note = e.note && e.note.trim() ? ` | ${e.note.trim()}` : '';
+        return `- ${p.reportCode}: ${dec}${note}`;
+      })
+    ];
+    const text = lines.join('\n');
+    const feedback = document.getElementById('copyFeedback');
+    const manualWrap = document.getElementById('manualWrap');
+    const manualBox = document.getElementById('manualBox');
+
+    try {
+      await navigator.clipboard.writeText(text);
+      manualWrap.hidden = true;
+      feedback.textContent = 'Pareceres copiados! Cole no chat para enviar.';
+    } catch {
+      manualWrap.hidden = false;
+      manualBox.value = text;
+      manualBox.focus();
+      manualBox.select();
+      feedback.textContent = 'Selecione e copie o texto abaixo.';
+      manualWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  renderUI();
+})();
+</script>
+</body>
+</html>
